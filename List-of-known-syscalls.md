@@ -67,6 +67,7 @@
 |$44BC7555|`void $mouse_enable()`|
 |$1204D7E8|`void $mk_unwait()`|
 |$65F2E980|`func $page_len_y(_page)`|
+|$F8FD08F6|`func $page_len_x(_page)`|
 
 
 <!-- NOT SYSCALLS
