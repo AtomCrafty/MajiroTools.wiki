@@ -60,6 +60,7 @@
 |$6501CC30|`void $set_mojispeed(_spd)`|
 |$0C93FCB4|`void $set_effectspeed(_spd)`|
 |$44B5C4ED|`void $save_menu_enable()`|
+|$81CE0485|`void $fast_mode_enable()`|
 
 
 <!-- NOT SYSCALLS
