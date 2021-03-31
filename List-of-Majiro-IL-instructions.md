@@ -28,14 +28,14 @@ Shorthand name is **MjIL**.
 
 ## Type codes
 
-|Type     |Code|
-|:--------|:---|
-|int       |`0`|
-|float     |`1`|
-|string    |`2`|
-|int\[\]   |`3`|
-|float\[\] |`4`|
-|string\[\]|`5`|
+|Type     |Code|Postfix|
+|:--------|:---|:------|
+|int       |`0`|`.i`   |
+|float     |`1`|`.r`   |
+|string    |`2`|`.s`   |
+|int\[\]   |`3`|`.iarr`|
+|float\[\] |`4`|`.rarr`|
+|string\[\]|`5`|`.sarr`|
 
 
 ## Opcode definitions
