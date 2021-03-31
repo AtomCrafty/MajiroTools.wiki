@@ -46,6 +46,7 @@
 |$EE6B328D|`func $timer_progress(_int1, _int2, _int3)`|
 |$30FA2A29|`void $console_setzerotime()`|
 |$924EE3EB|`func $rgb(_ir, _ig, _ib)`|
+|$265E07D7|`func $sprite_get_page(_int)`|
 
 <!-- NOT SYSCALLS
 
