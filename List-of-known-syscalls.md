@@ -57,7 +57,7 @@
 |$4133D7A9|`void $histbuff_enable()`|
 |$111BD910|`func $get_effectspeed()`|
 |$6ED38886|`void $set_autospeed(_spd)`|
-
+|$6501CC30|`void $set_mojispeed(_spd)`|
 
 <!-- NOT SYSCALLS
 
