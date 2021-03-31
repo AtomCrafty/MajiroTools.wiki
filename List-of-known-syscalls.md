@@ -34,10 +34,15 @@
 |$4A02D664|`void $sprite_priority_high(_1)`|
 |$FF7C52E6|`void $sprite_alfa_set(_spr, _int)`|
 |$EF4581DC|`func $sprite_create(_1)`|
-|$AB6FEC48|`void $reset_fast_disp()`|
 |$6584F13E|`func $timer()`|
 |$E06200C4|`func $client_width()`|
 |$109CA5DB|`func $atoi(_str)`|
 |$8AEF9167|`func $strmid$(_str, _int2, _int3)`|
 |$06906970|`func $strleft$(_str, _int2)`|
 |$E5C70196|`func $get_mojispeed()`|
+
+<!-- NOT SYSCALLS
+
+|$AB6FEC48|`void $reset_fast_disp()@CONSOLE`|
+
+-->
