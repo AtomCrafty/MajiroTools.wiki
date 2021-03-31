@@ -1,5 +1,6 @@
 # List of known syscalls
 
+**Note:** void return type is listed with signature until a non-void `syscall` opcode is found using it. Function arguments are determined based off encountered uses.
 
 |Hash     |Signature|Notes|
 |:--------|:--------|:----|
@@ -33,3 +34,4 @@
 |$4A02D664|`void $sprite_priority_high(_1)`|
 |$FF7C52E6|`void $sprite_alfa_set(_spr, _int)`|
 |$EF4581DC|`func $sprite_create(_1)`|
+|$AB6FEC48|`void $reset_fast_disp()`|
