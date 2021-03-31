@@ -1,0 +1,29 @@
+Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_hook_after`) and can be triggered manually with `76ee6c90` (`$do_event`).
+
+|  Callback  | Invoked by                     | Name            |
+|------------|--------------------------------|-----------------|
+| `7ee67053` | `op.842` subcode `P`           | ?               |
+| `d3ca70e5` | `op.842` subcode `g`           | ?               |
+| `04ae36bd` | `op.842` subcode `n`           | `CRLF`          |
+| `20ce505d` | `op.842` subcode `p`           | `PAUSE`         |
+| `93b38a0b` | `op.842` subcode `w`, `op.841` | `CONSOLE_CLS`   |
+| `ec771b85` | `op.842` subcode `x`           | ?               |
+| `1a95282e` | `op.841`                       | ?               |
+| `44a4ff72` | `op.841`                       | `NAME_DISP`     |
+| `47bb540c` | `op.841`                       | `CONSOLE_WROTE` |
+| `f7a4c8d8` | `op.841`, `sys.a2743878`       | `CONSOLE_ON`    |
+| `0d9b7f0e` | `sys.979d1f16`                 | `CONSOLE_OFF`   |
+| `42629f01` | `VM_Run` → `sub_ECCE90`        |                 |
+| `aaf02220` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `7ce76169` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `5399d3af` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `57B19BF8` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `AD050BFF` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `EDF9F4F1` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `4A6BF175` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `5CF65741` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `2BF167D7` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `CA908215` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `24B05F59` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `38579896` | `WinMain`                      | `HOT_RESET`     |
+| `ec771b85` | never (game specific?)         | `X_CONTROL`     |
