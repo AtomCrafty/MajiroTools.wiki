@@ -2,6 +2,7 @@
 
 Shorthand name is **MjIL**.
 
+
 ### External links
 
 * [mjdisasm.ml][]
@@ -10,8 +11,8 @@ Shorthand name is **MjIL**.
 
 ## Operand definitions
 
-|Operand|Types|Description|
-|:------|:----|:----------|
+|Operand|Types|
+|:------|:----|
 |field  |`<uint16 (flags), uint32 (hash), int16 (offs)>`|
 |method |`<uint32 (hash)>`|
 
@@ -39,9 +40,21 @@ Shorthand name is **MjIL**.
 
 ## Opcode definitions
 
-Operator and assignment opcodes (0x100~0x320) all follow a pattern for their code number, each base operator is a multiple of 8, and the type the operator works on is a value between 0 and 5 *added* to that value. i.e. 0x118 : **add.i**, 0x119 : **add.r**, 0x11A : **add.s**.
+Operator and assignment opcodes (0x100\~0x320) all follow a pattern for their code number. Each base operator code is a multiple of 8, and the supported [[type|List of Majiro IL instructions#Type codes]] is a number (0\~5) added to that value (i.e. 0x118 : **add.i**, 0x119 : **add.r**, 0x11A : **add.s**).
 
-All remaining opcodes (0x800~0x850) serve various purposes, from stack management and branching, to more specific VN-related commands.
+All remaining opcodes (0x800\~0x850) serve various purposes, from stack management and branching, to more specific VN-related commands.
+
+#### Opcode aliasing
+
+All opcode names are chosen to best match conventions used by [CIL instructions][List of CIL instructions]. However many opcodes have no counterpart, or have a hugely different scope (e.g. **ld** for all variables in MjIL / and **ldloc**, **ldarg**, **ldfld**, *etc.* in CIL).
+
+MjIL text parsers should support the `op.%03x` alias for all opcodes (e.g. 0x845 : **op.845**).
+
+The name `nop.%03x` is used for all **nop** *-no operation-* opcodes (e.g. 0x191 : **nop.191**). These opcodes must still be defined, as many may have an effect on the stack, or may originally have had a function. <sup>\[citation neede\]</su>
+
+All operators that only implement **int** types will not include the `.i` postfix in the name. There still must be an alias that includes the postfix (e.g. **xor** / **xor.i**). This rule extends to operators that implement other types that are **nop**'s (e.g. **notl** / **notl.i**, and **notl.r** : aka **nop.191**).
+
+### Opcode definitions table
 
 |Opcode|Instruction|Description|
 |:-----|:----------|:----------|
