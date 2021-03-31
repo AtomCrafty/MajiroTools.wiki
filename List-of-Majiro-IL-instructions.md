@@ -28,6 +28,8 @@ Shorthand name is **MjIL**.
 
 ## Type codes
 
+The postfix **.r** stands for **real**, which follows [CIL instruction][List of CIL instructions] naming conventions.
+
 |Type     |Code|Postfix|
 |:--------|:---|:------|
 |int       |`0`|`.i`   |
