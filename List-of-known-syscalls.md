@@ -56,6 +56,7 @@
 |$F1F8A206|`void $console_locate_force(_x, _y)`|
 |$4133D7A9|`void $histbuff_enable()`|
 |$111BD910|`func $get_effectspeed()`|
+|$6ED38886|`void $set_autospeed(_spd)`|
 
 
 <!-- NOT SYSCALLS
