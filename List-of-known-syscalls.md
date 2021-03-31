@@ -78,6 +78,7 @@
 |$CF2B1E50|`void $invalidate_disable()`|
 |$979D1F16|`void $console_off(_int1, _int2)`|*(1, 1) bools?*|
 |$A2743878|`void $console_on(_int1, _int2)`|*(1, 1) bools?*|
+|$6DE6CDFC|`void $invalidate_enable()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
