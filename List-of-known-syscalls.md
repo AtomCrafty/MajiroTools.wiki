@@ -73,6 +73,7 @@
 |$F6A05538|`func $sprite_create_ext(_page)`|
 |$58B31737|`void $sprite_release(_spr)`|
 |$01B4517C|`void $sprite_xmodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
+|$6F384A3D|`void $sprite_ymodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
 
 
 <!-- NOT SYSCALLS (previously removed)
