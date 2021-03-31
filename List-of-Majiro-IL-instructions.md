@@ -25,8 +25,23 @@ Shorthand name is **MjIL**.
 -->
 <!-- |call   |`<uint32 (hash), uint32 (0), uin16 (argc)>`| -->
 
+## Type codes
+
+|Type     |Code|
+|:--------|:---|
+|int       |`0`|
+|float     |`1`|
+|string    |`2`|
+|int\[\]   |`3`|
+|float\[\] |`4`|
+|string\[\]|`5`|
+
 
 ## Opcode definitions
+
+Operator and assignment opcodes (0x100~0x320) all follow a pattern for their code number, each base operator is a multiple of 8, and the type the operator works on is a value between 0 and 5 *added* to that value. i.e. 0x118 : **add.i**, 0x119 : **add.r**, 0x11A : **add.s**.
+
+All remaining opcodes (0x800~0x850) serve various purposes, from stack management and branching, to more specific VN-related commands.
 
 |Opcode|Instruction|Description|
 |:-----|:----------|:----------|
