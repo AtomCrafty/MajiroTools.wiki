@@ -41,6 +41,7 @@
 |$06906970|`func $strleft$(_str, _int2)`|
 |$E5C70196|`func $get_mojispeed()`|
 |$C5270429|`func $get_font_name$()`|
+|$708B0256|`void $sound2(_str1, _int2)`|
 
 
 <!-- NOT SYSCALLS
