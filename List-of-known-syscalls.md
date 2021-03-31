@@ -65,6 +65,7 @@
 |$4D849AA6|`void $save_menu_enable()`|
 |$8C7F4C1E|`void $fast_mode_enable()`|
 |$44BC7555|`void $mouse_enable()`|
+|$1204D7E8|`void $mk_unwait()`|
 
 
 <!-- NOT SYSCALLS
