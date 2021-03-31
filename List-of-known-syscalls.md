@@ -52,6 +52,7 @@
 |$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
 |$D4066E31|`void $histbuff_disable()`|
 |$403960F8|`void $console_set(_int1, _x, _y, _xl, _yl)`|
+|$5FDCCCEE|`void $console_color(_int1, _int2)`|*\_fg, \_bg?*|
 
 
 <!-- NOT SYSCALLS
