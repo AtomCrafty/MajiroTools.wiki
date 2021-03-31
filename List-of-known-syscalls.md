@@ -1,0 +1,35 @@
+# List of known syscalls
+
+
+|Hash     |Signature|Notes|
+|:--------|:--------|:----|
+|$1295BBDA|`void $event_hook_after(_str, _func)`|
+|$078A756E|`void $event_hook(_str, _func)`|
+|$266A3C79|`func $strupr$(_str)`|
+|$DF644F85|`void $dialog_error_ok(_1, _2, _3)`|*vargs?*|
+|$83D81F59|`$page_create`|
+|$F94B3586|`$page_create_withalfa`|
+|$DAD96289|`$page_create_file`|
+|$57EFA275|`$page_create_file_withalfa`|
+|$C50DFD06|`$page_release`|
+|$56BBBA3A|`$grp_copy`|
+|$6E83677A|`$get_variable`|
+|$CD290AEF|`$set_variable`|
+|$76EE6C90|`void $do_event(_str)`|
+|$F3679C34|`void $debugout(_1, _2, _3)`|*vargs?*|
+|$A62AA5EB|`func $is_fast_mode()`|
+|$C21F8B49|`func $is_auto_mode()`|
+|$619DE833|`func $is_report_no_pic()`|
+|$4B5AC64B|`func $is_log_no_pic()`|
+|$6E6C641A|`func $is_testplay()`|
+|$5B87A41D|`func $console_is_on()`|
+|$B5A1E3C9|`void $console_cls()`|
+|$F1097A07|`func $voice_stat()`|
+|$D1F672C7|`void $voice_wait()`|
+|$EE154520|`func $get_autospeed()`|
+|$CF35F0E3|`void $wait(_int)`|
+|$661AFB43|`void $sprite_rotate(_1, _int2)`|
+|$E119D5BA|`void $sprite_move(_1, _int2, _int3)`|
+|$4A02D664|`void $sprite_priority_high(_1)`|
+|$FF7C52E6|`void $sprite_alfa_set(_spr, _int)`|
+|$EF4581DC|`func $sprite_create(_1)`|
