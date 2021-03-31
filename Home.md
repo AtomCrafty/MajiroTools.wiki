@@ -16,3 +16,4 @@ Welcome to the MajiroTools wiki!
 * [morkt/GARbro](https://github.com/morkt/GARbro)
 * [Proger's old Visual Novel Tools: MajiroArc](https://proger.me/vn/old/#majiroarc+v1+and+v2+tools)
 * [@Doddler on Majiro multithreading](https://twitter.com/the_doddler/status/1083183779353571328)
+* [Narcissu 10th Anniversary Anthology Project](https://store.steampowered.com/app/426690/Narcissu_10th_Anniversary_Anthology_Project/) (contains invaluable `console.mjs.old` scripts)
