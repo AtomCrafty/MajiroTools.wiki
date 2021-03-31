@@ -43,6 +43,7 @@
 |$C5270429|`func $get_font_name$()`|
 |$708B0256|`void $sound2(_str1, _int2)`|
 |$892E9B20|`func $mk_read()`|
+|$EE6B328D|`func $timer_progress(_int1, _int2, _int3)`|
 
 
 <!-- NOT SYSCALLS
