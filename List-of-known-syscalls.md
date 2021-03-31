@@ -40,6 +40,8 @@
 |$8AEF9167|`func $strmid$(_str, _int2, _int3)`|
 |$06906970|`func $strleft$(_str, _int2)`|
 |$E5C70196|`func $get_mojispeed()`|
+|$C5270429|`func $get_font_name$()`|
+
 
 <!-- NOT SYSCALLS
 
