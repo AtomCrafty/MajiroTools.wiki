@@ -62,6 +62,7 @@
 |$44B5C4ED|`void $save_menu_disable()`|
 |$81CE0485|`void $fast_mode_disable()`|
 |$60085FA4|`void $mouse_disable()`|
+|$4D849AA6|`void $save_menu_enable()`|
 
 
 <!-- NOT SYSCALLS
