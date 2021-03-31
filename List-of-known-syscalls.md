@@ -74,6 +74,7 @@
 |$58B31737|`void $sprite_release(_spr)`|
 |$01B4517C|`void $sprite_xmodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
 |$6F384A3D|`void $sprite_ymodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
+|$F2F9DAA8|`func $thread_begin(_func)`|*func defines ctor/dtor*|
 
 
 <!-- NOT SYSCALLS (previously removed)
