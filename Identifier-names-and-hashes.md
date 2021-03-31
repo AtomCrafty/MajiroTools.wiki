@@ -1,0 +1,49 @@
+# Identifier names and hashes #
+
+All identifier names (variables and functions) follow strict rules to maintain a type system without needing any extra work done at compile time.
+
+## Prefixes and scope
+
+Prefixes determine the location of variables, and also identify functions.
+
+|Char|Scope     |Usage   |
+|:---|:---------|:-------|
+|`$` |*global*  |func    |
+|`_` |local     |var<br>func argument|
+|`#` |savefile  |var     |
+|`%` |thread    |var     |
+|`@` |persistent<br>(global)|var|
+
+## Postfixes
+
+Postfixes identify the type of a variable, and the type of a function's return. Note that for arrays, it's not known how multi-dimension postfixes are defined. *(it could be `###` or `#3` etc...)*
+
+|Char|Type        |
+|:---|:-----------|
+|*none*|int       |
+|`%` |float       |
+|`$` |string      |
+|`#` |int array   |
+|`%#`|float array |
+|`$#`|string array|
+
+## Namespaces
+
+Namespaces are placed *after* the identifier and postfix, and are used to avoid name conflicts.
+
+**Example:** `#init@GLOBAL` defines a **savefile** scope, **int** type variable with the **GLOBAL** namespace.
+
+Most scripts will use their own namespace. The source syntax for defining this is:
+
+```cpp
+#group "GROUPNAME"
+```
+
+Local variables and function arguments have no namespace, i.e. `_varname@` is the identifier.
+Global variables have the `@GLOBAL` namespace. When no trailing `@` is added, both local (`@`) and global (`@GLOBAL`) is attempted when looking up variable names <sup>\[citation needed\]</sup>
+
+## Hashing
+
+Identifier names are stored as a standard [CRC-32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) hash. The hash is done **with** prefixes, postfixes, and full namespace attached. Unfortunately, the hashes for **syscall** functions are not yet understood, so recreating system call names is near-impossible outside of relying on existing `.mjs` script files.
+
+See the [unhash\_name](https://github.com/trigger-segfault/unhash_name) tool for brute-force reversing name hashes. Works best with short local variables.
