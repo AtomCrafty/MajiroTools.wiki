@@ -1,5 +1,17 @@
 Welcome to the MajiroTools wiki!
 
-[[List of Majiro IL instructions]]
+## Wiki pages
 
-[[Identifier names and hashes]]
+* [[List of Majiro IL instructions]]
+* [[Identifier names and hashes]]
+
+
+### External links
+
+* [Inori/FuckGalEngine: Majiro](https://github.com/Inori/FuckGalEngine/tree/master/Majiro)
+* [marcussacana/MajiroStringEditor](https://github.com/marcussacana/MajiroStringEditor)
+* [majiro-tools](https://github.com/3licie/majiro-tools)
+* [xmoeproject/MajiroTool](https://github.com/xmoeproject/MajiroTool)
+* [morkt/GARbro](https://github.com/morkt/GARbro)
+* [Proger's old Visual Novel Tools: MajiroArc](https://proger.me/vn/old/#majiroarc+v1+and+v2+tools)
+* [@Doddler on Majiro multithreading](https://twitter.com/the_doddler/status/1083183779353571328)
