@@ -50,6 +50,7 @@
 |$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _rgb)`|
 |$70612DB5|`func $get_alfapage(_page)`|
 |$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
+|$D4066E31|`void $histbuff_disable()`|
 
 
 <!-- NOT SYSCALLS
