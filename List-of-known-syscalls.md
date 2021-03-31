@@ -81,6 +81,7 @@
 |$6DE6CDFC|`void $invalidate_enable()`|
 |$307F28BC|`void $console_redraw(_int)`|*(-1) time? instant?*|
 |$69DB4512|`func $strstr(_str$, _find$)`|index of string in \_str or -1|
+|$B0C8F550|`func $strlen(_str$)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
