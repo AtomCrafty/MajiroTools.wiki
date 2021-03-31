@@ -71,6 +71,7 @@
 |$F80BC9B6|`void $sprite_alfa_define(_spr, _i2, _i3, _i4, _i5, _i6, _i7)`|*variadic?*|
 |$D7771B72|`void $sprite_alfa_wait(_spr)`|
 |$F6A05538|`func $sprite_create_ext(_page)`|
+|$58B31737|`void $sprite_release(_spr)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
