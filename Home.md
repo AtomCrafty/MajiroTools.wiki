@@ -2,10 +2,11 @@ Welcome to the MajiroTools wiki!
 
 ## Wiki pages
 
-* [[List of Majiro IL instructions]]
 * [[Identifier names and hashes]]
+* [[List of Majiro IL instructions]]
 * [[List of known callbacks]]
 * [[List of known syscalls]]
+* [[List of unhashed names]]
 * [[Mjo script format]]
 
 
