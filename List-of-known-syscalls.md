@@ -38,3 +38,4 @@
 |$6584F13E|`func $timer()`|
 |$E06200C4|`func $client_width()`|
 |$109CA5DB|`func $atoi(_str)`|
+|$8AEF9167|`func $strmid$(_str, _int2, _int3)`|
