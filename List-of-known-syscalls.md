@@ -7,7 +7,7 @@
 |$1295BBDA|`void $event_hook_after(_str, _func)`|
 |$078A756E|`void $event_hook(_str, _func)`|
 |$266A3C79|`func $strupr$(_str)`|
-|$DF644F85|`void $dialog_error_ok(_1, _2, _3)`|*vargs?*|
+|$DF644F85|`void $dialog_error_ok(_1, ...)`|variadic|
 |$83D81F59|`$page_create`|
 |$F94B3586|`$page_create_withalfa`|
 |$DAD96289|`$page_create_file`|
