@@ -4,19 +4,19 @@
 
 |Hash     |Signature|Notes|
 |:--------|:--------|:----|
-|$1295BBDA|`void $event_hook_after(_str, _func)`|
-|$078A756E|`void $event_hook(_str, _func)`|
-|$266A3C79|`func $strupr$(_str)`|
+|$1295BBDA|`void $event_hook_after(_str$, _func)`|
+|$078A756E|`void $event_hook(_str$, _func)`|
+|$266A3C79|`func $strupr$(_str$)`|
 |$DF644F85|`void $dialog_error_ok(_1, ...)`|variadic|
 |$83D81F59|`func $page_create(_w, [_h, _i3])`|*\_rgb?*|
 |$F94B3586|`func $page_create_withalfa(_w, [_h])`|
-|$DAD96289|`func $page_create_file(_str)`|
-|$57EFA275|`func $page_create_file_withalfa(_str)`|
+|$DAD96289|`func $page_create_file(_str$)`|
+|$57EFA275|`func $page_create_file_withalfa(_str$)`|
 |$C50DFD06|`void $page_release(_page)`|
 |$56BBBA3A|`void $grp_copy(_page, _x, _y, _w, _h, _page2, _i7, _i8)`|*\_x2, \_y2?*|
-|$6E83677A|`func $get_variable(_str)`|
+|$6E83677A|`func $get_variable(_str$)`|
 |$CD290AEF|`$set_variable`|*TODO*|
-|$76EE6C90|`void $do_event(_str)`|
+|$76EE6C90|`void $do_event(_str$)`|
 |$F3679C34|`void $debugout(_1, _2, _3)`|*vargs?*|
 |$A62AA5EB|`func $is_fast_mode()`|
 |$C21F8B49|`func $is_auto_mode()`|
@@ -36,12 +36,12 @@
 |$EF4581DC|`func $sprite_create(_1)`|
 |$6584F13E|`func $timer()`|
 |$E06200C4|`func $client_width()`|
-|$109CA5DB|`func $atoi(_str)`|
-|$8AEF9167|`func $strmid$(_str, _int2, _int3)`|
-|$06906970|`func $strleft$(_str, _int2)`|
+|$109CA5DB|`func $atoi(_str$)`|
+|$8AEF9167|`func $strmid$(_str$, _int2, _int3)`|
+|$06906970|`func $strleft$(_str$, _int2)`|
 |$E5C70196|`func $get_mojispeed()`|
 |$C5270429|`func $get_font_name$()`|
-|$708B0256|`void $sound2(_str1, _int2)`|
+|$708B0256|`void $sound2(_str1$, _int2)`|
 |$892E9B20|`func $mk_read()`|
 |$EE6B328D|`func $timer_progress(_int1, _int2, _int3)`|
 |$30FA2A29|`void $console_setzerotime()`|
@@ -72,14 +72,15 @@
 |$D7771B72|`void $sprite_alfa_wait(_spr)`|
 |$F6A05538|`func $sprite_create_ext(_page)`|
 |$58B31737|`void $sprite_release(_spr)`|
-|$01B4517C|`void $sprite_xmodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
-|$6F384A3D|`void $sprite_ymodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
+|$01B4517C|`void $sprite_xmodify_define(_spr, _flt2%, _int2, ...)`|*variadic flt int pairs?*|
+|$6F384A3D|`void $sprite_ymodify_define(_spr, _flt2%, _int2, ...)`|*variadic flt int pairs?*|
 |$F2F9DAA8|`func $thread_begin(_func)`|*func defines ctor/dtor*|
 |$CF2B1E50|`void $invalidate_disable()`|
 |$979D1F16|`void $console_off(_int1, _int2)`|*(1, 1) bools?*|
 |$A2743878|`void $console_on(_int1, _int2)`|*(1, 1) bools?*|
 |$6DE6CDFC|`void $invalidate_enable()`|
 |$307F28BC|`void $console_redraw(_int)`|*(-1) time? instant?*|
+|$69DB4512|`func $strstr(_str$, _find$)`|index of string in \_str or -1|
 
 
 <!-- NOT SYSCALLS (previously removed)
