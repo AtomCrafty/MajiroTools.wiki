@@ -49,6 +49,7 @@
 |$265E07D7|`func $sprite_get_page(_int)`|
 |$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _rgb)`|
 |$70612DB5|`func $get_alfapage(_page)`|
+|$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
 
 
 <!-- NOT SYSCALLS
