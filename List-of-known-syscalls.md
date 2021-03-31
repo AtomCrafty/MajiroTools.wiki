@@ -68,6 +68,7 @@
 |$1204D7E8|`void $mk_unwait()`|
 |$65F2E980|`func $page_len_y(_page)`|
 |$F8FD08F6|`func $page_len_x(_page)`|
+|$F80BC9B6|`void $sprite_alfa_define(_spr, _i2, _i3, _i4, _i5, _i6, _i7)`|*variadic?*|
 
 
 <!-- NOT SYSCALLS
