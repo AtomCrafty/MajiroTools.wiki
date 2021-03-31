@@ -76,6 +76,7 @@
 |$6F384A3D|`void $sprite_ymodify_define(_spr, _flt2, _int2, ...)`|*variadic flt int pairs?*|
 |$F2F9DAA8|`func $thread_begin(_func)`|*func defines ctor/dtor*|
 |$CF2B1E50|`void $invalidate_disable()`|
+|$979D1F16|`void $console_off(_int1, _int2)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
