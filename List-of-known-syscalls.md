@@ -35,3 +35,4 @@
 |$FF7C52E6|`void $sprite_alfa_set(_spr, _int)`|
 |$EF4581DC|`func $sprite_create(_1)`|
 |$AB6FEC48|`void $reset_fast_disp()`|
+|$6584F13E|`func $timer()`|
