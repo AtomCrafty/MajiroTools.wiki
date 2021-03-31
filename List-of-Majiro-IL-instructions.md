@@ -1,6 +1,6 @@
 # List of Majiro IL instructions #
 
-Shorthand name is **MJIL**.
+Shorthand name is **MjIL**.
 
 ### External links
 
