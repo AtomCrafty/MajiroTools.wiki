@@ -37,3 +37,4 @@
 |$AB6FEC48|`void $reset_fast_disp()`|
 |$6584F13E|`func $timer()`|
 |$E06200C4|`func $client_width()`|
+|$109CA5DB|`func $atoi(_str)`|
