@@ -16,7 +16,7 @@ Prefixes determine the location of variables, and also identify functions.
 
 ## Postfixes
 
-Postfixes identify the type of a variable, and the type of a function's return. Note that for arrays, it's not known how multi-dimension postfixes are defined. *(it could be `###` or `#3` etc...)*
+Postfixes identify the type of a variable, and the type of a function's return. Although arrays can be accessed with 1~3 dimensions, **all arrays are 3D**, so the `#` prefix does not change with dimensions.
 
 |Char|Type        |
 |:---|:-----------|
@@ -40,7 +40,11 @@ Most scripts will use their own namespace. The source syntax for defining this i
 ```
 
 Local variables and function arguments have no namespace, i.e. `_varname@` is the identifier.
-Global variables have the `@GLOBAL` namespace. When no trailing `@` is added, both local (`@`) and global (`@GLOBAL`) is attempted when looking up variable names <sup>\[citation needed\]</sup>
+Global variables have the `@GLOBAL` namespace.
+
+**Compile behavior:** When no trailing `@` is added, the current scope is assumed, i.e. the current **#group** for the script, and `@` for inside a function. Variable (and possibly) function declarations can explicitly define a different scope if needed.
+
+**Runtime behavior:** When using the `$get_variable` and `$set_variable` syscalls, `@GLOBAL` is appended by default if no namespace is included.
 
 ## Hashing
 
