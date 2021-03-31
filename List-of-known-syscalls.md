@@ -58,6 +58,8 @@
 |$111BD910|`func $get_effectspeed()`|
 |$6ED38886|`void $set_autospeed(_spd)`|
 |$6501CC30|`void $set_mojispeed(_spd)`|
+|$0C93FCB4|`void $set_effectspeed(_spd)`|
+
 
 <!-- NOT SYSCALLS
 
