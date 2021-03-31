@@ -8,14 +8,14 @@
 |$078A756E|`void $event_hook(_str, _func)`|
 |$266A3C79|`func $strupr$(_str)`|
 |$DF644F85|`void $dialog_error_ok(_1, ...)`|variadic|
-|$83D81F59|`$page_create`|
-|$F94B3586|`$page_create_withalfa`|
-|$DAD96289|`$page_create_file`|
-|$57EFA275|`$page_create_file_withalfa`|
-|$C50DFD06|`$page_release`|
-|$56BBBA3A|`$grp_copy`|
-|$6E83677A|`$get_variable`|
-|$CD290AEF|`$set_variable`|
+|$83D81F59|`func $page_create(_w, [_h, _i3])`|*\_rgb?*|
+|$F94B3586|`func $page_create_withalfa(_w, [_h])`|
+|$DAD96289|`func $page_create_file(_str)`|
+|$57EFA275|`func $page_create_file_withalfa(_str)`|
+|$C50DFD06|`void $page_release(_page)`|
+|$56BBBA3A|`void $grp_copy(_page, _x, _y, _w, _h, _page2, _i7, _i8)`|*\_x2, \_y2?*|
+|$6E83677A|`func $get_variable(_str)`|
+|$CD290AEF|`$set_variable`|*TODO*|
 |$76EE6C90|`void $do_event(_str)`|
 |$F3679C34|`void $debugout(_1, _2, _3)`|*vargs?*|
 |$A62AA5EB|`func $is_fast_mode()`|
@@ -70,9 +70,10 @@
 |$F8FD08F6|`func $page_len_x(_page)`|
 |$F80BC9B6|`void $sprite_alfa_define(_spr, _i2, _i3, _i4, _i5, _i6, _i7)`|*variadic?*|
 |$D7771B72|`void $sprite_alfa_wait(_spr)`|
+|$F6A05538|`func $sprite_create_ext(_page)`|
 
 
-<!-- NOT SYSCALLS
+<!-- NOT SYSCALLS (previously removed)
 
 |$AB6FEC48|`void $reset_fast_disp()@CONSOLE`|
 
