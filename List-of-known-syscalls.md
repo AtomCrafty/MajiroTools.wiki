@@ -88,6 +88,7 @@
 |$818A4B92|`void $reset_fast_mode()`|
 |$4E1EB9D0|`void $areaevent_reset()`|
 |$A7C6E918|`void $areaevent_setdefault($_lclick, $_rclick, $_mclick, $_mroll)`|setup mouse events, and pass callback functions|
+|$F8D18340|`void $areaevent_set(_id, _x, _y, _xl, _yl, $_on, $_off, $_click)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
