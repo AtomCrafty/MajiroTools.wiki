@@ -22,7 +22,7 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `EDF9F4F1` | `VM_Run` → `sub_ECCEC0`        |                 |
 | `4A6BF175` | `VM_Run` → `sub_ECCEC0`        |                 |
 | `5CF65741` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `2BF167D7` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `2BF167D7` | `VM_Run` → `sub_ECCEC0`        | `POPUP_F9`      |
 | `CA908215` | `VM_Run` → `sub_ECCEC0`        |                 |
 | `24B05F59` | `VM_Run` → `sub_ECCEC0`        |                 |
 | `38579896` | `WinMain`                      | `HOT_RESET`     |
