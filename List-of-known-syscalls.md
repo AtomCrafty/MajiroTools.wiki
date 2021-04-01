@@ -83,7 +83,7 @@
 |$69DB4512|`func $strstr(_str$, _find$)`|index of string in \_str or -1|
 |$B0C8F550|`func $strlen(_str$)`|
 |$05EA6E4D|`func $get_last_msg$()`|
-|$F8004993|`func $save_point(_saveinfo$)`|\_saveinfo$ is text displayed save menus, such as current message, time of save creation, etc.|
+|$F8004993|`void $save_point(_saveinfo$)`|\_saveinfo$ is text displayed save menus, such as current message, time of save creation, etc.|
 
 
 <!-- NOT SYSCALLS (previously removed)
