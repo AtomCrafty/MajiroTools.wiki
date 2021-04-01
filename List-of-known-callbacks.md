@@ -27,3 +27,4 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `24B05F59` | `VM_Run` → `sub_ECCEC0`        |                 |
 | `38579896` | `WinMain`                      | `HOT_RESET`     |
 | `ec771b85` | never (game specific?)         | `X_CONTROL`     |
+| `25c4d49f` |                                | `VOICE_END`     |
