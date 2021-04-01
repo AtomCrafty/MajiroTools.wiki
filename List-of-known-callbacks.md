@@ -13,18 +13,19 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `47bb540c` | `op.841`                       | `CONSOLE_WROTE` |
 | `f7a4c8d8` | `op.841`, `sys.a2743878`       | `CONSOLE_ON`    |
 | `0d9b7f0e` | `sys.979d1f16`                 | `CONSOLE_OFF`   |
-| `42629f01` | `VM_Run` → `sub_ECCE90`        |                 |
-| `aaf02220` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `7ce76169` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `5399d3af` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `57B19BF8` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `AD050BFF` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `EDF9F4F1` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `4A6BF175` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `5CF65741` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `42629f01` | `VM_Run` → `sub_ECCE90`        |(*POPUP_F0?*)    |
+| `aaf02220` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F1?*)    |
+| `7ce76169` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F2?*)    |
+| `5399d3af` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F3?*)    |
+| `57B19BF8` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F4?*)    |
+| `AD050BFF` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F5?*)    |
+| `EDF9F4F1` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F6?*)    |
+| `4A6BF175` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F7?*)    |
+| `5CF65741` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F8?*)    |
 | `2BF167D7` | `VM_Run` → `sub_ECCEC0`        | `POPUP_F9`      |
-| `CA908215` | `VM_Run` → `sub_ECCEC0`        |                 |
-| `24B05F59` | `VM_Run` → `sub_ECCEC0`        |                 |
+| `CA908215` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F10?*)   |
+| `24B05F59` | `VM_Run` → `sub_ECCEC0`        |(*POPUP_F11?*)   |
 | `38579896` | `WinMain`                      | `HOT_RESET`     |
 | `ec771b85` | never (game specific?)         | `X_CONTROL`     |
 | `25c4d49f` |                                | `VOICE_END`     |
+| `cee99f1a` |                                | `GAIZI_RECOVER` |
