@@ -90,6 +90,7 @@
 |$A7C6E918|`void $areaevent_setdefault($_lclick, $_rclick, $_mclick, $_mroll)`|setup mouse events, and pass callback functions|
 |$F8D18340|`void $areaevent_set(_id, _x, _y, _xl, _yl, $_on, $_off, $_click)`|
 |$0E42730D|`func $console_curpos_x()`|
+|$934D927B|`func $console_curpos_y()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
