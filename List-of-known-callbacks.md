@@ -29,3 +29,4 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `ec771b85` | never (game specific?)         | `X_CONTROL`     |
 | `25c4d49f` |                                | `VOICE_END`     |
 | `cee99f1a` |                                | `GAIZI_RECOVER` |
+| `34e4ed31` |                                | `RECOVER_FAST`  |
