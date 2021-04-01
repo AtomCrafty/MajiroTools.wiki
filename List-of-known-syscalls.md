@@ -85,6 +85,7 @@
 |$05EA6E4D|`func $get_last_msg$()`|
 |$F8004993|`void $save_point(_saveinfo$)`|\_saveinfo$ is text displayed save menus, such as current message, time of save creation, etc.|
 |$FAC4F361|`void $set_auto_mode()`|
+|$818A4B92|`void $reset_fast_mode()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
