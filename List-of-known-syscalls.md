@@ -91,6 +91,7 @@
 |$F8D18340|`void $areaevent_set(_id, _x, _y, _xl, _yl, $_on, $_off, $_click)`|
 |$0E42730D|`func $console_curpos_x()`|
 |$934D927B|`func $console_curpos_y()`|
+|$C29B30E3|`void $sprite_animate_define(_spr, _frm, _spd, ...)`|(\_frm, \_spd) variadic|
 
 
 <!-- NOT SYSCALLS (previously removed)
