@@ -92,6 +92,7 @@
 |$0E42730D|`func $console_curpos_x()`|
 |$934D927B|`func $console_curpos_y()`|
 |$C29B30E3|`void $sprite_animate_define(_spr, _frm, _spd, ...)`|(\_frm, \_spd) variadic|
+|$3A3BFB29|`void $areaevent_check()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
