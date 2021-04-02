@@ -104,6 +104,7 @@
 |$ED84E320|`void $sound3(_name$)`|
 |$008ACBC0|`func $mk_wait()`|
 |$3704c919|`void $exit()`|
+|$3a3ca0f1|`void $do_load(_int)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
