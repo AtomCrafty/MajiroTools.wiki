@@ -106,6 +106,7 @@
 |$3704c919|`void $exit()`|
 |$3a3ca0f1|`void $do_load(_num)`|\_num=9999 used for quick load|
 |$89018dd1|`void $do_save(_num)`|\_num=9999 used for quick save|
+|$4ffab7c4|`func $is_save_menu_disable()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
