@@ -102,6 +102,7 @@
 |$C29B30E3|`void $sprite_animate_define(_spr, _frm, _spd, ...)`|(\_frm, \_spd) variadic|
 |$3A3BFB29|`void $areaevent_check()`|
 |$ED84E320|`void $sound3(_name$)`|
+|$008ACBC0|`void $mk_wait()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
