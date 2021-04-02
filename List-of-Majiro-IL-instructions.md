@@ -125,7 +125,7 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x1B1 |`st.f <field>`     |Store value of type float into variable.|
 |0x1B2 |`st.s <field>`     |Store value of type string into variable.|
 |0x1B3 |`st.iarr <field>`  |Store value of type int\[\] into variable.|
-|0x1B4 |`st.farr <field>`  |Store value of type float\[\] into variable.|
+|0x1B4 |`st.rarr <field>`  |Store value of type float\[\] into variable.|
 |0x1B5 |`st.sarr <field>`  |Store value of type string\[\] into variable.|
 |0x1B8 |`st.mul.i <field>` |Compound multiply, then store value of type int into variable.|
 |0x1B9 |`st.mul.r <field>` |Compound multiply, then store value of type float into variable. (accepts int)|
@@ -152,7 +152,7 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x211 |`stp.f <field>`     |Pop a value of type float into variable.|
 |0x212 |`stp.s <field>`     |Pop a value of type string into variable.|
 |0x213 |`stp.iarr <field>`  |Pop a value of type int\[\] into variable.|
-|0x214 |`stp.farr <field>`  |Pop a value of type float\[\] into variable.|
+|0x214 |`stp.rarr <field>`  |Pop a value of type float\[\] into variable.|
 |0x215 |`stp.sarr <field>`  |Pop a value of type string\[\] into variable.|
 |0x218 |`stp.mul.i <field>` |Compound multiply, then pop value of type int into variable.|
 |0x219 |`stp.mul.r <field>` |Compound multiply, then pop value of type float into variable. (accepts int)|
@@ -235,30 +235,30 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x82D |`brtrue <int32 (target)>` |Branch to target if value is non-zero (**true**).|
 |0x82E |`brfalse <int32 (target)>`|Branch to target if value is zero (**false**).|
 |0x82F |`pop`                     |Pop value from the stack.|
-|0x830 |`br.v <int32 (target)>`   |**(unk)** Branch to target and store value in thread-local var **$11F91FD3**.|
-|0x831 |`bne.v <int32 (target)>`  |**(unk)** Branch to target if value not equals thread-local var **$11F91FD3**.|
-|0x832 |`bgt.v <int32 (target)>`  |**(unk)** Branch to target if value greater than thread-local var **$11F91FD3**.|
-|0x833 |`bge.v <int32 (target)>`  |**(unk)** Branch to target if value greater or equals thread-local var **$11F91FD3**.|
+|0x830 |`br.v <int32 (target)>`   |Branch to target and store value in thread-local var **$11F91FD3** (condition).<br>Start of non-sequential switch statement.|
+|0x831 |`bne.v <int32 (target)>`  |Branch to target if value not equals **br.v** condition.|
+|0x832 |`bgt.v <int32 (target)>`  |Branch to target if value greater than **br.v** condition.|
+|0x833 |`bge.v <int32 (target)>`  |Branch to target if value greater or equals **br.v** condition.|
 |0x834 |`syscall <method, uint16 (argC)>`      |Call system function with argC arguments from the stack.|
 |0x835 |`syscallp <method, uint16 (argC)>`     |Call (void return) system function with argC arguments from the stack.|
 |0x836 |`argcheck <uint16 (N), uint8 (t1..tN)>`|Confirms n arguments on stack match t types (func sig check).|
 |0x837 |`ldelem <field>`         |Load the array element at indices onto the top of the stack.|
-|0x838 |`ble.v <int32 (target)>` |**(unk)** Branch to target if value lower or equals thread-local var **$11F91FD3**.|
-|0x839 |`blt.v <int32 (target)>` |**(unk)** Branch to target if value lower than thread-local var **$11F91FD3**.|
+|0x838 |`ble.v <int32 (target)>` |Branch to target if value lower or equals **br.v** condition.|
+|0x839 |`blt.v <int32 (target)>` |Branch to target if value lower than **br.v** condition.|
 |0x83A |`line <uint16 (num)>`    |Inform a debugger of the script source line number.|
-|0x83B |`bsel.1 <int32 (target)>`|**(unk)** Set branch target AIP:1.|
-|0x83C |`bsel.3 <int32 (target)>`|**(unk)** Set branch target AIP:3.|
-|0x83D |`bsel.2 <int32 (target)>`|**(unk)** Set branch target AIP:2.|
+|0x83B |`bsel.1 <int32 (target)>`|**(unk)** Set branch target AIP:1 (setskip).|
+|0x83C |`bsel.3 <int32 (target)>`|**(unk)** Set branch target AIP:3 (*setskip?*).|
+|0x83D |`bsel.2 <int32 (target)>`|**(unk)** Set branch target AIP:2 (setskip).|
 |0x83E |`conv.i`       |Convert float to int, pushing int on stack.|
 |0x83F |`conv.r`       |Convert int to float, pushing float on stack.|
 |0x840 |`text <string>`|**(VN)** Append to text/message buffer.|
 |0x841 |`proc`         |**(unk, VN)** Process text buffer created by **text**.<br>Listed as **marker** in [mjdisasm.ml][], and as **ProcessString** in [MjoParser.py][].<br>In asm, opcode has int param. **2** passed in **bytecode**, **8** passed in **syscall $wait ($59180bbb)**.|
 |0x842 |`ctrl <string>`|**(VN)** Process escape sequences based on the defined string character.<br>"p" : **pause**, "w" : **cls**|
-|0x843 |`bsel.x <int32 (target)>`|**(unk)** Set branch targets AIP:1, AIP:2, AIP:3.|
-|0x844 |`bsel.clr`     |**(unk)** Dest for **op.83b**, **op83c**, **op.83d** branch targets. [MjoParser.py][] : **ClearJumpTbl**.|
+|0x843 |`bsel.x <int32 (target)>`|**(unk)** Set branch targets AIP:1, AIP:2, AIP:3 (*setskip?*).|
+|0x844 |`bsel.clr`     |**(unk)** Clear branch targets set by **bsel.#** instructions. [MjoParser.py][] : **ClearJumpTbl**.|
 |0x845 |`bsel.4 <int32 (target)>`|**(unk)** Set branch target AIP:4. [MjoParser.py][] : **SetJmpAddr3**.|
-|0x846 |`bsel.jmp.4`   |**(unk)** Jump to branch target AIP:4 (set to **bsel.4**, **op.845**).|
-|0x847 |`bsel.5 <int32 (target)>`|**(unk)** Set branch target AIP:5. [MjoParser.py][] : **SetJmpAddr4**.|
+|0x846 |`bsel.jmp.4`   |**(unk)** Jump to branch target AIP:4 (set by **bsel.4**, **op.845**).|
+|0x847 |`bsel.5 <int32 (target)>`|Set branch target AIP:5 (destructor). [MjoParser.py][] : **SetJmpAddr4**.|
 |0x850 |`switch <uint16 (N), int32 (t1..tN)>`|Jump to one of n targets t.<br>(Note: target offsets are relative to the *end of operand*, not *end of instruction*)|
 
 
