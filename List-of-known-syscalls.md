@@ -2,6 +2,14 @@
 
 **Note:** void return type is listed with signature until a non-void `syscall` opcode is found using it. Function arguments are determined based off encountered uses.
 
+### Possible Syscalls
+
+|Hash     |Signature|Notes|
+|:--------|:--------|:----|
+|$10DB0A43|`void $load_library(_name$)`|Seen repeatedly in a huge list going through most script names (no ext).|
+
+## Named syscalls
+
 |Hash     |Signature|Notes|
 |:--------|:--------|:----|
 |$1295BBDA|`void $event_hook_after(_str$, _func)`|
