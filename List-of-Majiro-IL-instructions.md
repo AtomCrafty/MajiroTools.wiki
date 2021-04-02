@@ -259,7 +259,7 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x845 |`bsel.4 <int32 (target)>`|**(unk)** Set branch target AIP:4. [MjoParser.py][] : **SetJmpAddr3**.|
 |0x846 |`bsel.jmp.4`   |**(unk)** Jump to branch target AIP:4 (set to **bsel.4**, **op.845**).|
 |0x847 |`bsel.5 <int32 (target)>`|**(unk)** Set branch target AIP:5. [MjoParser.py][] : **SetJmpAddr4**.|
-|0x850 |`switch <uint16 (N), int32 (t1..tN)>`|Jump to one of n targets t.|
+|0x850 |`switch <uint16 (N), int32 (t1..tN)>`|Jump to one of n targets t.<br>(Note: target offsets are relative to the *end of operand*, not *end of instruction*)|
 
 
 <!-- MARKDOWN REFERENCES -->
