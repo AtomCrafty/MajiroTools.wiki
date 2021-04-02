@@ -89,16 +89,16 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x152 |`glt.s`    |Push 1 (of type int) if string value1 greater than value2, else push 0. (case insensitive)|
 |0x158 |`ceq.i`    |Push 1 (of type int) if integer value1 equals value2, else push 0.|
 |0x159 |`ceq.r`    |Push 1 (of type int) if floating-point value1 equals value2, else push 0. (accepts int)|
-|0x15A |`ceq.i`    |Push 1 (of type int) if string value1 equals value2, else push 0. (case insensitive)|
+|0x15A |`ceq.s`    |Push 1 (of type int) if string value1 equals value2, else push 0. (case insensitive)|
 |0x15B |`ceq.iarr` |Push 1 (of type int) if integer array1 equals array2, else push 0.|
 |0x15C |`ceq.rarr` |Push 1 (of type int) if floating-point array1 equals array2, else push 0. (accepts int)|
-|0x15D |`ceq.iarr` |Push 1 (of type int) if string array1 equals array2, else push 0. (case insensitive)|
+|0x15D |`ceq.sarr` |Push 1 (of type int) if string array1 equals array2, else push 0. (case insensitive)|
 |0x160 |`cne.i`    |Push 1 (of type int) if integer value1 not equals value2, else push 0.|
 |0x161 |`cne.r`    |Push 1 (of type int) if floating-point value1 not equals value2, else push 0. (accepts int)|
-|0x162 |`cne.i`    |Push 1 (of type int) if string value1 not equals value2, else push 0. (case insensitive)|
+|0x162 |`cne.s`    |Push 1 (of type int) if string value1 not equals value2, else push 0. (case insensitive)|
 |0x163 |`cne.iarr` |Push 1 (of type int) if integer array1 not equals array2, else push 0.|
 |0x164 |`cne.rarr` |Push 1 (of type int) if floating-point array1 not equals array2, else push 0. (accepts int)|
-|0x165 |`cne.iarr` |Push 1 (of type int) if string array1 not equals array2, else push 0. (case insensitive)|
+|0x165 |`cne.sarr` |Push 1 (of type int) if string array1 not equals array2, else push 0. (case insensitive)|
 |0x168 |`xor`      |Bitwise XOR of integer values, returns an integer.|
 |0x168 |`xor.i`    |(alias for **xor**)|
 |0x170 |`andl`     |Push 1 (of type int) if both of two integer values are non-zero, else push 0.|
