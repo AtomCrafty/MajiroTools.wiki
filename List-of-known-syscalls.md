@@ -103,6 +103,7 @@
 |$3A3BFB29|`void $areaevent_check()`|
 |$ED84E320|`void $sound3(_name$)`|
 |$008ACBC0|`func $mk_wait()`|
+|$3704c919|`void $exit()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
