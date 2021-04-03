@@ -103,10 +103,11 @@
 |$3A3BFB29|`void $areaevent_check()`|
 |$ED84E320|`void $sound3(_name$)`|
 |$008ACBC0|`func $mk_wait()`|
-|$3704c919|`void $exit()`|
-|$3a3ca0f1|`void $do_load(_num)`|\_num=9999 used for quick load|
-|$89018dd1|`void $do_save(_num)`|\_num=9999 used for quick save|
-|$4ffab7c4|`func $is_save_menu_disable()`|
+|$3704C919|`void $exit()`|
+|$3A3CA0F1|`void $do_load(_num)`|\_num=9999 used for quick load|
+|$89018DD1|`void $do_save(_num)`|\_num=9999 used for quick save|
+|$4FFAB7C4|`func $is_save_menu_disable()`|
+|$25401A1F|`func $strright$(_str$, _int2)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
