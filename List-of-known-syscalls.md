@@ -111,6 +111,7 @@
 |$35A89417|`void $fontout(_name$, [_xl, _yl])`|
 |$57F6310D|`void $fontout_locate(_page, _xl, _yl)`|
 |$90816C6E|`void $fontout_color(_fg, _bg)`|
+|$E186D19A|`void $fontout_font(_name$, _yl, _xl, _isproportional)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
