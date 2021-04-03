@@ -81,12 +81,12 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x140 |`clt.i`    |Push 1 (of type int) if integer value1 lower than value2, else push 0.|
 |0x141 |`clt.r`    |Push 1 (of type int) if floating-point value1 lower than value2, else push 0.|
 |0x142 |`clt.s`    |Push 1 (of type int) if string value1 lower than value2, else push 0. (case insensitive)|
-|0x148 |`gle.i`    |Push 1 (of type int) if integer value1 greater or equals value2, else push 0.|
-|0x149 |`gle.r`    |Push 1 (of type int) if floating-point value1 greater or equals value2, else push 0. (accepts int)|
-|0x14A |`gle.s`    |Push 1 (of type int) if string value1 greater or equals value2, else push 0. (case insensitive)|
-|0x150 |`glt.i`    |Push 1 (of type int) if integer value1 greater than value2, else push 0.|
-|0x151 |`glt.r`    |Push 1 (of type int) if floating-point value1 greater than value2, else push 0. (accepts int)|
-|0x152 |`glt.s`    |Push 1 (of type int) if string value1 greater than value2, else push 0. (case insensitive)|
+|0x148 |`cge.i`    |Push 1 (of type int) if integer value1 greater or equals value2, else push 0.|
+|0x149 |`cge.r`    |Push 1 (of type int) if floating-point value1 greater or equals value2, else push 0. (accepts int)|
+|0x14A |`cge.s`    |Push 1 (of type int) if string value1 greater or equals value2, else push 0. (case insensitive)|
+|0x150 |`cgt.i`    |Push 1 (of type int) if integer value1 greater than value2, else push 0.|
+|0x151 |`cgt.r`    |Push 1 (of type int) if floating-point value1 greater than value2, else push 0. (accepts int)|
+|0x152 |`cgt.s`    |Push 1 (of type int) if string value1 greater than value2, else push 0. (case insensitive)|
 |0x158 |`ceq.i`    |Push 1 (of type int) if integer value1 equals value2, else push 0.|
 |0x159 |`ceq.r`    |Push 1 (of type int) if floating-point value1 equals value2, else push 0. (accepts int)|
 |0x15A |`ceq.s`    |Push 1 (of type int) if string value1 equals value2, else push 0. (case insensitive)|
