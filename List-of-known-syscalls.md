@@ -50,7 +50,7 @@
 |$25401A1F|`func $strright$(_str$, _start)`|
 |$E5C70196|`func $get_mojispeed()`|
 |$C5270429|`func $get_font_name$()`|
-|$708B0256|`void $sound2(_str1$, _int2)`|
+|$708B0256|`void $sound2(_fileName$, [_flags = 0])`|
 |$892E9B20|`func $mk_read()`|
 |$EE6B328D|`func $timer_progress(_int1, _int2, _int3)`|
 |$30FA2A29|`void $console_setzerotime()`|
