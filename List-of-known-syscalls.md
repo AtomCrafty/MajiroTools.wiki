@@ -127,6 +127,7 @@
 |$FDDF6C40|`void $grp_extboxfill(_page, _x, _y, _xl, _yl, _int6, _int7)`|*\_outline, \_fill?*|
 |$546F69C3|`void $sound2_stop()`|
 |$9EF1DDC3|`void $set_fast_mode()`|
+|$DFDBA8E4|`void $sprite_animate_add(_spr, _frm, _spd)`|*variadic?*|
 
 
 <!-- NOT SYSCALLS (previously removed)
