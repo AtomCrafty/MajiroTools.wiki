@@ -115,6 +115,7 @@
 |$959B0A16|`func $abs(_int)`|
 |$8C283F7F|`func $client_height()`|
 |$D3C06820|`func $pic_is_exist(_name$)`|
+|$DFD5599E|`void $invalidate_rect(_page, _x, _y, _xl, _yl)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
