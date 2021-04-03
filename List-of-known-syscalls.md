@@ -37,9 +37,9 @@
 |$D1F672C7|`void $voice_wait()`|
 |$EE154520|`func $get_autospeed()`|
 |$CF35F0E3|`void $wait(_int)`|
-|$661AFB43|`void $sprite_rotate(_1, _int2)`|
-|$E119D5BA|`void $sprite_move(_1, _int2, _int3)`|
-|$4A02D664|`void $sprite_priority_high(_1)`|
+|$661AFB43|`void $sprite_rotate(_spr, _int2)`|
+|$E119D5BA|`void $sprite_move(_spr, _int2, _int3)`|
+|$4A02D664|`void $sprite_priority_high(_spr)`|
 |$FF7C52E6|`void $sprite_alfa_set(_spr, _int)`|
 |$EF4581DC|`func $sprite_create(_1)`|
 |$6584F13E|`func $timer()`|
@@ -55,7 +55,7 @@
 |$EE6B328D|`func $timer_progress(_start, _duration, _factor)`| `_factor * min(_duration, now - _start) / _duration`
 |$30FA2A29|`void $console_setzerotime()`|
 |$924EE3EB|`func $rgb(_r, _g, _b)`|
-|$265E07D7|`func $sprite_get_page(_int)`|
+|$265E07D7|`func $sprite_get_page(_spr)`|
 |$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _rgb)`|
 |$70612DB5|`func $get_alfapage(_page)`|
 |$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
