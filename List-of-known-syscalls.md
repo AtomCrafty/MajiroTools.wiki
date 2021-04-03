@@ -47,6 +47,7 @@
 |$109CA5DB|`func $atoi(_str$)`|
 |$8AEF9167|`func $strmid$(_str$, _start, _length)`|
 |$06906970|`func $strleft$(_str$, _length)`|
+|$25401A1F|`func $strright$(_str$, _start)`|
 |$E5C70196|`func $get_mojispeed()`|
 |$C5270429|`func $get_font_name$()`|
 |$708B0256|`void $sound2(_str1$, _int2)`|
@@ -107,7 +108,6 @@
 |$3A3CA0F1|`void $do_load(_num)`|\_num=9999 used for quick load|
 |$89018DD1|`void $do_save(_num)`|\_num=9999 used for quick save|
 |$4FFAB7C4|`func $is_save_menu_disable()`|
-|$25401A1F|`func $strright$(_str$, _start)`|
 |$35A89417|`void $fontout(_name$, [_xl, _yl])`|
 |$57F6310D|`void $fontout_locate(_page, _xl, _yl)`|
 |$90816C6E|`void $fontout_color(_fg, _bg)`|
