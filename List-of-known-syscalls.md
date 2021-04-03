@@ -60,7 +60,7 @@
 |$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _color)`|
 |$FDDF6C40|`void $grp_extboxfill(_page, _x, _y, _w, _h, _color, _transparency)`| _transparency: 1 -> fully opaque, 256 -> no effect
 |$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _w, _h, _color)`|
-|$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, _int8)`|
+|$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, [_int8])`|
 |$70612DB5|`func $get_alfapage(_page)`|
 |$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
 |$D4066E31|`void $histbuff_disable()`|
