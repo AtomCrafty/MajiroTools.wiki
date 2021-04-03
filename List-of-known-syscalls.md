@@ -21,7 +21,6 @@
 |$DAD96289|`func $page_create_file(_str$)`|
 |$57EFA275|`func $page_create_file_withalfa(_str$)`|
 |$C50DFD06|`void $page_release(_page)`|
-|$56BBBA3A|`void $grp_copy(_srcpage, _x, _y, _xl, _yl, _dstpage, [_i7, _i8])`|*\_x2, \_y2?*|
 |$6E83677A|`func $get_variable(_str$)`|
 |$CD290AEF|`$set_variable`|*TODO*|
 |$76EE6C90|`void $do_event(_str$)`|
@@ -56,11 +55,12 @@
 |$30FA2A29|`void $console_setzerotime()`|
 |$924EE3EB|`func $rgb(_r, _g, _b)`|
 |$265E07D7|`func $sprite_get_page(_spr)`|
+|$56BBBA3A|`void $grp_copy(_srcpage, _x, _y, _xl, _yl, _dstpage, [_i7, _i8])`|*\_x2, \_y2?*|
+|$30636D6E|`void $grp_extcopy(_page, _x, _y, _xl, _yl, _page2, _int7, _int8)`|
 |$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _color)`|
 |$FDDF6C40|`void $grp_extboxfill(_page, _x, _y, _w, _h, _color, _transparency)`| _transparency: 1 -> fully opaque, 256 -> no effect
+|$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _w, _h, _color)`|
 |$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, _int8)`|
-|$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _xl, _yl, _rgb)`|
-|$30636D6E|`void $grp_extcopy(_page, _x, _y, _xl, _yl, _page2, _int7, _int8)`|
 |$70612DB5|`func $get_alfapage(_page)`|
 |$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
 |$D4066E31|`void $histbuff_disable()`|
