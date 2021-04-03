@@ -56,7 +56,11 @@
 |$30FA2A29|`void $console_setzerotime()`|
 |$924EE3EB|`func $rgb(_r, _g, _b)`|
 |$265E07D7|`func $sprite_get_page(_spr)`|
-|$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _rgb)`|
+|$D01BE374|`void $grp_boxfill(_page, _x, _y, _w, _h, _color)`|
+|$FDDF6C40|`void $grp_extboxfill(_page, _x, _y, _w, _h, _color, _transparency)`| _transparency: 1 -> fully opaque, 256 -> no effect
+|$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, _int8)`|
+|$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _xl, _yl, _rgb)`|
+|$30636D6E|`void $grp_extcopy(_page, _x, _y, _xl, _yl, _page2, _int7, _int8)`|
 |$70612DB5|`func $get_alfapage(_page)`|
 |$06B3C8AC|`void $console_font(_name$, _yl, _xl, _ystep, _isproportional)`|
 |$D4066E31|`void $histbuff_disable()`|
@@ -116,15 +120,11 @@
 |$8C283F7F|`func $client_height()`|
 |$D3C06820|`func $pic_is_exist(_name$)`|
 |$DFD5599E|`void $invalidate_rect(_page, _x, _y, _xl, _yl)`|
-|$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, _int8)`|
-|$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _xl, _yl, _rgb)`|
-|$30636D6E|`void $grp_extcopy(_page, _x, _y, _xl, _yl, _page2, _int7, _int8)`|
 |$C2C3C4F4|`func $sprite_create_file(_name$, [_int1, _int2, _int3, _int4])`|
 |$F9705332|`void $page_set_antidata(_int1, _int2)`|
 |$5548EF5E|`void $sprite_priority_high_single(_spr1, _spr2)`|
 |$539B07BC|`func $pic_len_x(_name$)`|
 |$CE94E6CA|`func $pic_len_y(_name$)`|
-|$FDDF6C40|`void $grp_extboxfill(_page, _x, _y, _xl, _yl, _int6, _int7)`|*\_outline, \_fill?*|
 |$546F69C3|`void $sound2_stop()`|
 |$9EF1DDC3|`void $set_fast_mode()`|
 |$DFDBA8E4|`void $sprite_animate_add(_spr, _frm, _spd)`|*variadic?*|
