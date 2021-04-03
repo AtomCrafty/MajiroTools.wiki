@@ -110,6 +110,7 @@
 |$25401A1F|`func $strright$(_str$, _int2)`|
 |$35A89417|`void $fontout(_name$, [_xl, _yl])`|
 |$57F6310D|`void $fontout_locate(_page, _xl, _yl)`|
+|$90816C6E|`void $fontout_color(_fg, _bg)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
