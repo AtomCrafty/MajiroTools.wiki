@@ -117,6 +117,7 @@
 |$D3C06820|`func $pic_is_exist(_name$)`|
 |$DFD5599E|`void $invalidate_rect(_page, _x, _y, _xl, _yl)`|
 |$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, _int8)`|
+|$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _xl, _yl, _rgb)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
