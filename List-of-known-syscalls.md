@@ -21,11 +21,11 @@
 |$DAD96289|`func $page_create_file(_str$)`|
 |$57EFA275|`func $page_create_file_withalfa(_str$)`|
 |$C50DFD06|`void $page_release(_page)`|
-|$56BBBA3A|`void $grp_copy(_page, _x, _y, _w, _h, _page2, _i7, _i8)`|*\_x2, \_y2?*|
+|$56BBBA3A|`void $grp_copy(_srcpage, _x, _y, _xl, _yl, _dstpage, [_i7, _i8])`|*\_x2, \_y2?*|
 |$6E83677A|`func $get_variable(_str$)`|
 |$CD290AEF|`$set_variable`|*TODO*|
 |$76EE6C90|`void $do_event(_str$)`|
-|$F3679C34|`void $debugout(_1, _2, _3)`|*vargs?*|
+|$F3679C34|`void $debugout(_1, ...)`|variadic|
 |$A62AA5EB|`func $is_fast_mode()`|
 |$C21F8B49|`func $is_auto_mode()`|
 |$619DE833|`func $is_report_no_pic()`|
@@ -68,8 +68,8 @@
 |$6501CC30|`void $set_mojispeed(_spd)`|
 |$0C93FCB4|`void $set_effectspeed(_spd)`|
 |$44B5C4ED|`void $save_menu_disable()`|
-|$81CE0485|`void $fast_mode_disable()`|
-|$60085FA4|`void $mouse_disable()`|
+|$81CE0485|`func $fast_mode_disable()`|returns previous state|
+|$60085FA4|`func $mouse_disable()`|returns previous state|
 |$4D849AA6|`void $save_menu_enable()`|
 |$8C7F4C1E|`void $fast_mode_enable()`|
 |$44BC7555|`void $mouse_enable()`|
