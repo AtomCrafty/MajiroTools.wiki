@@ -124,6 +124,7 @@
 |$5548EF5E|`void $sprite_priority_high_single(_spr1, _spr2)`|
 |$539B07BC|`func $pic_len_x(_name$)`|
 |$CE94E6CA|`func $pic_len_y(_name$)`|
+|$FDDF6C40|`void $grp_extboxfill(_page, _x, _y, _xl, _yl, _int6, _int7)`|*\_outline, \_fill?*|
 
 
 <!-- NOT SYSCALLS (previously removed)
