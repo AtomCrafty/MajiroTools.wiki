@@ -113,6 +113,7 @@
 |$90816C6E|`void $fontout_color(_fg, _bg)`|
 |$E186D19A|`void $fontout_font(_name$, _yl, _xl, _isproportional)`|
 |$959B0A16|`func $abs(_int)`|
+|$8C283F7F|`func $client_height()`|
 
 
 <!-- NOT SYSCALLS (previously removed)
