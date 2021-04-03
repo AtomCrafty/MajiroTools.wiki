@@ -109,6 +109,7 @@
 |$4FFAB7C4|`func $is_save_menu_disable()`|
 |$25401A1F|`func $strright$(_str$, _int2)`|
 |$35A89417|`void $fontout(_name$, [_xl, _yl])`|
+|$57F6310D|`void $fontout_locate(_page, _xl, _yl)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
