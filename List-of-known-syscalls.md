@@ -16,8 +16,8 @@
 |$078A756E|`void $event_hook(_str$, _func)`|
 |$266A3C79|`func $strupr$(_str$)`|
 |$DF644F85|`void $dialog_error_ok(_1, ...)`|variadic|
-|$83D81F59|`func $page_create(_w, [_h, _i3])`|*\_rgb?*|
-|$F94B3586|`func $page_create_withalfa(_w, [_h])`|
+|$83D81F59|`func $page_create(_w, _h, [_color = 1])`| _color: 1 -> 32 bpp, 0 -> 8 bpp
+|$F94B3586|`func $page_create_withalfa(_w, _h, [_color = 1])`| _color: 1 -> 32 bpp, 0 -> 8 bpp
 |$DAD96289|`func $page_create_file(_str$)`|
 |$57EFA275|`func $page_create_file_withalfa(_str$)`|
 |$C50DFD06|`void $page_release(_page)`|
