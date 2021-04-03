@@ -114,6 +114,7 @@
 |$E186D19A|`void $fontout_font(_name$, _yl, _xl, _isproportional)`|
 |$959B0A16|`func $abs(_int)`|
 |$8C283F7F|`func $client_height()`|
+|$D3C06820|`func $pic_is_exist(_name$)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
