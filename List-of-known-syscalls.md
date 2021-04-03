@@ -122,6 +122,7 @@
 |$C2C3C4F4|`func $sprite_create_file(_name$, [_int1, _int2, _int3, _int4])`|
 |$F9705332|`void $page_set_antidata(_int1, _int2)`|
 |$5548EF5E|`void $sprite_priority_high_single(_spr1, _spr2)`|
+|$539B07BC|`$pic_len_x(_name$)`|
 
 
 <!-- NOT SYSCALLS (previously removed)
