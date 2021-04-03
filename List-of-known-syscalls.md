@@ -119,6 +119,7 @@
 |$FD128A61|`void $grp_sepia(_page, _x, _y, _xl, _yl, _low, _high, _int8)`|
 |$61BAE53C|`void $grp_mulboxfill(_page, _x, _y, _xl, _yl, _rgb)`|
 |$30636D6E|`void $grp_extcopy(_page, _x, _y, _xl, _yl, _page2, _int7, _int8)`|
+|$C2C3C4F4|`func $sprite_create_file(_name$, [_int1, _int2, _int3, _int4])`|
 
 
 <!-- NOT SYSCALLS (previously removed)
