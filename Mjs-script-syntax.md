@@ -82,8 +82,10 @@ setskip, constructor, destructor
 __SYS__NumParams // number of arguments passed to function
 ```
 
-## Variable declaration
+## Declarations
 
+### Variable declaration
+All user-variables are required to be defined ahead of time, in similar fashion to C. Though they do not need to appear immediately at the beginning of a function, just before their usage. Variables probably do not support declarations *with* assignment, which includes for declarations within for loops.
 ```js
 var _onevar, _morevar;
 var _local_var;       // value is stored in stack-frame
@@ -92,13 +94,60 @@ var @savefile_var;    // value is stored in save-game
 var #persistent_var;  // value is stored globally, and persists even when rebooting the game
 ```
 
-## Function declaration
-
+### Function declaration
+Function declarations also follow similar patterns to C. The **void** argument seems to be mandatory when no argument's exist.
 ```js
-void $function_without_return(void) {
-}
-func $function_with_return(void) {
+void $function_with_no_args(void) {
 }
 void $function_with_args(_arg1, _another_arg, _str_arg$) {
+}
+func $function_returns_int(void) {
+}
+func $function_returns_string$(void) {
+}
+func $function_returns_floatarray%#(void) {
+}
+```
+
+#### Function predeclaration
+
+```cpp
+// predeclared function contained within same script
+func $check_font_change_only(void);
+
+// predeclared functions from pic.mjo
+func $picpic_shortfix$@PIC(_fn$);
+void $pic_unpack_zyouzan@PIC(_to, _fn$[, _xin, _yin]);
+
+// predeclared function from pic.mjo (within a function)
+void $ame_stop@PIC();
+$ame_stop@PIC(); // called immediately afterwards
+```
+
+## Special block syntaxes
+
+There are 3 identified types of special blocks seen in Majiro source scripts.
+
+#### constructor
+The constructor acts as an initialization for the function/thread(?) it's defined in. Usage of this block is not fully understood, as it's only appearance in available source scripts is immediately at the beginning of a function. If there are opcodes used specifically for the constructor, it's possible they are not required if the constructor is immediately run. This block has only ever been observed in a function also containing a destructor block, however its likely they can be used independently if there is no required cleanup.
+```cpp
+constructor {
+  //...
+}
+```
+
+#### destructor
+The destructor block acts as a cleanup method for the function/thread(?) it's defined in. A destructor only becomes active once execution in the function reaches the block. After which, it will be called during thread cleanup. There is potential that defining more than one destructor in a single function is supported, but any new destructor block would replace the old block, causing the old to never execute. There is one opcode dedicated to the destructor's functionality.
+```cpp
+destructor {
+  //...
+}
+```
+
+#### setskip
+This is a VN-related syntax. It's usage isn't fully understood, but it acts as some sort of loop and contains many type of wait executions. There are multiple opcodes used specifically for this block's functionality.
+```cpp
+setskip {
+  //...
 }
 ```
