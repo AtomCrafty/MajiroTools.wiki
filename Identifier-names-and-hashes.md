@@ -14,18 +14,18 @@ Prefixes determine the location of variables, and also identify functions.
 |`%` |thread    |var     |
 |`@` |persistent<br>(global)|var|
 
-## Postfixes
+## Postfixes and type
 
 Postfixes identify the type of a variable, and the type of a function's return. Although arrays can be accessed with 1~3 dimensions, **all arrays are 3D**, so the `#` postfix does not change with dimensions.
 
-|Char|Type        |
-|:---|:-----------|
-|*none*|int       |
-|`%` |float       |
-|`$` |string      |
-|`#` |int array   |
-|`%#`|float array |
-|`$#`|string array|
+|Char|Type        |Code|Internal Name|
+|:---|:-----------|:---|:------------|
+|*none*|int       |`0` |             |
+|`%` |float       |`1` |             |
+|`$` |string      |`2` |             |
+|`#` |int array   |`3` |INT\_ARRAY   |
+|`%#`|float array |`4` |FIXED\_ARRAY |
+|`$#`|string array|`5` |STRING\_ARRAY|
 
 ## Namespaces
 
