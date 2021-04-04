@@ -73,6 +73,7 @@ for, while, do while
 switch, case, default, break, unbreak
 return, goto
 void, func, var
+setskip, constructor, destructor
 ```
 
 ## Special variables
