@@ -4,15 +4,15 @@ All identifier names (variables and functions) follow strict rules to maintain a
 
 ## Prefixes and scope
 
-Prefixes determine the location of variables, and also identify functions.
+Prefixes determine the scope (location) of variables, and also identify functions.
 
-|Char|Scope     |Usage   |
-|:---|:---------|:-------|
-|`$` |*global*  |func    |
-|`_` |local     |var<br>func argument|
-|`#` |savefile  |var     |
-|`%` |thread    |var     |
-|`@` |persistent<br>(global)|var|
+|Char|Scope     |Code|Usage   |
+|:---|:---------|:---|:-------|
+|`$` |*global*  |*none*|function|
+|`#` |persistent|`0` |var     |
+|`@` |savefile  |`1` |var     |
+|`%` |thread    |`2` |var     |
+|`_` |local     |`3` |var<br>argument|
 
 ## Postfixes and type
 
@@ -31,7 +31,7 @@ Postfixes identify the type of a variable, and the type of a function's return. 
 
 Namespaces are placed *after* the identifier and postfix, and are used to avoid name conflicts.
 
-**Example:** `#init@GLOBAL` defines a **savefile** scope, **int** type variable with the **GLOBAL** namespace.
+**Example:** `#init@GLOBAL` defines a **persistent** scope, **int** type variable with the **GLOBAL** namespace.
 
 Most scripts will use their own namespace. The source syntax for defining this is:
 
@@ -42,7 +42,7 @@ Most scripts will use their own namespace. The source syntax for defining this i
 Local variables and function arguments have no namespace, i.e. `_varname@` is the identifier.
 Global variables have the `@GLOBAL` namespace.
 
-**Compile behavior:** When no trailing `@` is added, the current scope is assumed, i.e. the current **#group** for the script, and `@` for inside a function. Variable (and possibly) function declarations can explicitly define a different scope if needed.
+**Compile behavior:** When no trailing `@` is added, the current scope is used (i.e. the current **#group**) for the script, and `@` for inside a function. Variables (and possibly function declarations) can explicitly define a different group if needed. If no **#group** specifier is in the script, the default group `@GLOBAL` is used.
 
 **Runtime behavior:** When using the `$get_variable` and `$set_variable` syscalls, `@GLOBAL` is appended by default if no namespace is included.
 
