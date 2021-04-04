@@ -8,6 +8,7 @@ Welcome to the MajiroTools wiki!
 * [[List of known syscalls]]
 * [[List of unhashed names]]
 * [[Mjo script format]]
+* [[Mjs script syntax]]
 
 
 ### External links
