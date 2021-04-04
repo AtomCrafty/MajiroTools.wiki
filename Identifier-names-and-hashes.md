@@ -16,7 +16,7 @@ Prefixes determine the location of variables, and also identify functions.
 
 ## Postfixes
 
-Postfixes identify the type of a variable, and the type of a function's return. Although arrays can be accessed with 1~3 dimensions, **all arrays are 3D**, so the `#` prefix does not change with dimensions.
+Postfixes identify the type of a variable, and the type of a function's return. Although arrays can be accessed with 1~3 dimensions, **all arrays are 3D**, so the `#` postfix does not change with dimensions.
 
 |Char|Type        |
 |:---|:-----------|
