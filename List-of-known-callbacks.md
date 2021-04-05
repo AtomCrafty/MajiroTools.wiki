@@ -7,7 +7,7 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `04ae36bd` | `op.842` subcode `n`           | `CRLF`            |
 | `20ce505d` | `op.842` subcode `p`           | `PAUSE`           |
 | `93b38a0b` | `op.842` subcode `w`, `op.841` | `CONSOLE_CLS`     |
-| `ec771b85` | `op.842` subcode `x`           | ?                 |
+| `ec771b85` | `op.842` subcode `x`           | `X_CONTROL`       |
 | `1a95282e` | `op.841`                       | ?                 |
 | `44a4ff72` | `op.841`                       | `NAME_DISP`       |
 | `47bb540c` | `op.841`                       | `CONSOLE_WROTE`   |
@@ -26,7 +26,6 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `ca908215` | scheduled                      | `POPUP_F12`       |
 | `24b05f59` | scheduled                      | ?                 |
 | `38579896` | `WinMain`                      | `HOT_RESET`       |
-| `ec771b85` | never (game specific?)         | `X_CONTROL`       |
 | `25c4d49f` |                                | `VOICE_END`       |
 | `cee99f1a` |                                | `GAIZI_RECOVER`   |
 | `34e4ed31` |                                | `RECOVER_FAST`    |
