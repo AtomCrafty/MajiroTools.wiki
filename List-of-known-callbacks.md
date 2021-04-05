@@ -19,7 +19,7 @@ Callbacks are registered via `078a756e` (`$event_hook`) or `1295bbda` (`$event_h
 | `5399d3af` | scheduled                      | `POPUP_F11`       |
 | `57b19bf8` | scheduled                      | FULLSCREEN_ENTER? |
 | `ad050bff` | scheduled                      | FULLSCREEN_EXIT?  |
-| `edf9f4f1` | scheduled                      | ?                 |
+| `edf9f4f1` | scheduled                      | `WIDEMODECHANGE`  |
 | `4a6bf175` | scheduled                      | ?                 |
 | `5cf65741` | scheduled                      | `POPUP_F8`        |
 | `2bf167d7` | scheduled                      | `POPUP_F9`        |
