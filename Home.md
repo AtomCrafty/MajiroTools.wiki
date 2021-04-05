@@ -18,6 +18,7 @@ Welcome to the MajiroTools wiki!
 * [majiro-tools](https://github.com/3licie/majiro-tools)
 * [xmoeproject/MajiroTool](https://github.com/xmoeproject/MajiroTool)
 * [morkt/GARbro](https://github.com/morkt/GARbro) *(extract/create **.arc** archives)*
+* [trigger-segfault/majiro-py](https://github.com/trigger-segfault/majiro-py) *(Python tools and notes created alongside reversing process)*
 * [trigger-segfault/unhash_name](https://github.com/trigger-segfault/unhash_name) *(restore hashed names)*
 * [Proger's old Visual Novel Tools: MajiroArc](https://proger.me/vn/old/#majiroarc+v1+and+v2+tools)
 * [@Doddler on Majiro multithreading](https://twitter.com/the_doddler/status/1083183779353571328)
