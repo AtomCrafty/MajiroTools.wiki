@@ -8,11 +8,13 @@ Compiled Majiro scenario scripts (and other UI scripts like the console) use the
 |--------:|:----|:----------|
 |`char[16]`|"MajiroObj_1.000"|File Signature (`_` : X = encrypted, V = decrypted)|
 |`uint32`|MainOffset|Bytecode offset to **$main** function|
-|`uint32`|Unknown| |
+|`uint32`|LineCount<sup>1</sup>|Number of lines in the script<br>(equal to value of last **line** instruction)|
 |`uint32`|FunctionCount|Number of functions in following table|
 |*[[Function\|Mjo script format#Function structure]]\[Count\]*|Functions|Function name hashes and their bytecode offsets|
 |`uint32`|BytecodeSize|Size of following bytecode data.|
 |*byte\[Size\]*|Bytecode|Bytecode instructions (encryption starts here)|
+
+\[1\] : LineCount is only non-zero when the `#use_readflg on` preprocessor is added to the script before compilation. Essentially only seen in *story* scripts.
 
 ### Function structure
 
