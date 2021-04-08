@@ -58,7 +58,10 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 ```cpp
 #include "includes\stdio.mjh"
 #group "MYNAMESPACE"
-#define MY_MACRO  0  // Comments can appear with defines
+#forcecr on           // If you put this in, line breaks will be normal (force carriage return?)
+#forcewipeonblank on  // The last line is \p \w automatically
+#use_readflg on       // This source is judged as read (likely affects second field in .mjo script format)
+#define MY_MACRO  0   // Comments can appear with defines
 #if
 //#elif   // usage unknown
 #else
