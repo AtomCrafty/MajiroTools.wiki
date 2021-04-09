@@ -1,5 +1,9 @@
 # List of known syscalls
 
+List of call hashes and known signatures used with the **syscall** and **syscallp** opcodes. These are internal functions within the engine, and they are the only type of hashed name that's still a mystery.
+
+Ongoing syscall documentation is being done in [this Google Sheet](https://docs.google.com/spreadsheets/d/1p03_q6VTfYQEjlDhpypgoPdLQREhXwXz2ObTUkz5dlY) to make the process easier. Information may *at best* irregularly be added to this wiki page.
+
 **Note:** void return type is listed with signature until a non-void `syscall` opcode is found using it. Function arguments are determined based off encountered uses.
 
 ### Possible Syscalls
