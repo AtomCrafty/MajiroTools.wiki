@@ -58,10 +58,13 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 ```cpp
 #include "includes\stdio.mjh"
 #group "MYNAMESPACE"
-#forcecr on           // If you put this in, line breaks will be normal (force carriage return?)
-#forcewipeonblank on  // The last line is \p \w automatically
-#use_readflg on       // This source is judged as read (likely affects second field in .mjo script format)
-#define MY_MACRO  0   // Comments can appear with defines
+#group push|pop             // Push or pop current group from stack, allowing to temporarily overwrite the current group (used in headers)
+#forcecr on|off             // If you put this in, line breaks will be normal (force carriage return?)
+#forcegr "$foo();", "$bar$baz$"  // Possibly defines a list of functions that will automatically trigger the "$foo()" statements. "gr" may be shorthand for "graphics"
+#forcewipeonblank on|off    // The last line is \p \w automatically
+#subst "s/pattern/repl/"    // Regex replace macro, uses "\#"-style replacement and not "$#" (quotes do not end string until the '/' character)
+#use_readflg on|off         // This source is judged as read (likely affects second field in .mjo script format)
+#define MY_MACRO  0         // Comments can appear with defines
 #if
 //#elif   // usage unknown
 #else
