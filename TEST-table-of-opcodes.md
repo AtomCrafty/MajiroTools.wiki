@@ -1,0 +1,325 @@
+# Table of Opcodes
+
+<!-- table style reference: <https://en.cppreference.com/w/cpp/keyword> -->
+<!-- GitHub allowed HTML: <https://gist.github.com/seanh/13a93686bf4c2cb16e658b3cf96807f2> -->
+
+<table><thead>
+<tr><th align="center">A-B</th><th align="center">C-O</th><th align="center">P-Z</th></tr>
+</thead><tbody>
+<tr><td align="left" valign="top">
+
+<a href="#add"><samp>add.</samp></a> <kbd>operator +</kbd> <br>
+<a href="#alloca"><samp>alloca</samp></a> <br>
+<a href="#and"><samp>and</samp></a> <kbd>operator &amp;</kbd> <br>
+<a href="#andl"><samp>andl</samp></a> <kbd>operator &amp;&amp;</kbd> <br>
+<a href="#argcheck"><samp>argcheck</samp></a> <br>
+<a href="#bge.v"><samp>bge.v</samp></a> <br>
+<a href="#bgt.v"><samp>bgt.v</samp></a> <br>
+<a href="#ble.v"><samp>ble.v</samp></a> <br>
+<a href="#blt.v"><samp>blt.v</samp></a> <br>
+<a href="#bne.v"><samp>bne.v</samp></a> <br>
+<a href="#br"><samp>br</samp></a> <br>
+<a href="#brfalse"><samp>brfalse</samp></a> <br>
+<a href="#brtrue"><samp>brtrue</samp></a> <br>
+<a href="#br.v"><samp>br.v</samp></a> <br>
+<a href="#bsel.1"><samp>bsel.1</samp></a> <br>
+<a href="#bsel.2"><samp>bsel.2</samp></a> <br>
+<a href="#bsel.3"><samp>bsel.3</samp></a> <br>
+<a href="#bsel.4"><samp>bsel.4</samp></a> <br>
+<a href="#bsel.5"><samp>bsel.5</samp></a> <br>
+<a href="#bsel.clr"><samp>bsel.clr</samp></a> <br>
+<a href="#bsel.x"><samp>bsel.x</samp></a> <br>
+<a href="#bsel.jmp.4"><samp>bsel.jmp.4</samp></a> <br>
+
+</td><td align="left" valign="top">
+
+<a href="#call"><samp>call</samp></a> <br>
+<a href="#callp"><samp>callp</samp></a> <br>
+<a href="#ceq"><samp>ceq.</samp></a> <kbd>operator ==</kbd> <br>
+<a href="#cge"><samp>cge.</samp></a> <kbd>operator &gt;=</kbd> <br>
+<a href="#cgt"><samp>cgt.</samp></a> <kbd>operator &gt;</kbd> <br>
+<a href="#cle"><samp>cle.</samp></a> <kbd>operator &lt;=</kbd> <br>
+<a href="#clt"><samp>clt.</samp></a> <kbd>operator &lt;</kbd> <br>
+<a href="#cne"><samp>cne.</samp></a> <kbd>operator !=</kbd> <br>
+<a href="#conv"><samp>conv.</samp></a> <kbd>type cast</kbd> <br>
+<a href="#ctrl"><samp>ctrl</samp></a> <br>
+<a href="#div"><samp>div.</samp></a> <kbd>operator /</kbd> <br>
+<a href="#ld"><samp>ld</samp></a> <br>
+<a href="#ldc"><samp>ldc.</samp></a> <kbd>literal</kbd> <br>
+<a href="#ldelem"><samp>ldelem</samp></a> <br>
+<a href="#ldstr"><samp>ldstr</samp></a> <kbd>literal</kbd> <br>
+<a href="#line"><samp>line</samp></a> <br>
+<a href="#mul"><samp>mul.</samp></a> <kbd>operator \*</kbd> <br>
+<a href="#neg"><samp>neg</samp></a> <kbd>unary -</kbd> <br>
+<a href="#not"><samp>not</samp></a> <kbd>unary ~</kbd> <br>
+<a href="#notl"><samp>notl</samp></a> <kbd>unary !</kbd> <br>
+<a href="#or"><samp>or</samp></a> <kbd>operator \|</kbd> <br>
+<a href="#orl"><samp>orl</samp></a> <kbd>operator \|\|</kbd> 
+
+</td><td align="left" valign="top">
+
+<a href="#pop"><samp>pop</samp></a> <br>
+<a href="#proc"><samp>proc</samp></a> <br>
+<a href="#rem"><samp>rem</samp></a> <kbd>operator %</kbd> <br>
+<a href="#ret"><samp>ret</samp></a> <br>
+<a href="#shl"><samp>shl</samp></a> <kbd>operator &lt;&lt;</kbd> <br>
+<a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
+<a href="#st"><samp>st.</samp></a> <br>
+<a href="#st_compound"><samp>st.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#stp"><samp>stp.</samp></a> <br>
+<a href="#stp_compound"><samp>stp.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#stelem"><samp>stelem.</samp></a> <br>
+<a href="#stelem_compound"><samp>stelem.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#stelemp"><samp>stelemp.</samp></a> <br>
+<a href="#stelemp_compound"><samp>stelemp.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
+<a href="#switch"><samp>switch</samp></a> <br>
+<a href="#syscall"><samp>syscall</samp></a> <br>
+<a href="#syscallp"><samp>syscallp</samp></a> <br>
+<a href="#text"><samp>text</samp></a> <br>
+<a href="#xor"><samp>xor</samp></a> <kbd>operator \^</kbd> <br>
+
+</td></tr>
+</tbody></table>
+
+
+***
+
+
+
+# Opcode Definitions
+
+***
+
+## Operators
+
+All float (**.r**) operators accept int values for all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero)
+
+### mul
+
+**Mul**tiply the last two operands on the stack, and push the result.
+
+<details><summary><b>mul</b> examples</summary>
+
+```
+; (2 * 30) -> 60
+ldc.i       2               ; left operand   (2)
+ldc.i       30              ; right operand  (30)
+mul.i                       ; multiply   (2 * 30)
+```
+
+```
+; (3.5 * 2) -> 7.0
+ldc.r       3.5             ; left operand   (3.5 | 0x40600000)
+ldc.i       2               ; right operand  (2)
+mul.r                       ; multiply   (3.5 * 2) -> 7.0
+```
+
+</details>
+
+### div
+
+**Div**ide the last two operands on the stack, and push the result.
+
+<details><summary><b>div</b> examples</summary>
+
+```
+; (47 / 3) -> 15
+ldc.i       47              ; left operand   (47)
+ldc.i       3               ; right operand  (3)
+div.i                       ; divide     (47 / 3) -> 15 (truncated)
+```
+
+```
+; (3.5 / 2) -> 7.0
+ldc.r       10.5            ; left operand   (10.5)
+ldc.i       2               ; right operand  (2)
+div.r                       ; divide     (10.5 / 2) -> 5.25
+```
+
+</details>
+
+#### Divide by zero
+
+Dividing by zero will not crash, but *will* produce extremely unexpected results.
+
+**If the divisor is 0 and an int:** `(dividend * 10000)` *(equivalent of `(dividend / 0.0001)`)*<br>
+**If the divisor is 0 and a float:** `(dividend / 0.00001)` *(equivalent of `(dividend * 100000)`)*
+
+<details><summary><b>div</b> by 0 examples</summary>
+
+##### Divide by zero with int divisor
+
+```
+; (23 / 0) -> 230000
+ldc.r       23              ; left operand   (23)
+ldc.i       0               ; right operand  (0)
+div.r                       ; divide     (23 * 10000) -> 230000
+```
+
+```
+; (5.45 / 0) -> 54500.0
+ldc.r       5.45            ; left operand   (5.45)
+ldc.i       0               ; right operand  (0)
+div.r                       ; divide     (5.45 * 10000) -> 54500.0
+```
+
+##### Divide by zero with float divisor
+
+```
+; (5.45 / 0.0) -> 545000.0
+ldc.r       5.45            ; left operand   (5.45)
+ldc.r       0.0             ; right operand  (0.0)
+div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
+```
+
+</details>
+
+### rem
+
+
+### add
+
+
+### sub
+
+
+### shr
+
+
+### shl
+
+
+### cle
+
+
+### clt
+
+
+### cge
+
+
+### cgt
+
+
+### ceq
+
+
+### cne
+
+
+### xor
+
+
+### andl
+
+
+### orl
+
+
+### and
+
+
+### or
+
+
+### notl
+
+
+### not
+
+
+### neg
+
+**Neg**ate a numeric value. (- unary operator
+
+### ~~pos~~
+
+
+### conv
+
+|conv.i|conv.r|
+|:-----|:-----|
+|0x83E |0x83F |
+
+**Conv**ert a numeric value to an **i**nteger or **r**eal.
+
+***
+
+## Store
+
+### st
+
+
+### stp
+
+
+### stelem
+
+
+### stelemp
+
+***
+
+## Load
+
+### ldc
+
+### ldstr
+
+### ld
+
+### ldelem
+
+***
+
+## Branching
+
+### br
+
+
+### br.v
+
+
+### bsel
+
+
+#### bsel.clr
+
+#### bsel.jmp.4
+
+
+### switch
+
+
+***
+
+## Other
+
+### call
+
+
+### syscall
+
+
+### ret
+
+
+### alloca
+
+### argcheck (sigchk)
+
+### pop
+
+***
+
+## VN-related
+
+### line
+
+### text
+
+### proc
+
+### ctrl
+
