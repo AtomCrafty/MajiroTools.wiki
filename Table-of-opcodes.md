@@ -344,7 +344,6 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 ## Compound Store[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-
 > **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a)<br>
 > **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a)<br>
 > 
@@ -403,10 +402,12 @@ ldstr       "Hello world"
 
 ## ld[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **ld**
 
 
 ## ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **ldelem**
 
 
 ***
@@ -416,13 +417,19 @@ ldstr       "Hello world"
 
 ## br[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **br**, _\[ **jmp** \]_
+
 
 
 ## brfalse[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **brfalse**, _\[ **brnull**, **brzero** \]_
+
 
 
 ## brtrue[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **brtrue**, _\[ **brinst** \]_
 
 
 
@@ -431,19 +438,28 @@ ldstr       "Hello world"
 > **br.v**, **bne.v**, **bge.v**, **bgt.v*, **ble.v**, **blt.v**
 
 
+
 ## bsel.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **bsel.1**, **bsel.2**, **bsel.3**, **bsel.x**, **bsel.4**, **bsel.5**
 
 
+
 ### bsel.clr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **bsel.clr**
+
 
 
 ### bsel.jmp.4[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **bsel.jmp.4**
+
 
 
 ## switch[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **switch** (switch(){case...})
 
 
 
@@ -454,28 +470,50 @@ ldstr       "Hello world"
 
 ## call[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **call**, **callp**
+> **call**, **callp** (func() with return, func() pop return)
+
+User-defined function **call**. Also used for library functions provided by other `.mjs` scripts.
+
 
 
 ## syscall[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **syscall**, **syscallp**
+> **syscall**, **syscallp** (sys() with return, sys() pop return)
+
+**Sys**tem function **call**.
+
 
 
 ## ret[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **ret** (return a)
+
+**Ret**urn from function with a value (required).
+
 
 
 ## alloca[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **alloca** (declarations)
+
+**Alloca**te local variables and assign types.
 
 
 
 ## argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 <sup>(sigchk)</sup>
 
+> **argcheck**, _\[ **sigchk** \]_
+
+**Check** function **arg**uments for correct types.
+
 
 
 ## pop[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **pop**
+
+**Pop** top value on the stack.
 
 
 
@@ -486,17 +524,23 @@ ldstr       "Hello world"
 
 ## line[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **line** (script line number)
+
 
 
 ## text[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **text**
 
 
 
 ## proc[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **proc**
 
 
 ## ctrl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **ctrl** (\\a())
 
 
