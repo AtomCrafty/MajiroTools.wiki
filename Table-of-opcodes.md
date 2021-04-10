@@ -18,9 +18,9 @@
 <a href="#blev"><samp>ble.v</samp></a> <br>
 <a href="#bltv"><samp>blt.v</samp></a> <br>
 <a href="#bnev"><samp>bne.v</samp></a> <br>
-<a href="#br"><samp>br</samp></a> <br>
-<a href="#brfalse"><samp>brfalse</samp></a> <br>
-<a href="#brtrue"><samp>brtrue</samp></a> <br>
+<a href="#br"><samp>br</samp></a> <kbd>goto</kbd> <br>
+<a href="#brfalse"><samp>brfalse</samp></a> <kbd>if()</kbd> <br>
+<a href="#brtrue"><samp>brtrue</samp></a> <kbd>if(!)</kbd> <br>
 <a href="#brv"><samp>br.v</samp></a> <br>
 <a href="#bsel"><samp>bsel.1</samp></a> <br>
 <a href="#bsel"><samp>bsel.2</samp></a> <br>
@@ -46,7 +46,7 @@
 <a href="#div"><samp>div.</samp></a> <kbd>operator /</kbd> <br>
 <a href="#ld"><samp>ld</samp></a> <br>
 <a href="#ldc"><samp>ldc.</samp></a> <kbd>literal</kbd> <br>
-<a href="#ldelem"><samp>ldelem</samp></a> <br>
+<a href="#ldelem"><samp>ldelem</samp></a> <kbd>indexer \[\]</kbd> <br>
 <a href="#ldstr"><samp>ldstr</samp></a> <kbd>literal</kbd> <br>
 <a href="#line"><samp>line</samp></a> <br>
 <a href="#mul"><samp>mul.</samp></a> <kbd>operator \*</kbd> <br>
@@ -64,13 +64,13 @@
 <a href="#ret"><samp>ret</samp></a> <br>
 <a href="#shl"><samp>shl</samp></a> <kbd>operator &lt;&lt;</kbd> <br>
 <a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
-<a href="#st"><samp>st.</samp></a> <br>
+<a href="#st"><samp>st.</samp></a> <kbd>assign =</kbd> <br>
 <a href="#compound-store"><samp>st.\_.</samp></a> <kbd>compound</kbd> <br>
-<a href="#st"><samp>stp.</samp></a> <br>
+<a href="#st"><samp>stp.</samp></a> <kbd>assign =</kbd> <br>
 <a href="#compound-store"><samp>stp.\_.</samp></a> <kbd>compound</kbd> <br>
-<a href="#stelem"><samp>stelem.</samp></a> <br>
+<a href="#stelem"><samp>stelem.</samp></a> <kbd>assign \[\] =</kbd> <br>
 <a href="#compound-store"><samp>stelem.\_.</samp></a> <kbd>compound</kbd> <br>
-<a href="#stelem"><samp>stelemp.</samp></a> <br>
+<a href="#stelem"><samp>stelemp.</samp></a> <kbd>assign \[\] =</kbd> <br>
 <a href="#compound-store"><samp>stelemp.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
 <a href="#switch"><samp>switch</samp></a> <br>
