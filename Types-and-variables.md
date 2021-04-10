@@ -35,7 +35,7 @@ myarray#[9,20,-1] = 42; // assigns to myarray#[9,0,29] aka [9%10, 20%20, (-1+30)
 
 ## Variable opcodes
 
-All variable instructions have the same operands. **Flags** is a bitmask of different settings, **hash** is the CRC-32 hash of the variable name, and **offs** is the location of local variables on the stack (&le;-2 arguments, -1 for argcount, &ge;0 for local variables).
+All variable instructions have the same operands. **Flags** is a bitmask of different settings, **hash** is the CRC-32 hash of the variable name, and **offs** is the location of local variables on the stack (&le;-2 for arguments, -1 for argcount, &ge;0 for local variables).
 
 All store opcodes contain definitions for each supported type, and then even more definitions for each compound store operation (which is based on one of the normal operator opcodes).
 
