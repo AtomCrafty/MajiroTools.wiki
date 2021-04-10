@@ -195,17 +195,15 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 > **add.i**, **add.r**, **add.s** (a + b)
 
+**Add** values. Concatenation is performed for strings.
+
 
 
 ## sub.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **sub.i**, **sub.r** (a - b)
 
-
-
-## shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **shl** (a &gt;&gt; b)
+**Sub**tract values.
 
 
 
@@ -213,11 +211,23 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 > **shl** (a &lt;&lt; b)
 
+**Sh**ift **l**eft.
+
+
+
+## shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **shl** (a &gt;&gt; b)
+
+**Sh**ift **r**eft.
+
 
 
 ## cle.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **cle.i**, **cle.r**, **cle.s** (a &lt;= b)
+
+**C**ompare **l**ower *(less)* or **e**qual.
 
 String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
@@ -227,6 +237,8 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **clt.i**, **clt.r**, **clt.s** (a &lt; b)
 
+**C**ompare **l**ower *(less)* **t**han.
+
 String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
@@ -234,6 +246,8 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 ## cge.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **cge.i**, **cge.r**, **cge.s** (a &gt;= b)
+
+**C**ompare **g**reater or **e**qual.
 
 String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
@@ -243,6 +257,8 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **cgt.i**, **cgt.r**, **cgt.s** (a &gt; b)
 
+**C**ompare **g**reater **t**han.
+
 String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
@@ -251,11 +267,15 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **ceq.i**, **ceq.r**, **ceq.s**, **ceq.iarr**, **ceq.rarr**, **ceq.sarr** (a == b)
 
+**C**ompare **eq**uals.
+
 String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
 ## cne.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+**C**ompare **n**ot **e**qual.
 
 > **cne.i**, **cne.r**, **cne.s**, **cne.iarr**, **cne.rarr**, **cne.sarr** (a != b)
 
@@ -267,11 +287,14 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **xor** (a \^ b)
 
+Bitwise **XOR** of two values.
 
 
 ## andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **andl** (a &amp;&amp; b)
+
+**Logical** boolean **and** of two values.
 
 
 
@@ -279,11 +302,15 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **orl** (a \|\| b)
 
+**Logical** boolean **or** of two values.
+
 
 
 ## and[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **and** (a &amp; b)
+
+Bitwise **AND** of two values.
 
 
 
@@ -291,11 +318,15 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **or** (a \| b)
 
+Bitwise **OR** of two values.
+
 
 
 ## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **notl**, **nop.191**, \[~~notl.r~~\] (!a)
+> **notl**, **nop.191**, ~~\[notl.r\]~~ (!a)
+
+**Logical** boolean **not** of a value.
 
 
 
@@ -303,18 +334,19 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **not** (~a)
 
+Bitwise **NOT** of a value.
 
 
 ## neg.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **neg.i**, **neg.r** (-a)
 
-**Neg**ate a numeric value. (- unary operator
+Arithmetic **neg**ate a numeric value. (- unary operator
 
 
 ## ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **nop.1a8**, **nop.1a9**, \[~~pos.i, pos.r~~\] (+a)~~
+> **nop.1a8**, **nop.1a9**, ~~\[pos.i, pos.r\] (+a)~~
 
 
 ## conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
@@ -334,11 +366,15 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 > **st.i**, **st.r**, **st.s**, **st.iarr**, **st.rarr**, **st.sarr** (var = a)<br>
 > **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr** (var = a *&ensp;//and pop*)
 
+**St**ore a value in a  variable.
+
 
 ## stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **stelem.i**, **stelem.r**, **stelem.s** (var\[\] = a)<br>
 > **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[\] = a *&ensp;//and pop*)
+
+**St**ore an **elem**ent in an array type variable.
 
 
 
@@ -404,10 +440,14 @@ ldstr       "Hello world"
 
 > **ld**
 
+**L**oa**d** a variable.
+
 
 ## ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ldelem**
+
+**L**oa**d** an **elem**ent from an array type variable.
 
 
 ***
@@ -437,29 +477,37 @@ ldstr       "Hello world"
 
 > **br.v**, **bne.v**, **bge.v**, **bgt.v*, **ble.v**, **blt.v**
 
+**Br**anch with **v**ariable register. These opcodes usually appear in-place of the [**switch**](#switch) opcode when there are non-sequential cases. **br.v** is the initial switch condition, which stores the condition in a variable register. And generally only **bne.v** is used for case statements.
 
 
 ## bsel.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **bsel.1**, **bsel.2**, **bsel.3**, **bsel.x**, **bsel.4**, **bsel.5**
 
+**B**ranch **sel**ector instructions. These are special-behavior instructions for special syntax blocks like `setskip {}`, *UNK*, and `destructor {}`. Internally these instructions will set **AIP**'s (alternative instruction pointers), but do not actually perform a jump. <sup>\[citation needed\]</sup>
+
+<!--(used for mouse input with **bsel.1-3** and **bsel.x**)-->
 
 
 ### bsel.clr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **bsel.clr**
 
+**B**ranch **sel**ector **cl**ea**r**. Clears all assigned **AIP**'s (alternative instruction pointers) from **bsel.#** instructions.
 
 
 ### bsel.jmp.4[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **bsel.jmp.4**
 
+**B**ranch **sel**ector **j**u**mp** to AIP **4**. Jump to AIP registered by **bsel.4**. Seems to be an old instruction.
 
 
 ## switch[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **switch** (switch(){case...})
+
+**Switch** statement.
 
 
 
@@ -526,21 +574,26 @@ User-defined function **call**. Also used for library functions provided by othe
 
 > **line** (script line number)
 
+**Line** number. States the current line number in the script. This is used by both the debugger for branching, and by story scripts for marking line numbers as *read*. *(yes it's by line, not by actual number of messages)*
 
 
 ## text[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **text**
 
+Push **text** to the message buffer. This is used to display character names and message text.
 
 
 ## proc[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **proc**
 
+**Proc**ess text in the message buffer. Called after a message has been populated by **text** instruction and is ready to begin *(and then wait for user input)*.
+
 
 ## ctrl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ctrl** (\\a())
 
+**C**on**tr**o**l** sequence. Special escapes for the message buffer. These can change font, color, produce newlines, etc. Their syntax in-script looks like `\w(100)` for escapes with arguments, and `\x` for escapes without.
 
