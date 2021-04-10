@@ -332,25 +332,30 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 ## st.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **st.i**, **st.r**, **st.s**, **st.iarr**, **st.rarr**, **st.sarr** (var = a)<br>
-> **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr** (var = a *- and pop*)
+> **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr** (var = a *&ensp;//and pop*)
 
 
 ## stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **stelem.i**, **stelem.r**, **stelem.s** (var\[\] = a)<br>
-> **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[\] = a *- and pop*)
+> **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[\] = a *&ensp;//and pop*)
 
 
 
 ## Compound Store[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
 > **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a)<br>
-> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a)
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a)<br>
+> 
+> **[add.](#add)**, **[sub.](#sub)**, **[mul.](#mul)**, **[div.](#div)**, **[rem](#rem)**, **[and](#and)**, **[or](#or)**, **[xor](#xor)**, **[shl](#shl)**, **[shr](#shr)**<br>
+> *(int-only operators that exclude **.i** should do the same with compound stores)*
+
 
 > **st.\_.i**, **st.\_.r**, **st.\_.s** (var \_= a)<br>
-> **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a *- and pop*)<br>
+> **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a *&ensp;//and pop*)<br>
 > **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s** (var\[\] \_= a)<br>
-> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a *- and pop*)
+> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a *&ensp;//and pop*)
 
 
 
