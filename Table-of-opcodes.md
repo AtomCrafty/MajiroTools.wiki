@@ -95,7 +95,7 @@
 
 # Operators
 
-All float (**.r**) operators accept int values for all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero)
+All float (**.r**) operators accept int values for all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero).
 
 ## mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
