@@ -26,6 +26,8 @@ Although it's encouraged to use the correct type flag for **st** and **stelem** 
 
 ## About arrays
 
+Arrays are 0-indexed.
+
 Array type flags must *always* be used when interacting with an array variable, this includes when loading and storing an element with **ldelem** and **stelem**.
 
 Internally, all arrays are three-dimensional. The extra *unused* dimensions are always implied to be one. Using a lower dim flag than the actual array dimensions will just use the 0th of any missing dimensions. Aka. It doesn't matter.
