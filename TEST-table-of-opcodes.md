@@ -22,13 +22,13 @@
 <a href="#brfalse"><samp>brfalse</samp></a> <br>
 <a href="#brtrue"><samp>brtrue</samp></a> <br>
 <a href="#br.v"><samp>br.v</samp></a> <br>
-<a href="#bsel.1"><samp>bsel.1</samp></a> <br>
-<a href="#bsel.2"><samp>bsel.2</samp></a> <br>
-<a href="#bsel.3"><samp>bsel.3</samp></a> <br>
-<a href="#bsel.4"><samp>bsel.4</samp></a> <br>
-<a href="#bsel.5"><samp>bsel.5</samp></a> <br>
+<a href="#bsel"><samp>bsel.1</samp></a> <br>
+<a href="#bsel"><samp>bsel.2</samp></a> <br>
+<a href="#bsel"><samp>bsel.3</samp></a> <br>
+<a href="#bsel"><samp>bsel.4</samp></a> <br>
+<a href="#bsel"><samp>bsel.5</samp></a> <br>
 <a href="#bsel.clr"><samp>bsel.clr</samp></a> <br>
-<a href="#bsel.x"><samp>bsel.x</samp></a> <br>
+<a href="#bsel"><samp>bsel.x</samp></a> <br>
 <a href="#bsel.jmp.4"><samp>bsel.jmp.4</samp></a> <br>
 
 </td><td align="left" valign="top">
@@ -65,13 +65,13 @@
 <a href="#shl"><samp>shl</samp></a> <kbd>operator &lt;&lt;</kbd> <br>
 <a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
 <a href="#st"><samp>st.</samp></a> <br>
-<a href="#st_compound"><samp>st.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>st.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#stp"><samp>stp.</samp></a> <br>
-<a href="#stp_compound"><samp>stp.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>stp.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#stelem"><samp>stelem.</samp></a> <br>
-<a href="#stelem_compound"><samp>stelem.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>stelem.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#stelemp"><samp>stelemp.</samp></a> <br>
-<a href="#stelemp_compound"><samp>stelemp.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>stelemp.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
 <a href="#switch"><samp>switch</samp></a> <br>
 <a href="#syscall"><samp>syscall</samp></a> <br>
@@ -91,11 +91,11 @@
 
 ***
 
-## Operators
+# Operators
 
 All float (**.r**) operators accept int values for all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero)
 
-### mul
+## mul
 
 **Mul**tiply the last two operands on the stack, and push the result.
 
@@ -117,7 +117,8 @@ mul.r                       ; multiply   (3.5 * 2) -> 7.0
 
 </details>
 
-### div
+## div
+<sup>(<a href="#table-of-opcodes">return to top</a>)</sup>
 
 **Div**ide the last two operands on the stack, and push the result.
 
@@ -139,7 +140,7 @@ div.r                       ; divide     (10.5 / 2) -> 5.25
 
 </details>
 
-#### Divide by zero
+### Divide by zero
 
 Dividing by zero will not crash, but *will* produce extremely unexpected results.
 
@@ -148,7 +149,7 @@ Dividing by zero will not crash, but *will* produce extremely unexpected results
 
 <details><summary><b>div</b> by 0 examples</summary>
 
-##### Divide by zero with int divisor
+#### Divide by zero with int divisor
 
 ```
 ; (23 / 0) -> 230000
@@ -164,7 +165,7 @@ ldc.i       0               ; right operand  (0)
 div.r                       ; divide     (5.45 * 10000) -> 54500.0
 ```
 
-##### Divide by zero with float divisor
+#### Divide by zero with float divisor
 
 ```
 ; (5.45 / 0.0) -> 545000.0
@@ -175,68 +176,68 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 </details>
 
-### rem
+## rem
 
 
-### add
+## add
 
 
-### sub
+## sub
 
 
-### shr
+## shr
 
 
-### shl
+## shl
 
 
-### cle
+## cle
 
 
-### clt
+## clt
 
 
-### cge
+## cge
 
 
-### cgt
+## cgt
 
 
-### ceq
+## ceq
 
 
-### cne
+## cne
 
 
-### xor
+## xor
 
 
-### andl
+## andl
 
 
-### orl
+## orl
 
 
-### and
+## and
 
 
-### or
+## or
 
 
-### notl
+## notl
 
 
-### not
+## not
 
 
-### neg
+## neg
 
 **Neg**ate a numeric value. (- unary operator
 
-### ~~pos~~
+## ~~pos~~
 
 
-### conv
+## conv
 
 |conv.i|conv.r|
 |:-----|:-----|
@@ -246,80 +247,93 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 ***
 
-## Store
+# Store
 
-### st
-
-
-### stp
+## st
 
 
-### stelem
+## stp
 
 
-### stelemp
-
-***
-
-## Load
-
-### ldc
-
-### ldstr
-
-### ld
-
-### ldelem
-
-***
-
-## Branching
-
-### br
+## stelem
 
 
-### br.v
+## stelemp
 
 
-### bsel
 
+## Compound Store
 
-#### bsel.clr
-
-#### bsel.jmp.4
-
-
-### switch
 
 
 ***
 
-## Other
+# Load
 
-### call
+## ldc
 
+## ldstr
 
-### syscall
+## ld
 
-
-### ret
-
-
-### alloca
-
-### argcheck (sigchk)
-
-### pop
+## ldelem
 
 ***
 
-## VN-related
+# Branching
 
-### line
+## br
 
-### text
 
-### proc
+## brfalse
 
-### ctrl
+
+## brtrue
+
+
+## br.v
+
+
+## bsel
+
+
+### bsel.clr
+
+### bsel.jmp.4
+
+
+## switch
+
+
+***
+
+# Other
+
+## call
+
+
+## syscall
+
+
+## ret
+
+
+## alloca
+
+## argcheck
+<sup>(sigchk)</sup>
+
+## pop
+
+***
+
+# VN-related
+
+## line
+
+## text
+
+## proc
+
+## ctrl
 
