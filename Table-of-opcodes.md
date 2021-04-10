@@ -99,9 +99,11 @@ All float (**.r**) operators accept int values for all operands. A cast to float
 
 ## mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **mul.i**, **mul.r**
+
 **Mul**tiply the last two operands on the stack, and push the result.
 
-<details><summary><b>mul</b> examples</summary>
+<details><summary><b>mul.</b> examples</summary>
 
 ```
 ; (2 * 30) -> 60
@@ -119,11 +121,14 @@ mul.r                       ; multiply   (3.5 * 2) -> 7.0
 
 </details>
 
+
 ## div.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **div.i**, **div.r**
 
 **Div**ide the last two operands on the stack, and push the result.
 
-<details><summary><b>div</b> examples</summary>
+<details><summary><b>div.</b> examples</summary>
 
 ```
 ; (47 / 3) -> 15
@@ -177,160 +182,273 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 </details>
 
+
 ## rem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+**Rem**ainder of dividing one integer value by another.
 
 
 ## add.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **add.i**, **add.r**, **add.s**
+
 
 ## sub.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **sub.i**, **sub.r**
 
 
 ## shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## shl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
 
 
 ## cle.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **cle.i**, **cle.r**, **cle.s**
+
 
 ## clt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **clt.i**, **clt.r**, **clt.s**
 
 
 ## cge.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **cge.i**, **cge.r**, **cge.s**
+
 
 ## cgt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **cgt.i**, **cgt.r**, **cgt.s**
 
 
 ## ceq.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **ceq.i**, **ceq.r**, **ceq.s**, **ceq.iarr**, **ceq.rarr**, **ceq.sarr**
+
 
 ## cne.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **cne.i**, **cne.r**, **cne.s**, **cne.iarr**, **cne.rarr**, **cne.sarr**
 
 
 ## xor[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
 
 
 ## orl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## and[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
 
 
 ## or[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
 
 
 ## not[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## neg.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **neg.i**, **neg.r**
 
 **Neg**ate a numeric value. (- unary operator
 
+
 ## ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> ~~**pos.i**, **pos.r**~~
 
 
 ## conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-|conv.i|conv.r|
-|:-----|:-----|
-|0x83E |0x83F |
+> **conv.i**, **conv.r**
 
 **Conv**ert a numeric value to an **i**nteger or **r**eal.
 
+
 ***
+
 
 # Store
 
 ## st.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **st.i**, **st.r**, **st.s**, **st.iarr**, **st.rarr**, **st.sarr**<br>
+> **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr**
 
 
 ## stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **stelem.i**, **stelem.r**, **stelem.s**<br>
+> **stelemp.i**, **stelemp.r**, **stelemp.s**
 
 
 
 ## Compound Store[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s**<br>
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s**
+
+> **st.\_.i**, **st.\_.r**, **st.\_.s**<br>
+> **stp.\_.i**, **stp.\_.r**, **stp.\_.s**<br>
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**<br>
+> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s**
+
 
 
 ***
+
 
 # Load
 
 ## ldc.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **ldc.i**, **ldc.r**
+
+**L**oa**d** **c**onsant value (literal)
+
+<details><summary><b>ldc.</b> examples</summary>
+
+```
+; push int value: 33
+ldc.i       33
+```
+
+```
+; push float value: 4.2
+ldc.r       4.2
+```
+
+</details>
+
+
 ## ldstr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+**L**oa**d** **str**ing value (literal)
+
+<details><summary><b>ldstr</b> examples</summary>
+
+```
+; push string value: Hello world
+ldstr       "Hello world"
+```
+
+</details>
+
 
 ## ld[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
+
 ## ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
+
 ***
+
 
 # Branching
 
 ## br[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## brfalse[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
 
 
 ## brtrue[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## br.v[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **br.v**, **bne.v**, **bge.v**, **bgt.v*, **ble.v**, **blt.v**
 
-## bsel[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+## bsel.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **bsel.1**, **bsel.2**, **bsel.3**, **bsel.x**, **bsel.4**, **bsel.5**
 
 
 ### bsel.clr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
 ### bsel.jmp.4[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
 
 
 ## switch[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ***
+
 
 # Other
 
 ## call[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **call**, **callp**
+
 
 ## syscall[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **syscall**, **syscallp**
 
 
 ## ret[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
+
 ## alloca[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+
 
 ## argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 <sup>(sigchk)</sup>
 
+
+
 ## pop[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
+
 ***
+
 
 # VN-related
 
 ## line[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
+
 ## text[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+
 
 ## proc[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+
+
 ## ctrl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+
 
