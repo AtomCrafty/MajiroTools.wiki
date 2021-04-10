@@ -82,6 +82,8 @@
 </td></tr>
 </tbody></table>
 
+[top]: <#table-of-opcodes> "return to top"
+
 
 ***
 
@@ -95,7 +97,7 @@
 
 All float (**.r**) operators accept int values for all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero)
 
-## mul
+## mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 **Mul**tiply the last two operands on the stack, and push the result.
 
@@ -117,8 +119,7 @@ mul.r                       ; multiply   (3.5 * 2) -> 7.0
 
 </details>
 
-## div
-<sup>(<a href="#table-of-opcodes">return to top</a>)</sup>
+## div.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 **Div**ide the last two operands on the stack, and push the result.
 
@@ -176,68 +177,68 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 </details>
 
-## rem
+## rem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## add
+## add.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## sub
+## sub.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## shr
+## shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## shl
+## shl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## cle
+## cle.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## clt
+## clt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## cge
+## cge.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## cgt
+## cgt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## ceq
+## ceq.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## cne
+## cne.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## xor
+## xor[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## andl
+## andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## orl
+## orl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## and
+## and[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## or
+## or[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## notl
+## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## not
+## not[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## neg
+## neg.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 **Neg**ate a numeric value. (- unary operator
 
-## ~~pos~~
+## ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## conv
+## conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 |conv.i|conv.r|
 |:-----|:-----|
@@ -249,16 +250,16 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 # Store
 
-## st
+## st.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
 
-## stelem
+## stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
 
 
-## Compound Store
+## Compound Store[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
 
@@ -266,70 +267,70 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 # Load
 
-## ldc
+## ldc.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## ldstr
+## ldstr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## ld
+## ld[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## ldelem
+## ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 ***
 
 # Branching
 
-## br
+## br[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## brfalse
+## brfalse[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## brtrue
+## brtrue[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## br.v
+## br.v[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## bsel
+## bsel[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-### bsel.clr
+### bsel.clr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-### bsel.jmp.4
+### bsel.jmp.4[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## switch
+## switch[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
 ***
 
 # Other
 
-## call
+## call[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## syscall
+## syscall[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## ret
+## ret[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 
-## alloca
+## alloca[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## argcheck
+## argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 <sup>(sigchk)</sup>
 
-## pop
+## pop[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 ***
 
 # VN-related
 
-## line
+## line[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## text
+## text[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## proc
+## proc[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## ctrl
+## ctrl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
