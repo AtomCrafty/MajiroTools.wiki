@@ -295,7 +295,7 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 ## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **notl** (!a)
+> **notl**, **nop.191**, \[~~notl.r~~\] (!a)
 
 
 
@@ -314,7 +314,7 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 ## ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> ~~**pos.i**, **pos.r** (+a)~~
+> **nop.1a8**, **nop.1a9**, \[~~pos.i, pos.r~~\] (+a)~~
 
 
 ## conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
@@ -417,19 +417,19 @@ ldstr       "Hello world"
 
 ## br[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **br**, _\[ **jmp** \]_
+> **br**, \[ **jmp** \]
 
 
 
 ## brfalse[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **brfalse**, _\[ **brnull**, **brzero** \]_
+> **brfalse**, \[ **brnull**, **brzero** \]
 
 
 
 ## brtrue[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **brtrue**, _\[ **brinst** \]_
+> **brtrue**, \[ **brinst** \]
 
 
 
@@ -503,7 +503,7 @@ User-defined function **call**. Also used for library functions provided by othe
 ## argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 <sup>(sigchk)</sup>
 
-> **argcheck**, _\[ **sigchk** \]_
+> **argcheck**, \[ **sigchk** \]
 
 **Check** function **arg**uments for correct types.
 
