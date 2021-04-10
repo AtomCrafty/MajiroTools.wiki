@@ -107,12 +107,12 @@ All float (**.r**) operators accept int values for all operands. A cast to float
 ; (2 * 30) -> 60
 ldc.i       2               ; left operand   (2)
 ldc.i       30              ; right operand  (30)
-mul.i                       ; multiply   (2 * 30)
+mul.i                       ; multiply   (2 * 30) -> 60
 ```
 
 ```
 ; (3.5 * 2) -> 7.0
-ldc.r       3.5             ; left operand   (3.5 | 0x40600000)
+ldc.r       3.5             ; left operand   (3.5)
 ldc.i       2               ; right operand  (2)
 mul.r                       ; multiply   (3.5 * 2) -> 7.0
 ```
@@ -133,7 +133,7 @@ div.i                       ; divide     (47 / 3) -> 15 (truncated)
 ```
 
 ```
-; (3.5 / 2) -> 7.0
+; (10.5 / 2) -> 5.25
 ldc.r       10.5            ; left operand   (10.5)
 ldc.i       2               ; right operand  (2)
 div.r                       ; divide     (10.5 / 2) -> 5.25
