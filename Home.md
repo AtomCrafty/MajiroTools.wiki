@@ -3,6 +3,7 @@ Welcome to the MajiroTools wiki!
 ## Wiki pages
 
 * [[Identifier names and hashes]]
+* [[Types and variables]]
 * [[List of Majiro IL instructions]]
 * [[List of known callbacks]]
 * [[List of known syscalls]]
