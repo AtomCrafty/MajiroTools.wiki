@@ -64,7 +64,7 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x101 |`mul.r`    |Multiply floating-point values. (accepts int)|
 |0x108 |`div.i`    |Divide two values to return an integer quotient.|
 |0x109 |`div.r`    |Divide two values to return a floating-point result. (accepts int)|
-|0x110 |`rem`      |Remainder when dividing one value by another. (can return negative results)|
+|0x110 |`rem`      |Remainder when dividing one value by another. (can return negative results, signed modulus)|
 |0x110 |`rem.i`    |(alias for **rem**)|
 |0x118 |`add.i`    |Add two integer values, returning a new value.|
 |0x119 |`add.r`    |Add two floating-point values, returning a new value. (accepts int)|
