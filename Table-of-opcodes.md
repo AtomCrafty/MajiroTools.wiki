@@ -65,13 +65,13 @@
 <a href="#shl"><samp>shl</samp></a> <kbd>operator &lt;&lt;</kbd> <br>
 <a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
 <a href="#st"><samp>st.</samp></a> <kbd>assign =</kbd> <br>
-<a href="#compound-store"><samp>st.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>st.\_.</samp></a> <kbd>compound \_=</kbd> <br>
 <a href="#st"><samp>stp.</samp></a> <kbd>assign =</kbd> <br>
-<a href="#compound-store"><samp>stp.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>stp.\_.</samp></a> <kbd>compound \_=</kbd> <br>
 <a href="#stelem"><samp>stelem.</samp></a> <kbd>assign \[\] =</kbd> <br>
-<a href="#compound-store"><samp>stelem.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>stelem.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
 <a href="#stelem"><samp>stelemp.</samp></a> <kbd>assign \[\] =</kbd> <br>
-<a href="#compound-store"><samp>stelemp.\_.</samp></a> <kbd>compound</kbd> <br>
+<a href="#compound-store"><samp>stelemp.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
 <a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
 <a href="#switch"><samp>switch</samp></a> <br>
 <a href="#syscall"><samp>syscall</samp></a> <br>
