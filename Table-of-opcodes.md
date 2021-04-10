@@ -34,7 +34,7 @@
 </td><td align="left" valign="top">
 
 <a href="#call"><samp>call</samp></a> <br>
-<a href="#callp"><samp>callp</samp></a> <br>
+<a href="#call"><samp>callp</samp></a> <br>
 <a href="#ceq"><samp>ceq.</samp></a> <kbd>operator ==</kbd> <br>
 <a href="#cge"><samp>cge.</samp></a> <kbd>operator &gt;=</kbd> <br>
 <a href="#cgt"><samp>cgt.</samp></a> <kbd>operator &gt;</kbd> <br>
@@ -66,16 +66,16 @@
 <a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
 <a href="#st"><samp>st.</samp></a> <br>
 <a href="#compound-store"><samp>st.\_.</samp></a> <kbd>compound</kbd> <br>
-<a href="#stp"><samp>stp.</samp></a> <br>
+<a href="#st"><samp>stp.</samp></a> <br>
 <a href="#compound-store"><samp>stp.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#stelem"><samp>stelem.</samp></a> <br>
 <a href="#compound-store"><samp>stelem.\_.</samp></a> <kbd>compound</kbd> <br>
-<a href="#stelemp"><samp>stelemp.</samp></a> <br>
+<a href="#stelem"><samp>stelemp.</samp></a> <br>
 <a href="#compound-store"><samp>stelemp.\_.</samp></a> <kbd>compound</kbd> <br>
 <a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
 <a href="#switch"><samp>switch</samp></a> <br>
 <a href="#syscall"><samp>syscall</samp></a> <br>
-<a href="#syscallp"><samp>syscallp</samp></a> <br>
+<a href="#syscall"><samp>syscallp</samp></a> <br>
 <a href="#text"><samp>text</samp></a> <br>
 <a href="#xor"><samp>xor</samp></a> <kbd>operator \^</kbd> <br>
 
@@ -252,13 +252,9 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 ## st
 
 
-## stp
-
 
 ## stelem
 
-
-## stelemp
 
 
 
