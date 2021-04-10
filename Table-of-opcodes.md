@@ -187,7 +187,7 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 > **rem** (a % b)
 
-**Rem**ainder of dividing one integer value by another.
+**Rem**ainder of dividing one integer value by another. Will return negative values as normal with negative operands (signed modulus).
 
 
 
