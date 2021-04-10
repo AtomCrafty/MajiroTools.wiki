@@ -99,7 +99,7 @@ All float (**.r**) operators accept int values for all operands. A cast to float
 
 ## mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **mul.i**, **mul.r**
+> **mul.i**, **mul.r** (a \* b)
 
 **Mul**tiply the last two operands on the stack, and push the result.
 
@@ -124,7 +124,7 @@ mul.r                       ; multiply   (3.5 * 2) -> 7.0
 
 ## div.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **div.i**, **div.r**
+> **div.i**, **div.r** (a / b)
 
 **Div**ide the last two operands on the stack, and push the result.
 
@@ -185,100 +185,141 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 ## rem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **rem** (a % b)
+
 **Rem**ainder of dividing one integer value by another.
+
 
 
 ## add.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **add.i**, **add.r**, **add.s**
+> **add.i**, **add.r**, **add.s** (a + b)
+
 
 
 ## sub.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **sub.i**, **sub.r**
+> **sub.i**, **sub.r** (a - b)
+
 
 
 ## shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **shl** (a &gt;&gt; b)
 
 
 
 ## shl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **shl** (a &lt;&lt; b)
+
 
 
 ## cle.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **cle.i**, **cle.r**, **cle.s**
+> **cle.i**, **cle.r**, **cle.s** (a &lt;= b)
+
+String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
+
 
 
 ## clt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **clt.i**, **clt.r**, **clt.s**
+> **clt.i**, **clt.r**, **clt.s** (a &lt; b)
+
+String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
+
 
 
 ## cge.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **cge.i**, **cge.r**, **cge.s**
+> **cge.i**, **cge.r**, **cge.s** (a &gt;= b)
+
+String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
+
 
 
 ## cgt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **cgt.i**, **cgt.r**, **cgt.s**
+> **cgt.i**, **cgt.r**, **cgt.s** (a &gt; b)
+
+String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
+
 
 
 ## ceq.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **ceq.i**, **ceq.r**, **ceq.s**, **ceq.iarr**, **ceq.rarr**, **ceq.sarr**
+> **ceq.i**, **ceq.r**, **ceq.s**, **ceq.iarr**, **ceq.rarr**, **ceq.sarr** (a == b)
+
+String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
+
 
 
 ## cne.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **cne.i**, **cne.r**, **cne.s**, **cne.iarr**, **cne.rarr**, **cne.sarr**
+> **cne.i**, **cne.r**, **cne.s**, **cne.iarr**, **cne.rarr**, **cne.sarr** (a != b)
+
+String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
+
 
 
 ## xor[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **xor** (a \^ b)
 
 
 
 ## andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **andl** (a &amp;&amp; b)
+
 
 
 ## orl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **orl** (a \|\| b)
 
 
 
 ## and[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **and** (a &amp; b)
+
 
 
 ## or[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **or** (a \| b)
 
 
 
 ## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
+> **notl** (!a)
+
 
 
 ## not[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **not** (~a)
 
 
 
 ## neg.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **neg.i**, **neg.r**
+> **neg.i**, **neg.r** (-a)
 
 **Neg**ate a numeric value. (- unary operator
 
 
 ## ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> ~~**pos.i**, **pos.r**~~
+> ~~**pos.i**, **pos.r** (+a)~~
 
 
 ## conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **conv.i**, **conv.r**
+> **conv.i**, **conv.r** ((type)a)
 
 **Conv**ert a numeric value to an **i**nteger or **r**eal.
 
@@ -290,26 +331,26 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 ## st.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **st.i**, **st.r**, **st.s**, **st.iarr**, **st.rarr**, **st.sarr**<br>
-> **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr**
+> **st.i**, **st.r**, **st.s**, **st.iarr**, **st.rarr**, **st.sarr** (var = a)<br>
+> **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr** (var = a *- and pop*)
 
 
 ## stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **stelem.i**, **stelem.r**, **stelem.s**<br>
-> **stelemp.i**, **stelemp.r**, **stelemp.s**
+> **stelem.i**, **stelem.r**, **stelem.s** (var\[\] = a)<br>
+> **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[\] = a *- and pop*)
 
 
 
 ## Compound Store[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s**<br>
-> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s**
+> **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a)<br>
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a)
 
-> **st.\_.i**, **st.\_.r**, **st.\_.s**<br>
-> **stp.\_.i**, **stp.\_.r**, **stp.\_.s**<br>
-> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**<br>
-> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s**
+> **st.\_.i**, **st.\_.r**, **st.\_.s** (var \_= a)<br>
+> **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a *- and pop*)<br>
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s** (var\[\] \_= a)<br>
+> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a *- and pop*)
 
 
 
@@ -320,7 +361,7 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 ## ldc.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **ldc.i**, **ldc.r**
+> **ldc.i**, **ldc.r** (literal #, #.f)
 
 **L**oa**d** **c**onsant value (literal)
 
@@ -340,6 +381,8 @@ ldc.r       4.2
 
 
 ## ldstr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **ldstr** (literal "")
 
 **L**oa**d** **str**ing value (literal)
 
