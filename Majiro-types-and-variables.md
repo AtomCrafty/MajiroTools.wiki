@@ -1,0 +1,137 @@
+# Majiro types and variables *(of types and mem)*
+
+***
+**\[WIP\]**
+
+***
+
+Modifier and Invert flags are only used by **ld** and **ldelem** instructions.
+
+Floats only support the **neg** invert flag.
+
+Modifier flags are applied before Invert flags.
+
+Modifier and Invert flags are ignored by all store operations.
+
+Int is the default type used for all pointers (handles). Including when passing functions as arguments (which is just the hash).
+
+Type flags should *always* match the type of variable being interacted with by **ld**, **ldelem**, **st**, and **stelem** instructions. This means loading an int from an intarray must use the intarray type flag with **ldelem**.
+
+Although it's encouraged to use the correct type flag for **st** and **stelem** instructions, it's not required since they are ignored internally. Type flags only identify the target type of the variable, not of any value being passed in, making the type flags redundant with the **.i**, **.r**, **.s**, **.iarr**, **.rarr**, and **.sarr** opcode variants already specifying this information.
+
+## About arrays
+
+Array type flags must *always* be used when interacting with an array variable, this includes when loading and storing an element with **ldelem** and **stelem**.
+
+Internally, all arrays are three-dimensional. The extra *unused* dimensions are always implied to be one. Using a lower dim flag than the actual array dimensions will just use the 0th of any missing dimensions. Aka. It doesn't matter.
+
+Array indices are wrapped around their own dimension. This makes -1 notation is valid for accessing the tail end of an array. See an example of this behavior below:
+
+```cs
+var myarray#; // [10,20,30]
+myarray# = $96b07aee#(10, 20, 30); // create array (inits to all 0s)
+myarray#[9,20,-1] = 42; // assigns to myarray#[9,0,29] aka [9%10, 20%20, (-1+30)%30]
+```
+
+## Variable opcodes
+
+All variable instructions have the same operands. **Flags** is a bitmask of different settings, **hash** is the CRC-32 hash of the variable name, and **offs** is the location of local variables on the stack (&le;-2 arguments, -1 for argcount, &ge;0 for local variables).
+
+All store opcodes contain definitions for each supported type, and then even more definitions for each compound store operation (which is based on one of the normal operator opcodes).
+
+|Opcode|Description|
+|:-----|:----------|
+|`ld <flags> <hash> <offs>`|load variable|
+|`ldelem <flags> <hash> <offs>`|load element|
+|`st <flags> <hash> <offs>`|store variable|
+|`st.* <flags> <hash> <offs>`|compound store variable|
+|`stp <flags> <hash> <offs>`|store variable (pop)|
+|`stp.* <flags> <hash> <offs>`|compound store variable (pop)|
+|`stelem <flags> <hash> <offs>`|store element|
+|`stelem.* <flags> <hash> <offs>`|compound store element|
+|`stelemp <flags> <hash> <offs>`|store element (pop)|
+|`stelemp.* <flags> <hash> <offs>`|compound store element (pop)|
+
+Although it depends on the context, all store instructions will be referred to as a whole, as st/stelem, or as st/stelem/st.\*/stelem.\*. Most of the time functionality overlaps, and it's easier to just list the base name.
+
+### Flags mask
+
+`000ddttt sssiimmm`
+
+|unused|dim |type |scope|invert|modify|
+|-----:|:--:|:---:|:---:|:----:|:-----|
+| `000`|`dd`|`ttt`|`sss`| `ii` |`mmm` |
+
+
+
+## Variable flags
+
+(Duplicate columns are listed as aliases. Modify names are non-final)
+
+|      |0 |1 |2 |3 |4 |5 |6 |
+|:-----|:-|:-|:-|:-|:-|:-|:-|
+|Modify|*(none)*|incx (++x)|decx (--x)|xinc (x++)|xdec (x--)|-|-|
+|Modify|*(none)*|preinc (++x)|predec (--x)|postinc (x++)|postdec (x--)|-|-|
+|Invert|*(none)*|neg (-x)|notl (!x)|not (~x)|
+|Scope |persist\[ent\]|save\[file\]|thread|local|-|-|-|
+|Type  |i|r|s|iarr|rarr|sarr|-|
+|Type  |int|float|string|intarray|floatarray|stringarray|-|
+|Dim   |*(none)*|dim1|dim2|dim3|
+
+### Flags usage
+
+Many flags are situational, and only used by certain instructions. Other instructions will ignore any unneeded flags. Most notably, all __st\*__ instructions have no use for the Type flag, as there's already a unique __st\*__ opcode for each type.
+
+#### Usage by instruction
+
+|      |ld |ldelem|st |stelem|st.\*|stelem.\*|
+|:-----|:-:|:----:|:-:|:----:|:---:|:-------:|
+|Modify|&check;|&check;|&cross;|&cross;|&cross;|&cross;|
+|Invert|&check;|&check;|&cross;|&cross;|&cross;|&cross;|
+|Scope |&check;|&check;|&check;|&check;|&check;|&check;|
+|Type  |&check;|&check;|&cross;|&cross;|&cross;|&cross;|
+|Dim   |&cross;|&check;|&cross;|&check;|&cross;|&check;|
+
+#### Usage by type
+
+|      |i  |r  |s  |iarr|rarr|sarr|
+|:-----|:-:|:-:|:-:|:----:|:---:|:-------:|
+|Modify|&check;|&cross;|&cross;|&check;|&cross;|&cross;|
+|Invert|&check;|&check;&sup1;|&cross;|&check;|&check;&sup1;|&cross;|
+|Scope |&check;|&check;|&check;|&check;|&check;|&check;|
+|Dim   |&cross;|&cross;|&cross;|&check;|&check;|&check;|
+
+\[1\] : only the **neg** Invert flag is supported by float and floatarray.
+
+### Array dimensions example
+
+```
+ldc.i       2               ; size in dimension 1
+ldc.i       100             ; size in dimension 2
+; ldc.i     1               ; size in dimension 3 (implied)
+syscall     $96b07aee (2)   ; create a zero-initialized integer array with (2) dimensions
+st.iarr     local intarray $00000000 0       ; save it as local 0
+ldc.i       42              ; the value to store
+ldc.i       1               ; index 1
+ldc.i       2               ; index 2
+; ldc.i     0               ; index 3 (implied)
+stelem.i    dim2 local intarray $00000000 0  ; array[1,2,0] = 42
+```
+
+## Essential syscalls
+
+These syscalls are used to create and work with Majiro variable reftypes. Arrays must be created with a syscall, while strings only need syscalls to measure length or perform other common C-like [\<string.h\>](http://www.cplusplus.com/reference/cstring/) functions.
+
+|Hash|Signature|Notes|
+|:---|:--------|:----|
+|\$E2413EF9|`func DimArrayCloneFloat%#(_array%#)`|
+|\$7FCF3C82|`func DimArrayCloneInt#(_array#)`|
+|\$5BBAE511|`func DimArrayCloneString$#(_array$#)`|
+|\$A6AC6CCC|`func DimArrayCreateFloat%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
+|\$96B07AEE|`func DimArrayCreateInt#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
+|\$1F57B724|`func DimArrayCreateString$#([_dim3=1], [_dim2=1], _dim1)`|*all null or ""?*|
+|\$AAB68E6D|`func DimArraySingleFloat%#()`|creates a \[1,1,1\]|
+|\$3A49E325|`func DimArraySingleInt#()`|creates a \[1,1,1\]|
+|\$134D5585|`func DimArraySingleString$#()`|creates a \[1,1,1\]|
+|\$????????|*func ArrayLength(\_dim)*|*I hope this exists*|
+|\$B0C8F550|`func $strlen(_str$)`|
