@@ -44,9 +44,9 @@
 <a href="#conv"><samp>conv.</samp></a> <kbd>type cast</kbd> <br>
 <a href="#ctrl"><samp>ctrl</samp></a> <br>
 <a href="#div"><samp>div.</samp></a> <kbd>operator /</kbd> <br>
-<a href="#ld"><samp>ld</samp></a> <kbd>getter</kbd> <br>
+<a href="#ld"><samp>ld</samp></a> <kbd>load var</kbd> <br>
 <a href="#ldc"><samp>ldc.</samp></a> <kbd>literal</kbd> <br>
-<a href="#ldelem"><samp>ldelem</samp></a> <kbd>indexer \[\]</kbd> <br>
+<a href="#ldelem"><samp>ldelem</samp></a> <kbd>load var\[\]</kbd> <br>
 <a href="#ldstr"><samp>ldstr</samp></a> <kbd>literal</kbd> <br>
 <a href="#line"><samp>line</samp></a> <br>
 <a href="#mul"><samp>mul.</samp></a> <kbd>operator \*</kbd> <br>
