@@ -19,6 +19,11 @@ Type flags should *always* match the type of variable being interacted with by *
 
 Although it's encouraged to use the correct type flag for **st** and **stelem** instructions, it's not required since they are ignored internally. Type flags only identify the target type of the variable, not of any value being passed in, making the type flags redundant with the **.i**, **.r**, **.s**, **.iarr**, **.rarr**, and **.sarr** opcode variants already specifying this information.
 
+### Type kinds
+
+**Native types:** int, float<br>
+**Reference types:** string, intarray, floatarray, stringarray
+
 ## About arrays
 
 Array type flags must *always* be used when interacting with an array variable, this includes when loading and storing an element with **ldelem** and **stelem**.
@@ -103,6 +108,7 @@ Many flags are situational, and only used by certain instructions. Other instruc
 
 \[1\] : only the **neg** Invert flag is supported by float and floatarray.
 
+
 ### Array dimensions example
 
 ```
@@ -117,6 +123,15 @@ ldc.i       2               ; index 2
 ; ldc.i     0               ; index 3 (implied)
 stelem.i    dim2 local intarray $00000000 0  ; array[1,2,0] = 42
 ```
+
+### Loading base types
+
+```
+ldc.i       9001            ; push integer literal type 'i'
+ldc.r       0.8             ; (0x3f4ccccd) push floating point (real) literal type 'r'
+ldstr       "foobar baz"    ; push string literal type 's'
+```
+
 
 ## Essential syscalls
 
