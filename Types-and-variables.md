@@ -25,7 +25,7 @@ Array type flags must *always* be used when interacting with an array variable, 
 
 Internally, all arrays are three-dimensional. The extra *unused* dimensions are always implied to be one. Using a lower dim flag than the actual array dimensions will just use the 0th of any missing dimensions. Aka. It doesn't matter.
 
-Array indices are wrapped around their own dimension. This makes -1 notation is valid for accessing the tail end of an array. See an example of this behavior below:
+Array indices are wrapped around their own dimension. This means -1 notation is legal for accessing the tail end of an array. See an example of this behavior below:
 
 ```cs
 var myarray#; // [10,20,30]
