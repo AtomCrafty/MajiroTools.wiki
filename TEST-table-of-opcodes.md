@@ -13,23 +13,23 @@
 <a href="#and"><samp>and</samp></a> <kbd>operator &amp;</kbd> <br>
 <a href="#andl"><samp>andl</samp></a> <kbd>operator &amp;&amp;</kbd> <br>
 <a href="#argcheck"><samp>argcheck</samp></a> <br>
-<a href="#bge.v"><samp>bge.v</samp></a> <br>
-<a href="#bgt.v"><samp>bgt.v</samp></a> <br>
-<a href="#ble.v"><samp>ble.v</samp></a> <br>
-<a href="#blt.v"><samp>blt.v</samp></a> <br>
-<a href="#bne.v"><samp>bne.v</samp></a> <br>
+<a href="#bgev"><samp>bge.v</samp></a> <br>
+<a href="#bgtv"><samp>bgt.v</samp></a> <br>
+<a href="#blev"><samp>ble.v</samp></a> <br>
+<a href="#bltv"><samp>blt.v</samp></a> <br>
+<a href="#bnev"><samp>bne.v</samp></a> <br>
 <a href="#br"><samp>br</samp></a> <br>
 <a href="#brfalse"><samp>brfalse</samp></a> <br>
 <a href="#brtrue"><samp>brtrue</samp></a> <br>
-<a href="#br.v"><samp>br.v</samp></a> <br>
+<a href="#brv"><samp>br.v</samp></a> <br>
 <a href="#bsel"><samp>bsel.1</samp></a> <br>
 <a href="#bsel"><samp>bsel.2</samp></a> <br>
 <a href="#bsel"><samp>bsel.3</samp></a> <br>
 <a href="#bsel"><samp>bsel.4</samp></a> <br>
 <a href="#bsel"><samp>bsel.5</samp></a> <br>
-<a href="#bsel.clr"><samp>bsel.clr</samp></a> <br>
+<a href="#bselclr"><samp>bsel.clr</samp></a> <br>
 <a href="#bsel"><samp>bsel.x</samp></a> <br>
-<a href="#bsel.jmp.4"><samp>bsel.jmp.4</samp></a> <br>
+<a href="#bseljmp4"><samp>bsel.jmp.4</samp></a> <br>
 
 </td><td align="left" valign="top">
 
