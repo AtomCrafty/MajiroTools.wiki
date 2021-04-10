@@ -1,4 +1,4 @@
-# Table of Opcodes
+# Table of opcodes
 
 <!-- table style reference: <https://en.cppreference.com/w/cpp/keyword> -->
 <!-- GitHub allowed HTML: <https://gist.github.com/seanh/13a93686bf4c2cb16e658b3cf96807f2> -->
