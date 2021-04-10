@@ -50,7 +50,7 @@
 <a href="#ldstr"><samp>ldstr</samp></a> <kbd>literal</kbd> <br>
 <a href="#line"><samp>line</samp></a> <br>
 <a href="#mul"><samp>mul.</samp></a> <kbd>operator \*</kbd> <br>
-<a href="#neg"><samp>neg</samp></a> <kbd>unary -</kbd> <br>
+<a href="#neg"><samp>neg.</samp></a> <kbd>unary -</kbd> <br>
 <a href="#not"><samp>not</samp></a> <kbd>unary ~</kbd> <br>
 <a href="#notl"><samp>notl</samp></a> <kbd>unary !</kbd> <br>
 <a href="#or"><samp>or</samp></a> <kbd>operator \|</kbd> <br>
