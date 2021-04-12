@@ -595,5 +595,82 @@ Push **text** to the message buffer. This is used to display character names and
 
 > **ctrl** (\\a())
 
-**C**on**tr**o**l** sequence. Special escapes for the message buffer. These can change font, color, produce newlines, etc. Their syntax in-script looks like `\w(100)` for escapes with arguments, and `\x` for escapes without.
+**C**on**tr**o**l** sequence. Special escapes for the message buffer. These can change font, color, produce newlines, etc. Their syntax in-script looks like `\o(10, 20)` for escapes with arguments, and `\x` for escapes without.
 
+The internal representation of each issued control sequence is appended to the global text buffer, presumably so their effect can be reproduced in history mode.
+
+- `\c(color, flags)`  
+  Internal: `\c0x{color:x8}0x{flags:x8}`  
+  Sets the text color and some flags (?) of the current text box.
+
+- `\d(value*)`  
+  Internal: `\d{value}`  
+  Appends a string representation of the operand to the text buffer.
+  Value can be of type int, float or string.
+
+- `\f(width, height, lineSkip, isProportional, fontname$)`  
+  Internal: `\f0x{width:x8}0x{height:x8}0x{lineSkip:x8}0x{isProportional:x8}{fontname}`  
+  Sets various font parameters.  
+  The integer values can be set to -1, which means "keep current value".
+
+- `\g(a1, a2, a3, a4, a5, a6)`  
+  Internal: `\g0x{a1:x8}0x{a2:x8}0x{a3:x8}0x{a4:x8}0x{a5:x8}0x{a6:x8}`  
+  Takes 6 integer arguments and passes them to callback `d3ca70e5`, removing all with the value -99.
+
+- `\l(x, y)`  
+  Internal: `\l0x{x:x8}0x{y:x8}`  
+  Overwrites the text cursor position.
+
+- `\n`  
+  Internal: `\n`  
+  Issues a line break.
+  If the text is currently inside of an unbalanced quote, `\n` will resolve to the internal representation `N` instead.  
+  Invokes callback `04ae36bd` (`CRLF`).
+
+- `\N`  
+  Internal: `\N`  
+  Issues a line break and indents the next line.  
+  Invokes callback `04ae36bd` (`CRLF`).
+
+- `\o(x, y)`  
+  Internal: `\l0x{x:x8}0x{y:x8}`  
+  Enters "offset text" mode. This saves the current text parameters and moves the cursor to the specified location. Offset text mode can be reset with `\r`.
+
+- `\p`  
+  Internal: `\p`  
+  Waits for input. Invokes callback `20ce505d` (`PAUSE`).
+
+- `\P`  
+  Internal: `\P`  
+  Clears `\z` and sets `\s(-1)`, then invokes callback `7ee67053`.
+
+- `\r`  
+  Internal: `\r`  
+  Resets "offset text" mode. This restores the previous text settings saved by the last `\o` sequence.
+
+- `\s(speed)`  
+  Internal: `\s{speed:x8}`  
+  Sets the current moji speed (whatever that is).
+
+- `\t(time)`  
+  Internal: `\t{time:x8}`  
+  Sets the wait timer to `time` ms in the future, effectively a delay command.
+
+- `\vFclipname`  
+  Internal: `\vFclipname`  
+  Plays a voice clip with flags F (a single decimal digit, possibly even a boolean value).  
+  This control sequence does not accept any parameters, the clip name has to be hard coded into the instruction itself.
+
+- `\w`  
+  Internal: `\w`  
+  Clears (wipes) the console and invokes callback `93b38a0b` (`CONSOLE_CLS`).  
+  This also resets various other settings like `\o` and `\z`.
+
+- `\x(command$)`  
+  Internal: `\x{command}`  
+  Calls a user defined control code handler, callback `ec771b85` (`X_CONTROL`).
+
+- `\z`  
+  Internal: `\z`  
+  Probably switches to "immediate" text display mode.  
+  Functionally equivalent to syscall `30fa2a29` (`console_setzerotime`).
