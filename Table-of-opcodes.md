@@ -91,11 +91,20 @@
 
 # Opcode Definitions
 
+* [Operators](#operators)
+* [Store](#store)
+* [Load](#load)
+* [Branching](#branching)
+* [Other](#other)
+* [VN-related](#vn-related)
+
 ***
 
 # Operators
 
-All float (**.r**) operators accept int values for all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero).
+All float (**.r**) operators accept int values for any/all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero).
+
+All string comparisons <kbd>== != &lt; &lt;= &gt; &gt;=</kbd> are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 ## mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
@@ -229,7 +238,6 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 **C**ompare **l**ower *(less)* or **e**qual.
 
-String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
@@ -239,7 +247,6 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 **C**ompare **l**ower *(less)* **t**han.
 
-String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
@@ -249,7 +256,6 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 **C**ompare **g**reater or **e**qual.
 
-String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
@@ -259,7 +265,6 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 **C**ompare **g**reater **t**han.
 
-String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
@@ -269,7 +274,6 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 **C**ompare **eq**uals.
 
-String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
@@ -279,7 +283,6 @@ String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(
 
 > **cne.i**, **cne.r**, **cne.s**, **cne.iarr**, **cne.rarr**, **cne.sarr** (a != b)
 
-String comparisons are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
 
 
