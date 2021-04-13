@@ -358,6 +358,8 @@ Arithmetic **neg**ate a numeric value. (- unary operator
 
 **Conv**ert a numeric value to an **i**nteger or **r**eal.
 
+Unlike other operators, **conv** **must** be passed a value of the opposite numeric type from the stack. **conv.i** accepts floats and **conv.r** accepts ints.
+
 
 ***
 
