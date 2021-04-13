@@ -65,13 +65,13 @@
 <a href="#shl"><samp>shl</samp></a> <kbd>operator &lt;&lt;</kbd> <br>
 <a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
 <a href="#st"><samp>st.</samp></a> <kbd>assign =</kbd> <br>
-<a href="#compound-store"><samp>st.\_.</samp></a> <kbd>compound \_=</kbd> <br>
+<a href="#st_"><samp>st.\_.</samp></a> <kbd>compound \_=</kbd> <br>
 <a href="#st"><samp>stp.</samp></a> <kbd>assign =</kbd> <br>
-<a href="#compound-store"><samp>stp.\_.</samp></a> <kbd>compound \_=</kbd> <br>
+<a href="#st_"><samp>stp.\_.</samp></a> <kbd>compound \_=</kbd> <br>
 <a href="#stelem"><samp>stelem.</samp></a> <kbd>assign \[\] =</kbd> <br>
-<a href="#compound-store"><samp>stelem.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
+<a href="#stelem_"><samp>stelem.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
 <a href="#stelem"><samp>stelemp.</samp></a> <kbd>assign \[\] =</kbd> <br>
-<a href="#compound-store"><samp>stelemp.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
+<a href="#stelem_"><samp>stelemp.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
 <a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
 <a href="#switch"><samp>switch</samp></a> <br>
 <a href="#syscall"><samp>syscall</samp></a> <br>
@@ -87,26 +87,57 @@
 
 ***
 
-
-
 # Opcode Definitions
 
 * [Operators](#operators)
+  * [Arithmetic](#arithmetic-operators)
+  * [Bitwise](#bitwise-operators)
+  * [Boolean](#boolean-operators)
+  * [Cast](#cast-operators)
 * [Store](#store)
+  * [Assign](#assign-store)
+  * [Compound](#compound-store)
 * [Load](#load)
 * [Branching](#branching)
-* [Other](#other)
+  * [Standard](#standard-branching)
+  * [With Variable](#branch-with-variable)
+  * [Selectors](#branch-selectors)
+* [General](#other)
 * [VN-related](#vn-related)
 
-***
 
-# Operators
+***
+# Operators #
+<details open><summary><i>click to hide/show section</i></summary><br>
 
 All float (**.r**) operators accept int values for any/all operands. A cast to float with **conv.r** is not required. As such, float operators are described as accepting **numeric** values. The only instance where the behavior changes between int and float is for [Divide by zero](#divide-by-zero).
 
 All string comparisons <kbd>== != &lt; &lt;= &gt; &gt;=</kbd> are **case-insensitive**. Use syscall **$5c823701** `$strcmp(_a$, _b$)` for case-sensitive comparisons.
 
-## mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+<hr align=left width=80%>
+
+## Arithmetic Operators ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+
+### add.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **add.i**, **add.r**, **add.s** (a + b)
+
+**Add** values. Concatenation is performed for strings.
+
+
+
+### sub.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **sub.i**, **sub.r** (a - b)
+
+**Sub**tract values.
+
+
+
+### mul.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **mul.i**, **mul.r** (a \* b)
 
@@ -131,7 +162,7 @@ mul.r                       ; multiply   (3.5 * 2) -> 7.0
 </details>
 
 
-## div.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### div.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **div.i**, **div.r** (a / b)
 
@@ -155,7 +186,7 @@ div.r                       ; divide     (10.5 / 2) -> 5.25
 
 </details>
 
-### Divide by zero
+#### Divide by zero
 
 Dividing by zero will not crash, but *will* produce extremely unexpected results.
 
@@ -164,7 +195,7 @@ Dividing by zero will not crash, but *will* produce extremely unexpected results
 
 <details><summary><b>div</b> by 0 examples</summary>
 
-#### Divide by zero with int divisor
+##### Divide by zero with int divisor
 
 ```
 ; (23 / 0) -> 230000
@@ -180,7 +211,7 @@ ldc.i       0               ; right operand  (0)
 div.r                       ; divide     (5.45 * 10000) -> 54500.0
 ```
 
-#### Divide by zero with float divisor
+##### Divide by zero with float divisor
 
 ```
 ; (5.45 / 0.0) -> 545000.0
@@ -192,7 +223,7 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 </details>
 
 
-## rem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### rem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **rem** (a % b)
 
@@ -200,97 +231,114 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 
 
-## add.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### neg.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **add.i**, **add.r**, **add.s** (a + b)
+> **neg.i**, **neg.r** (-a)
 
-**Add** values. Concatenation is performed for strings.
-
-
-
-## sub.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **sub.i**, **sub.r** (a - b)
-
-**Sub**tract values.
+Arithmetic **neg**ate a numeric value. (- unary operator)
 
 
+### ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## shl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+> **nop.1a8**, **nop.1a9**, ~~\[pos.i, pos.r\] (+a)~~
+
+Removed opcodes that appear directly after **neg.**. It's theorized that these were the *useless* **pos**itive unary operator to compliment the **neg**ative unary operator.
+
+
+</details><hr align=left width=80%>
+
+## Bitwise Operators ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+
+### and[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **and** (a &amp; b)
+
+Bitwise **AND** of two values.
+
+
+### or[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **or** (a \| b)
+
+Bitwise **OR** of two values.
+
+
+### xor[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **xor** (a \^ b)
+
+Bitwise **XOR** of two values.
+
+
+### shl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **shl** (a &lt;&lt; b)
 
 **Sh**ift **l**eft.
 
 
-
-## shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **shl** (a &gt;&gt; b)
 
 **Sh**ift **r**eft.
 
 
+### not[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## cle.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+> **not** (~a)
 
-> **cle.i**, **cle.r**, **cle.s** (a &lt;= b)
-
-**C**ompare **l**ower *(less)* or **e**qual.
-
+Bitwise **NOT** of a value.
 
 
+</details><hr align=left width=80%>
 
-## clt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **clt.i**, **clt.r**, **clt.s** (a &lt; b)
-
-**C**ompare **l**ower *(less)* **t**han.
+## Boolean Operators ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
 
 
-
-
-## cge.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **cge.i**, **cge.r**, **cge.s** (a &gt;= b)
-
-**C**ompare **g**reater or **e**qual.
-
-
-
-
-## cgt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **cgt.i**, **cgt.r**, **cgt.s** (a &gt; b)
-
-**C**ompare **g**reater **t**han.
-
-
-
-
-## ceq.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ceq.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ceq.i**, **ceq.r**, **ceq.s**, **ceq.iarr**, **ceq.rarr**, **ceq.sarr** (a == b)
 
 **C**ompare **eq**uals.
 
 
-
-
-## cne.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-**C**ompare **n**ot **e**qual.
+### cne.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **cne.i**, **cne.r**, **cne.s**, **cne.iarr**, **cne.rarr**, **cne.sarr** (a != b)
 
+**C**ompare **n**ot **e**qual.
 
 
+### clt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-## xor[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+> **clt.i**, **clt.r**, **clt.s** (a &lt; b)
 
-> **xor** (a \^ b)
+**C**ompare **l**ower *(less)* **t**han.
 
-Bitwise **XOR** of two values.
+
+### cle.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **cle.i**, **cle.r**, **cle.s** (a &lt;= b)
+
+**C**ompare **l**ower *(less)* or **e**qual.
+
+
+### cgt.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **cgt.i**, **cgt.r**, **cgt.s** (a &gt; b)
+
+**C**ompare **g**reater **t**han.
+
+
+### cge.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **cge.i**, **cge.r**, **cge.s** (a &gt;= b)
+
+**C**ompare **g**reater or **e**qual.
 
 
 ## andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
@@ -300,29 +348,11 @@ Bitwise **XOR** of two values.
 **Logical** boolean **and** of two values.
 
 
-
 ## orl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **orl** (a \|\| b)
 
 **Logical** boolean **or** of two values.
-
-
-
-## and[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **and** (a &amp; b)
-
-Bitwise **AND** of two values.
-
-
-
-## or[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **or** (a \| b)
-
-Bitwise **OR** of two values.
-
 
 
 ## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
@@ -333,26 +363,13 @@ Bitwise **OR** of two values.
 
 
 
-## not[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+</details><hr align=left width=80%>
 
-> **not** (~a)
-
-Bitwise **NOT** of a value.
-
-
-## neg.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **neg.i**, **neg.r** (-a)
-
-Arithmetic **neg**ate a numeric value. (- unary operator
+## Cast Operators ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
 
 
-## ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
-> **nop.1a8**, **nop.1a9**, ~~\[pos.i, pos.r\] (+a)~~
-
-
-## conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### conv.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **conv.i**, **conv.r** ((type)a)
 
@@ -361,12 +378,20 @@ Arithmetic **neg**ate a numeric value. (- unary operator
 Unlike other operators, **conv** **must** be passed a value of the opposite numeric type from the stack. **conv.i** accepts floats and **conv.r** accepts ints.
 
 
-***
+</details>
+</details><hr>
+
+# Store #
+<details open><summary><i>click to hide/show section</i></summary>
 
 
-# Store
+<hr align=left width=80%>
 
-## st.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+## Assign Store ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+
+### st.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **st.i**, **st.r**, **st.s**, **st.iarr**, **st.rarr**, **st.sarr** (var = a)<br>
 > **stp.i**, **stp.r**, **stp.s**, **stp.iarr**, **stp.rarr**, **stp.sarr** (var = a *&ensp;//and pop*)
@@ -374,7 +399,7 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 **St**ore a value in a  variable.
 
 
-## stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **stelem.i**, **stelem.r**, **stelem.s** (var\[\] = a)<br>
 > **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[\] = a *&ensp;//and pop*)
@@ -383,7 +408,14 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 
 
 
-## Compound Store[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+</details><hr align=left width=80%>
+
+## Compound Store ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+
+### st.\_.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### stelem.\_.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a)<br>
 > **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a)<br>
@@ -398,13 +430,14 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 > **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a *&ensp;//and pop*)
 
 
+</details>
+</details><hr>
 
-***
+# Load #
+<details open><summary><i>click to hide/show section</i></summary>
 
 
-# Load
-
-## ldc.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ldc.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ldc.i**, **ldc.r** (literal #, #.f)
 
@@ -425,7 +458,7 @@ ldc.r       4.2
 </details>
 
 
-## ldstr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ldstr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ldstr** (literal "")
 
@@ -441,51 +474,76 @@ ldstr       "Hello world"
 </details>
 
 
-## ld[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ld[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ld**
 
 **L**oa**d** a variable.
 
 
-## ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ldelem**
 
 **L**oa**d** an **elem**ent from an array type variable.
 
 
-***
+</details><hr>
+
+# Branching #
+<details open><summary><i>click to hide/show section</i></summary>
 
 
-# Branching
+<hr align=left width=80%>
 
-## br[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+## Standard Branching ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+### br[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **br**, \[ **jmp** \]
 
 
 
-## brfalse[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### brfalse[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **brfalse**, \[ **brnull**, **brzero** \]
 
 
 
-## brtrue[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### brtrue[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **brtrue**, \[ **brinst** \]
 
 
 
-## br.v[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### switch[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **switch** (switch(){case...})
+
+**Switch** statement.
+
+
+</details><hr align=left width=80%>
+
+## Branch with Variable ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+
+### br.v[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **br.v**, **bne.v**, **bge.v**, **bgt.v*, **ble.v**, **blt.v**
 
 **Br**anch with **v**ariable register. These opcodes usually appear in-place of the [**switch**](#switch) opcode when there are non-sequential cases. **br.v** is the initial switch condition, which stores the condition in a variable register. And generally only **bne.v** is used for case statements.
 
 
-## bsel.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+</details><hr align=left width=80%>
+
+## Branch Selectors ##
+<details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
+
+
+### bsel.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **bsel.1**, **bsel.2**, **bsel.3**, **bsel.x**, **bsel.4**, **bsel.5**
 
@@ -508,20 +566,14 @@ ldstr       "Hello world"
 **B**ranch **sel**ector **j**u**mp** to AIP **4**. Jump to AIP registered by **bsel.4**. Seems to be an old instruction.
 
 
-## switch[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+</details>
+</details><hr>
 
-> **switch** (switch(){case...})
-
-**Switch** statement.
-
-
-
-***
+# General #
+<details open><summary><i>click to hide/show section</i></summary>
 
 
-# Other
-
-## call[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### call[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **call**, **callp** (func() with return, func() pop return)
 
@@ -529,7 +581,7 @@ User-defined function **call**. Also used for library functions provided by othe
 
 
 
-## syscall[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### syscall[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **syscall**, **syscallp** (sys() with return, sys() pop return)
 
@@ -537,7 +589,7 @@ User-defined function **call**. Also used for library functions provided by othe
 
 
 
-## ret[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ret[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ret** (return a)
 
@@ -545,7 +597,7 @@ User-defined function **call**. Also used for library functions provided by othe
 
 
 
-## alloca[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### alloca[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **alloca** (declarations)
 
@@ -553,7 +605,7 @@ User-defined function **call**. Also used for library functions provided by othe
 
 
 
-## argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 <sup>(sigchk)</sup>
 
 > **argcheck**, \[ **sigchk** \]
@@ -562,20 +614,20 @@ User-defined function **call**. Also used for library functions provided by othe
 
 
 
-## pop[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### pop[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **pop**
 
 **Pop** top value on the stack.
 
 
+</details><hr>
 
-***
+# VN-related #
+<details open><summary><i>click to hide/show section</i></summary>
 
 
-# VN-related
-
-## line[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### line[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **line** (script line number)
 
@@ -593,14 +645,14 @@ Lines are only used to mark *read* content if the script was compiled with the p
 Push **text** to the message buffer. This is used to display character names and message text.
 
 
-## proc[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### proc[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **proc**
 
 **Proc**ess text in the message buffer. Called after a message has been populated by **text** instruction and is ready to begin *(and then wait for user input)*.
 
 
-## ctrl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### ctrl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **ctrl** (\\a())
 
@@ -683,3 +735,5 @@ The internal representation of each issued control sequence is appended to the g
   Internal: `\z`  
   Probably switches to "immediate" text display mode.  
   Functionally equivalent to syscall `30fa2a29` (`console_setzerotime`).
+
+</details>
