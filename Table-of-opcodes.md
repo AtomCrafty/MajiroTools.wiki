@@ -576,6 +576,10 @@ User-defined function **call**. Also used for library functions provided by othe
 
 **Line** number. States the current line number in the script. This is used by both the debugger for branching, and by story scripts for marking line numbers as *read*. *(yes it's by line, not by actual number of messages)*
 
+Lines are only used to mark *read* content if the script was compiled with the preprocessor setting: `#use_readflg on`. This changes the second field after the signature in `.mjo` sciprts to that of the last line number.
+
+**Interesting observations:** The **line** opcode may appear multiple times in a row. It seems that `MajiroCompile.exe` will include **line** instructions for every *non-empty* line (including comments). This means lines with opening or closing `{` `}` will appear as their own line, even if nothing else is done. This makes it easier to more-accurately analyze and reproduce some of the original code in a script.
+
 
 ## text[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
