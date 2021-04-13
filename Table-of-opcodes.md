@@ -341,21 +341,21 @@ Bitwise **NOT** of a value.
 **C**ompare **g**reater or **e**qual.
 
 
-## andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### andl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **andl** (a &amp;&amp; b)
 
 **Logical** boolean **and** of two values.
 
 
-## orl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### orl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **orl** (a \|\| b)
 
 **Logical** boolean **or** of two values.
 
 
-## notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **notl**, **nop.191**, ~~\[notl.r\]~~ (!a)
 
