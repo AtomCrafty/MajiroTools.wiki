@@ -70,6 +70,8 @@ func $1D128F30(Int, Float) {
 
 Declare the main entrypoint function of the script.
 
+Entrypoint functions are expected to be void return with no parameters. All **ret** instructions should be passed `0` from the stack.
+
 ```
 func $1D128F30() entrypoint {
   //...
