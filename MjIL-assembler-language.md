@@ -2,6 +2,12 @@
 
 This page documents the homegrown language created for disassembling and assembling [[Mjo scripts|Mjo script format]].
 
+**Recommended References:**
+* [[List of Majiro IL instructions]]
+* [[Types and variables]]
+
+
+
 # Table of contents #
 
 * [Comments](#comments)
@@ -33,7 +39,7 @@ Line comments **do not** support the EOL `\` escape to continue to the next line
 ```
 block_000ae6:
   //...
-  br  @block_000ae6
+  br       @block_000ae6
 ```
 
 ### Address labels
