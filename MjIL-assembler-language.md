@@ -1,0 +1,106 @@
+# MjIL assembler language
+
+This page documents the homegrown language created for disassembling and assembling [[Mjo scripts|Mjo script format]].
+
+# Table of contents #
+
+* [Comments](#comments)
+* [Labels](#labels)
+* [Functions](#functions)
+* [Directives](#directives)
+* [Instructions](#instructions)
+    * [Implicit behavior](#implicit-behavior)
+
+
+***
+
+## Comments ##
+
+Line comments **do not** support the EOL `\` escape to continue to the next line.
+
+```
+; information line comment
+// line comment
+/* block comment */
+```
+
+***
+
+## Labels ##
+
+### Branch labels
+
+```
+block_000ae6:
+  //...
+  br  @block_000ae6
+```
+
+### Address labels
+
+Address labels are standard numeric hex that state the original bytecode address of an instruction.
+
+```
+001b74: ldc.i    0
+```
+
+
+***
+
+## Functions ##
+
+```
+func $1D128F30(Int, Float) {
+  //...
+}
+```
+
+
+***
+
+## Directives ##
+
+### Entrypoint
+
+Declare the main entrypoint function of the script.
+
+```
+func $1D128F30() entrypoint {
+  //...
+}
+```
+
+### Readmark
+Enable/disable the *read* flag mark, which is used to mark story messages as read or not.
+
+```
+readmark enable|disable
+```
+
+### Group
+> _**Warning:** This is not supported, and is only a proposed addition._
+
+Specify the default group appended to named declarations without a group defined. (by default this is `GLOBAL`)
+
+```
+group "GROUPNAME"
+```
+
+### Aliasing
+> _**Warning:** This is not supported, and is only a proposed addition._
+
+Alias opcodes, function names, variable names, hashes, etc.
+
+<!--
+### Hash declarations
+> _**Warning:** This is not supported, and is only a proposed addition._
+-->
+
+***
+
+## Instructions ##
+
+
+
+### Implicit behavior ###
+
