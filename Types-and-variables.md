@@ -73,7 +73,7 @@ Although it depends on the context, all store instructions will be referred to a
 
 ## Variable flags
 
-(Duplicate columns are listed as aliases. Modify names are non-final)
+Duplicate rows contain legal aliases. All names have been finalized. (**Note:** `dim0` is also valid, but not recommended)
 
 |      |0 |1 |2 |3 |4 |5 |6 |
 |:-----|:-|:-|:-|:-|:-|:-|:-|
