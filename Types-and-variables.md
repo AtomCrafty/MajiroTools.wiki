@@ -77,12 +77,12 @@ Although it depends on the context, all store instructions will be referred to a
 
 |      |0 |1 |2 |3 |4 |5 |6 |
 |:-----|:-|:-|:-|:-|:-|:-|:-|
-|Modify|*(none)*|incx (++x)|decx (--x)|xinc (x++)|xdec (x--)|-|-|
 |Modify|*(none)*|preinc (++x)|predec (--x)|postinc (x++)|postdec (x--)|-|-|
+|Modify|*(none)*|inc.x (++x)|dec.x (--x)|x.inc (x++)|x.dec (x--)|-|-|
 |Invert|*(none)*|neg (-x)|notl (!x)|not (~x)|
 |Scope |persist\[ent\]|save\[file\]|thread|local|-|-|-|
-|Type  |i|r|s|iarr|rarr|sarr|-|
 |Type  |int|float|string|intarray|floatarray|stringarray|-|
+|Type  |i|r|s|iarr|rarr|sarr|-|
 |Dim   |*(none)*|dim1|dim2|dim3|
 
 ### Flags usage
