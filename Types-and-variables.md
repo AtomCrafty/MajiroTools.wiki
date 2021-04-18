@@ -80,7 +80,7 @@ Duplicate rows contain legal aliases. All names have been finalized. (**Note:** 
 |Modify|*(none)*|preinc (++x)|predec (--x)|postinc (x++)|postdec (x--)|-|-|
 |Modify|*(none)*|inc.x (++x)|dec.x (--x)|x.inc (x++)|x.dec (x--)|-|-|
 |Invert|*(none)*|neg (-x)|notl (!x)|not (~x)|
-|Scope |persist\[ent\]|save\[file\]|thread|local|-|-|-|
+|Scope |persist\[ent\]|save\[file\]|thread|loc\[al\]|-|-|-|
 |Type  |int|float|string|intarray|floatarray|stringarray|-|
 |Type  |i|r|s|iarr|rarr|sarr|-|
 |Dim   |*(none)*|dim1|dim2|dim3|
