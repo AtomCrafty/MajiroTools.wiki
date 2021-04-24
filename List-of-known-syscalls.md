@@ -1,5 +1,12 @@
 # List of known syscalls
 
+
+***
+**NEW INFORMATION:** System calls are hashed just like everything else, and use the group name `@MAJIRO_INTER`.
+
+i.e. `$abs@MAJIRO_INTER` -&gt; `$959B0A16`
+***
+
 List of call hashes and known signatures used with the **syscall** and **syscallp** opcodes. These are internal functions within the engine, and they are the only type of hashed name that's still a mystery.
 
 Ongoing syscall documentation is being done in [this Google Sheet](https://docs.google.com/spreadsheets/d/1p03_q6VTfYQEjlDhpypgoPdLQREhXwXz2ObTUkz5dlY) to make the process easier. Information may *at best* irregularly be added to this wiki page.
