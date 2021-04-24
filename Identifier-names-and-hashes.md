@@ -42,12 +42,12 @@ Most scripts will use their own namespace. The source syntax for defining this i
 Local variables and function arguments have no namespace, i.e. `_varname@` is the identifier.
 Global variables have the `@GLOBAL` namespace.
 
-**Compile behavior:** When no trailing `@` is added, the current scope is used (i.e. the current **#group**) for the script, and `@` for inside a function. Variables (and possibly function declarations) can explicitly define a different group if needed. If no **#group** specifier is in the script, the default group `@GLOBAL` is used.
+**Compile behavior:** When no trailing `@` is added, the current scope is used for declarations (i.e. the current **#group**) for the script, and `@` for inside a function. Variables (and possibly function declarations) can explicitly define a different group if needed. If no **#group** specifier is in the script, the default group `@GLOBAL` is used. For all other calls and variables not defined in the current script, the group name is assumed based on what has been declared in any `.mjh` header files. Syscalls use the group name `@MAJIRO_INTER`.
 
 **Runtime behavior:** When using the `$get_variable` and `$set_variable` syscalls, `@GLOBAL` is appended by default if no namespace is included.
 
 ## Hashing
 
-Identifier names are stored as a standard [CRC-32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) hash. The hash is done **with** prefixes, postfixes, and full namespace attached. Unfortunately, the hashes for **syscall** functions are not yet understood, so recreating system call names is near-impossible outside of relying on existing `.mjs` script files.
+Identifier names are stored as a standard [CRC-32](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) hash. The hash is done **with** prefixes, postfixes, and full namespace attached. Just like user-defined functions and variables, syscall hashes use the full identifier name but with the group `@MAJIRO_INTER`. So `$abs` -&gt; `$abs@MAJIRO_INTER`, and `$cos%` -&gt; `$cos%@MAJIRO_INTER`.
 
 See the [unhash\_name](https://github.com/trigger-segfault/unhash_name) tool for brute-force reversing name hashes. Works best with short local variables.
