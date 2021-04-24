@@ -1,5 +1,7 @@
 # List of unhashed names
 
+A more *up-to-date* list of all unhashed names can be found in [majiro-py/data](https://github.com/trigger-segfault/majiro-py/tree/unstable/data) in the `known_hashes_*.json` files. These will be updated every so often as more names becomes known. And especially soon now that syscalls are unhashable.
+
 A lot of local variables
 
 |Hash     |Name    |Notes|
