@@ -117,7 +117,7 @@ Many flags are situational, and only used by certain instructions. Other instruc
 ldc.i       2               ; size in dimension 1
 ldc.i       100             ; size in dimension 2
 ; ldc.i     1               ; size in dimension 3 (implied)
-syscall     $96b07aee (2)   ; create a zero-initialized integer array with (2) dimensions
+syscall     $96b07aee (2)   ; ($dim_create#) create a zero-initialized integer array with (2) dimensions
 st.iarr     local intarray $00000000 0       ; save it as local 0
 ldc.i       42              ; the value to store
 ldc.i       1               ; index 1
@@ -141,14 +141,14 @@ These syscalls are used to create and work with Majiro variable reftypes. Arrays
 
 |Hash|Signature|Notes|
 |:---|:--------|:----|
-|\$E2413EF9|`func DimArrayCloneFloat%#(_array%#)`|
-|\$7FCF3C82|`func DimArrayCloneInt#(_array#)`|
-|\$5BBAE511|`func DimArrayCloneString$#(_array$#)`|
-|\$A6AC6CCC|`func DimArrayCreateFloat%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
-|\$96B07AEE|`func DimArrayCreateInt#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
-|\$1F57B724|`func DimArrayCreateString$#([_dim3=1], [_dim2=1], _dim1)`|*all null or ""?*|
-|\$AAB68E6D|`func DimArraySingleFloat%#()`|creates a \[1,1,1\]|
-|\$3A49E325|`func DimArraySingleInt#()`|creates a \[1,1,1\]|
-|\$134D5585|`func DimArraySingleString$#()`|creates a \[1,1,1\]|
-|\$????????|*func ArrayLength(\_dim)*|*I hope this exists*|
+|\$E2413EF9|`func $dim_copy%#(_array%#)`|
+|\$7FCF3C82|`func $dim_copy#(_array#)`|
+|\$5BBAE511|`func $dim_copy$#(_array$#)`|
+|\$A6AC6CCC|`func $dim_create%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
+|\$96B07AEE|`func $dim_create#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
+|\$1F57B724|`func $dim_create$#([_dim3=1], [_dim2=1], _dim1)`|*all null or ""?*|
+|\$AAB68E6D|`func $dim_release%#()`|creates a \[1,1,1\]|
+|\$3A49E325|`func $dim_release#()`|creates a \[1,1,1\]|
+|\$134D5585|`func $dim_release$#()`|creates a \[1,1,1\]|
+|\$????????|*func DimLength(\_dim#)*|*I hope this exists*|
 |\$B0C8F550|`func $strlen(_str$)`|
