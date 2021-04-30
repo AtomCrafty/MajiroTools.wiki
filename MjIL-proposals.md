@@ -1,6 +1,6 @@
 # MjIL Poposals
 
-Proposaled changes that are still-undecided, or open for discussion.
+Proposed changes that are still-undecided, or open for discussion.
 
 ## String escapes
 
