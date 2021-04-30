@@ -12,7 +12,7 @@ Proposed changes that are still-undecided, or open for discussion.
 
 ## Resfile directive
 
-* Usage of `*` to expand to `.mjil` filename without extension. (Should this be allowed in `.MjIL`, or only function as a \[dis\]assembler option?
+* Usage of `*` to expand to `.mjil` filename without extension. (Should this be allowed in `.mjil`, or only function as a \[dis\]assembler option?
 
 ## Word spacing
 
