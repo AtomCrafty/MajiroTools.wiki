@@ -3,7 +3,7 @@
 This page documents the homegrown language created for disassembling and assembling [[Mjo scripts|Mjo script format]].
 
 **Recommended References:**
-* See [majiro-py/docs/mjil-proposals.md](https://github.com/trigger-segfault/majiro-py/blob/unstable/docs/mjil-proposals.md) for all change decisions that have yet to make it to this wiki page.
+* See [majiro-py/docs/mjil-proposals.md](https://github.com/trigger-segfault/majiro-py/blob/master/docs/mjil-proposals.md) for all change decisions that have yet to make it to this wiki page.
 * [[List of Majiro IL instructions]]
 * [[Types and variables]]
 
