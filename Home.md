@@ -5,12 +5,17 @@ Welcome to the MajiroTools wiki!
 * [[Identifier names and hashes]]
 * [[Types and variables]]
 * [[List of Majiro IL instructions]]
+* [[Table of opcodes]]
 * [[List of known callbacks]]
+* [[List of known modules]]
 * [[List of known syscalls]]
-* [[List of unhashed names]]
 * [[Mjo script format]]
 * [[Mjs script syntax]]
 
+
+## Related links
+
+* [Google Sheets/Majiro Data](https://docs.google.com/spreadsheets/d/1p03_q6VTfYQEjlDhpypgoPdLQREhXwXz2ObTUkz5dlY) *(database of unhashed names and other research data)*
 
 ### External links
 
