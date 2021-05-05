@@ -269,3 +269,21 @@ setskip {
   //...
 }
 ```
+
+***
+
+# Unknown syntaxes
+
+This section describes syntaxes that are known to exist through opcode instructions, but have never been observed in scripts.
+
+## Array syntax
+
+Arrays can have 1, 2, or 3 dimensions. When an array has less than 3 dimensions, its treated as if the remaining dimensions are `1` internally. Arrays have no method for determining their lengths, so consider it similar to how heap-allocated arrays are handled in C.
+
+Out-of-bounds access acts based on wrapping, including both positive and negative indices. So accessing index `[-1]` will access element `[N-1]`, and accessing index `[N+4]` would access element `[4]` *(assuming `N > 4`)*.
+
+```cpp
+myarray# = $dim_create#(3, 2); // allocate int[2, 3] with implied dimensions [2, 3, [1]]
+
+tmparray# = $dim_copy#(myarray#); // clone `myarray#` and return the new instance
+```
