@@ -179,6 +179,7 @@ my_label:
   goto my_label;
 
 return(x); // unknown if `()` are required
+return;    // return for void function (in MjIL, this equates to `return(0);`
 ```
 
 #### Definition keywords
