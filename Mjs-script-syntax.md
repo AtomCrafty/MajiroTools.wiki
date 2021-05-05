@@ -72,16 +72,16 @@ comment */
 x--; x++; --x; ++x; !x; -x; ~x; //unknown: +x;
 
 // Binary:
-x+y; x-y; x*y; x/y; x%y; x&y; x|y; x^y;
+x+y; x-y; x*y; x/y; x%y; x&y; x|y; x^y; x<<y; x>>y;
 x&&y; x||y; x==y; x!=y; x<y; x<=y; x>y; x>=y;
 
 // Assignment:
 x=y;
 // Compound:
-x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y;
+x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y; x<<=y; x>>=y;
 
 // Ternary:
-(y)?(a):(b);
+(x)?(a):(b);
 ```
 
 ## Preprocessor
