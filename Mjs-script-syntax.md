@@ -40,11 +40,12 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 #group "<NAME>"
 ```
 
-|Group      |Scope |
-|:----------|:-----|
-|`@`        |local |
-|`@GLOBAL`  |global|
-|*`@<NAME>`*|user-defined|
+|Group          |Scope         |
+|:--------------|:-------------|
+|`@`            |local         |
+|`@GLOBAL`      |global        |
+|`@MAJIRO_INTER`|system calls  |
+|*`@<NAME>`*    |*user-defined*|
 
 ### Identifier structure
 
@@ -52,10 +53,36 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 |:-:|:--------:|:-:|:----|
 |`$`|`handle_float`|`%`|`@GLOBAL`|
 
+## Comments
+
+```cpp
+// line comment
+/* block
+comment */
+```
+
+## Operators
+
+**Note:** The following operators have never been observed in-script, but are known to exist: `%`, `^`, `~`, `++x`, `--x`
+
+```cpp
+// Unary:
+x--; x++; --x; ++x; !x; -x; ~x; //unknown: +x;
+
+// Binary:
+x+y; x-y; x*y; x/y; x%y; x&y; x|y; x^y;
+x&&y; x||y; x==y; x!=y; x<y; x<=y; x>y; x>=y;
+
+// Assignment:
+x=y;
+// Compound:
+x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y;
+```
 
 ## Preprocessor
 
 ```cpp
+#include "flags.txt"
 #include "includes\stdio.mjh"
 #group "MYNAMESPACE"
 #group push|pop             // Push or pop current group from stack, allowing to temporarily overwrite the current group (used in headers)
@@ -112,6 +139,11 @@ func $function_returns_int(void) {
 func $function_returns_string$(void) {
 }
 func $function_returns_floatarray%#(void) {
+}
+// Optionals are defined with [], and can appear before or after a comma
+func $function_with_optionals(_page[, _xin, _yin]) {
+}
+func $function_with_optionals2(_page, [_xin, _yin]) {
 }
 ```
 
