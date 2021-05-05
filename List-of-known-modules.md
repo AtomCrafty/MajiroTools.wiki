@@ -3,7 +3,7 @@
 Modules is the term used to describe blocks of system calls found within the Majiro engine's assembly. There are many interesting aspects to these modules that have made it infinitely easier to determine functionality and names.
 
 * In assembly, system call functions appear in alphabetical order (by address), in relation to their unhashed name.
-    * This is only true for on a per-module basis.
+    * This is only true on a per-module basis.
 * Generally, there is a noticeable address gap between the functions defined in a previous module, and the current module.
     * Be aware that monolithic functions could make distinguishing this boundary more difficult.
 * Many system call functions with inline implementations in the Syscall handler switch, will still have full function definitions existing elsewhere in executable.
