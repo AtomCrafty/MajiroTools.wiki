@@ -283,8 +283,40 @@ Arrays can have 1, 2, or 3 dimensions. When an array has less than 3 dimensions,
 
 Out-of-bounds access acts based on wrapping, including both positive and negative indices. So accessing index `[-1]` will access element `[N-1]`, and accessing index `[N+4]` would access element `[4]` *(assuming `N > 4`)*.
 
+**Note:** How each dimension is accessed in relation to script syntax is completely unknown. The main confusion is how the `$dim_create#` syscalls take optional arguments in reverse: `func $dim_create#([[_dim3,] dim2,] dim1);`. In addition the `ldelem` and `stelem` instructions take in index operands in the same order as syscalls.
+
+So there's 3 likely possible scenarios:
+
+* **array\[,,\]** access assembles arguments in the same reversed order as calls, and has the most-significant index first *(array\[z, y, x\])*:
+    * **Array:** \[x=2, y=3, (z=1)\]
+    * **Alloc:** ((z), y, x) **:** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
+    * **Access:** \[(z), y, x\] **:** `array[2, 1]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+* **$dim\_create#()** is generated from a keyword such as the **new\[\]** operator in-script:
+    * **Array:** \[x=2, y=3, (z=1)\]
+    * **Alloc:** \[x, y, (z)\] **:** `new[2, 3]` **-&gt;** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
+    * **Access:** \[x, y, (z)\] **:** `array[1, 2]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+* Everything is exactly as it seems, and the script writers are meant to suffer:
+    * **Array:** \[x=2, y=3, (z=1)\]
+    * **Alloc:** ((z), y, x) **:** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
+    * **Access:** \[x, y, (z)\] **:** `array[1, 2]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+
+<!--
+* **array\[,,\]** access assembles arguments in the same reversed order as calls, and has the most-significant index first *(array\[z, y, x\])*:
+    * **Dimensions:** \[x=2, y=3, (z=1)\]
+    * **Alloc:** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
+    * **Access:** `array[2, 1]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+* **$dim\_create#()** is generated from a keyword such as the **new\[\]** operator in-script:
+    * **Dimensions:** \[x=2, y=3, (z=1)\]
+    * **Alloc:** `new[2, 3]` **-&gt;** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
+    * **Access:** `array[1, 2]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+* Everything is exactly as it seems, and the script writers are meant to suffer:
+    * **Array:** \[x=2, y=3, (z=1)\]
+    * **Alloc:** ((z), y, x) **:** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
+    * **Access:** \[x, y, (z)\] **:** `array[1, 2]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+-->
+
 ```cpp
-myarray# = $dim_create#(3, 2); // allocate int[2, 3] with implied dimensions [2, 3, [1]]
+myarray# = $dim_create#(3, 2); // allocate int[3, 2] with implied dimensions [[1], 3, 2]
 
 tmparray# = $dim_copy#(myarray#); // clone `myarray#` and return the new instance
 ```
