@@ -88,8 +88,16 @@ The remaining functions in this *"module"* potentially have no real module. Thes
 
 # Mahjong modules
 
+The Majiro engine was originally created for the [Mahjong](https://vndb.org/v1509) visual novel (it even sounds similar to the engine name). This is why many Mahjong logic system calls are still found baked right in to the engine.
+
 ## Mahjong (Small) module
+
+A small module of only 3 functions, possibly because the last one is monolithic in size: `int $get_game_speed();`, `int $get_nanido();` and `int $269bda78();` *mahjong\_ai\_move?()*
 
 ## Mahjong (Large) module
 
+A large block of Mahjong logic handling functions, none of which have had their names unhashed.
+
 ## Mahjong (Exclusive) module
+
+Two system call functions that are **exclusive** to the original Mahjong game. These syscalls no longer appear in later engines for other games.
