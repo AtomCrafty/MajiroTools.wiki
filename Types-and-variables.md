@@ -36,7 +36,7 @@ Array indices are wrapped around their own dimension. This means -1 notation is 
 
 ```cs
 var myarray#; // [10,20,30]
-myarray# = $96b07aee#(10, 20, 30); // create array (inits to all 0s)
+myarray# = $dim_create#(10, 20, 30); // ($96b07aee) create array (inits to all 0s)
 myarray#[9,20,-1] = 42; // assigns to myarray#[9,0,29] aka [9%10, 20%20, (-1+30)%30]
 ```
 
@@ -117,7 +117,7 @@ Many flags are situational, and only used by certain instructions. Other instruc
 ldc.i       2               ; size in dimension 1
 ldc.i       100             ; size in dimension 2
 ; ldc.i     1               ; size in dimension 3 (implied)
-syscall     $96b07aee (2)   ; ($dim_create#) create a zero-initialized integer array with (2) dimensions
+syscall     $dim_create# (2) ; ($96b07aee) create a zero-initialized integer array with (2) dimensions
 st.iarr     local intarray $00000000 0       ; save it as local 0
 ldc.i       42              ; the value to store
 ldc.i       1               ; index 1
