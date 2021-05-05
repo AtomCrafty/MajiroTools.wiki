@@ -65,6 +65,8 @@ comment */
 
 **Note:** The following operators have never been observed in-script, but are known to exist: `%`, `^`, `~`, `++x`, `--x`
 
+**Note:** It's unclear whether ternary operators require arguments to be surrounded with `()`.
+
 ```cpp
 // Unary:
 x--; x++; --x; ++x; !x; -x; ~x; //unknown: +x;
@@ -77,6 +79,9 @@ x&&y; x||y; x==y; x!=y; x<y; x<=y; x>y; x>=y;
 x=y;
 // Compound:
 x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y;
+
+// Ternary:
+(y)?(a):(b);
 ```
 
 ## Preprocessor
@@ -107,6 +112,81 @@ switch, case, default, break, unbreak
 return, goto
 void, func, var
 setskip, constructor, destructor
+```
+
+See [Special block syntaxes](#special-block-syntaxes) for explanation on `setskip`, `constructor`, `destructor` keywords.
+
+**Note:** It's unknown if it's legal to place expressions for inline branching/looping statements on a separate line.
+
+#### Branching keywords
+
+```cpp
+// Branching:
+if(x) {
+} else if(y) {
+} else { }
+
+// Inline Branching:
+if(a)      x;
+//else if(b) y; // unknown
+//else       z; // unknown
+```
+
+#### Looping keywords
+
+```cpp
+// Looping:
+while(a) { }
+do { } while(a);
+for(i=0; i<10; i++) {}
+
+// Inline Looping:
+while(a) x;
+//for(i=0; i<10; i++) y; // unknown
+```
+
+#### Switch keywords
+
+```cpp
+// Switches:
+switch(a) {
+case -1:
+  break; // exit switch
+case 2:
+  unbreak; // fallthrough to next case
+case 3:
+  x;
+  // breaking is optional, no-break behavior is the same as including a break at the end of the case
+default:
+  // default cases supported
+}
+
+switch(s$) { // switches allow string and potentially float arguments too
+case "#1":
+  switch (b) { // switch statements can be nested
+  case 77:
+  case 88:
+  }
+  break;
+case "#2":
+}
+```
+
+#### Labels/Return keywords
+
+```cpp
+my_label:
+  goto my_label;
+
+return(x); // unknown if `()` are required
+```
+
+#### Definition keywords
+
+```cpp
+void $myfunc_noret();
+func $myfunc_withret();
+var myvar, anothervar; // inline declaration with assignment is not allowed
 ```
 
 ## Special variables
@@ -147,17 +227,17 @@ func $function_with_optionals2(_page, [_xin, _yin]) {
 }
 ```
 
-#### Function predeclaration
+#### Function forward declaration
 
 ```cpp
-// predeclared function contained within same script
+// forward-declared function contained within same script
 func $check_font_change_only(void);
 
-// predeclared functions from pic.mjo
+// forward-declared functions from pic.mjo
 func $picpic_shortfix$@PIC(_fn$);
 void $pic_unpack_zyouzan@PIC(_to, _fn$[, _xin, _yin]);
 
-// predeclared function from pic.mjo (within a function)
+// forward-declared function from pic.mjo (within a function)
 void $ame_stop@PIC();
 $ame_stop@PIC(); // called immediately afterwards
 ```
