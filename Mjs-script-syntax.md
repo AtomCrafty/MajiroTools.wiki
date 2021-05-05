@@ -105,6 +105,8 @@ x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y;
 
 ## Keywords
 
+**Note:** There also exists instructions to handle *ranges* in switch statements, so it's possible there's a related keyword to support this (such as `range`, which has been observed in the CatSystem2 engine).
+
 ```cpp
 if, else if, else
 for, while, do while
