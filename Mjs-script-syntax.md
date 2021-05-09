@@ -33,6 +33,10 @@ Prefixes and postfixes are essential (and mandatory) for identifiers.
 |`$#`|StringArray|
 </td></tr></table>
 
+**Note:** There is one other postfix observed for the Float type: `!`, as seen in the `$rand!()` system call (this is the only observed occurrence).
+
+**Note 2:** Another postfix is theorized to exist, but may not be usable in the mjs syntax: `~` as seen in the `%Op_internalCase~` internal variable, used to store the switch operand. Assuming this name isn't a collision, `~` may be intended to prevent access to the variable.
+
 ### Groups
 
 Groups act as namespaces for identifiers. A group is defined in-script with the following line:
@@ -40,12 +44,12 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 #group "<NAME>"
 ```
 
-|Group          |Scope         |
-|:--------------|:-------------|
-|`@`            |local         |
-|`@GLOBAL`      |global        |
-|`@MAJIRO_INTER`|system calls  |
-|*`@<NAME>`*    |*user-defined*|
+|Group          |Usage           |
+|:--------------|:---------------|
+|`@`            |locals/args     |
+|`@GLOBAL`      |default         |
+|`@MAJIRO_INTER`|system calls    |
+|*`@<NAME>`*    |*user-defined*  |
 
 ### Identifier structure
 
