@@ -206,6 +206,10 @@ var myvar, anothervar; // inline declaration with assignment is not allowed
 __SYS__NumParams // number of arguments passed to function
 ```
 
+The `__SYS__NumParams` local variable is used by functions declaring optional arguments. Because optional arguments do not allow default values, those values must be handled by the function at runtime.
+
+Additionally, because of this variable. Function overloading can be performed based on the number of arguments passed.
+
 ## Declarations
 
 ### Variable declaration
