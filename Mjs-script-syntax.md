@@ -51,6 +51,10 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 |`@MAJIRO_INTER`|system calls    |
 |*`@<NAME>`*    |*user-defined*  |
 
+Unlike in C++, groups can always be used implicitly. Basically it's as if every group is automatically included with a `using groupname;` statement in C++.
+
+The theory behind this is that identifier names are stored with two hashes during compile time. The hash with the group name, and the hash without (which points to the full hash name). If a new identifier is declared with a conflicting base name, then it probably overwrites the previously stored base name lookup with the new full hash name.
+
 ### Identifier structure
 
 | S |Identifier| T |Group|
