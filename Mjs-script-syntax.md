@@ -2,6 +2,8 @@
 
 The uncompiled `.mjs` script syntax looks like a fusion between C and JavaScript.
 
+**Extensions:** `.mjs`, `.mjh`, `.hgs`, `.txt`
+
 
 ## Identifiers
 
