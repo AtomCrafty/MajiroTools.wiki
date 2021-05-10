@@ -13,7 +13,6 @@ Lines are marked in every file, regardless of the `#use_readflg` preprocessor op
 * `{` and `}` braces
 * `case` labels
 * Function signatures
-* Any non-whitespace token is processed`{`, `}`, `case:` labels, functions signatures, etc.
 
 **They do not appear for:**
 
@@ -21,7 +20,7 @@ Lines are marked in every file, regardless of the `#use_readflg` preprocessor op
 * Anything in global scope (besides function signatures)
 * Empty/white space lines
 * Lines with only comments
-* Preprocessors (`#if`/`#else`/`#endif`)??
+* Preprocessors (`#if`/`#else`/`#endif`/etc.)
 
 
 
