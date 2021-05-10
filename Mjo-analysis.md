@@ -10,7 +10,7 @@ Lines are marked in every file, regardless of the `#use_readflg` preprocessor op
 
 **Line instructions appear when:**
 
-* `{` and `}` braces
+* block closing (`}` brace)
 * `case` labels
 * Function signatures
 
@@ -21,6 +21,7 @@ Lines are marked in every file, regardless of the `#use_readflg` preprocessor op
 * Empty/white space lines
 * Lines with only comments
 * Preprocessors (`#if`/`#else`/`#endif`/etc.)
+* `setskip {` block opening
 
 
 
