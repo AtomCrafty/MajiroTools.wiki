@@ -10,9 +10,18 @@ Lines are marked in every file, regardless of the `#use_readflg` preprocessor op
 
 **Line instructions appear when:**
 
-Any non-whitespace token is processed, such as: `{`, `}`, `case:` labels, (normal labels?), functions signatures.
+* `{` and `}` braces
+* `case` labels
+* Function signatures
+* Any non-whitespace token is processed`{`, `}`, `case:` labels, functions signatures, etc.
 
-They do not appear for global scope declarations, empty/white space lines, or lines with only comments.
+**They do not appear for:**
+
+* Named labels
+* Anything in global scope (besides function signatures)
+* Empty/white space lines
+* Lines with only comments
+* Preprocessors (`#if`/`#else`/`#endif`)??
 
 
 
