@@ -1,7 +1,8 @@
 # List of Majiro IL instructions #
 
-Shorthand name is **MjIL**.
+Shorthand name is **MjIL** (**M**a**j**iro **I**ntermediate **L**anguage).
 
+**Important:** As of 2021-05-11, breaking changes have been made to instruction names: **bge.v**, **bgt.v**, **ble.v**, **blt.v** (all comparison types were mislabeled). Additionally, since then, **b\_.case** is now the primary name for these instructions, while **b\_.v** remains only as an alias.
 
 ### External links
 
@@ -52,7 +53,7 @@ All opcode names are chosen to best match conventions used by [CIL instructions]
 
 MjIL text parsers should support the `op.%03x` alias for all opcodes (e.g. 0x845 : **op.845**).
 
-The name `nop.%03x` is used for all **nop** *-no operation-* opcodes (e.g. 0x191 : **nop.191**). These opcodes must still be defined, as many may have an effect on the stack, or may originally have had a function. <sup>\[citation neede\]</su>
+The name `nop.%03x` is used for all **nop** *-no operation-* opcodes (e.g. 0x191 : **nop.191**). These opcodes must still be defined, as many may have an effect on the stack, or may originally have had a function. <sup>\[citation needed\]</su>
 
 All operators that only implement **int** types will not include the `.i` postfix in the name. There still must be an alias that includes the postfix (e.g. **xor** / **xor.i**). This rule extends to operators that implement other types that are **nop**'s (e.g. **notl** / **notl.i**, and **notl.r** : aka **nop.191**).
 
@@ -235,26 +236,32 @@ All operators that only implement **int** types will not include the `.i` postfi
 |0x82D |`brtrue <int32 (target)>` |Branch to target if value is non-zero (**true**).|
 |0x82E |`brfalse <int32 (target)>`|Branch to target if value is zero (**false**).|
 |0x82F |`pop`                     |Pop value from the stack.|
-|0x830 |`br.v <int32 (target)>`   |Branch to target and store value in thread-local var **$11F91FD3** (condition).<br>Start of non-sequential switch statement.|
-|0x831 |`bne.v <int32 (target)>`  |Branch to target if value not equals **br.v** condition.|
-|0x832 |`bgt.v <int32 (target)>`  |Branch to target if value greater than **br.v** condition.|
-|0x833 |`bge.v <int32 (target)>`  |Branch to target if value greater or equals **br.v** condition.|
+|0x830 |`br.case <int32 (target)>` |Branch to target and store value as case condition in thread-local var **$11F91FD3** `%Op_internalCase~@MAJIRO_INTER`.<br>Start of switch statement.|
+|0x830 |`br.v <int32 (target)>`    |(old alias for **br.case**)|
+|0x831 |`bne.case <int32 (target)>`|Branch to target if **br.case** condition not equals value.|
+|0x831 |`bne.v <int32 (target)>`   |(old alias for **bne.case**)|
+|0x832 |`bge.case <int32 (target)>`|Branch to target if **br.case** condition greater or equals value.|
+|0x832 |`bge.v <int32 (target)>`   |(old alias for **bge.case**)|
+|0x833 |`ble.case <int32 (target)>`|Branch to target if **br.case** condition lower or equals value.|
+|0x833 |`ble.v <int32 (target)>`   |(old alias for **ble.case**)|
 |0x834 |`syscall <method, uint16 (argC)>`      |Call system function with argC arguments from the stack.|
 |0x835 |`syscallp <method, uint16 (argC)>`     |Call (void return) system function with argC arguments from the stack.|
 |0x836 |`argcheck <uint16 (N), uint8 (t1..tN)>`|Confirms n arguments on stack match t types (func sig check).|
 |0x837 |`ldelem <field>`         |Load the array element at indices onto the top of the stack.|
-|0x838 |`ble.v <int32 (target)>` |Branch to target if value lower or equals **br.v** condition.|
-|0x839 |`blt.v <int32 (target)>` |Branch to target if value lower than **br.v** condition.|
-|0x83A |`line <uint16 (num)>`    |Inform a debugger of the script source line number.|
-|0x83B |`bsel.1 <int32 (target)>`|**(unk)** Set branch target AIP:1 (setskip).|
-|0x83C |`bsel.3 <int32 (target)>`|**(unk)** Set branch target AIP:3 (*setskip?*).|
-|0x83D |`bsel.2 <int32 (target)>`|**(unk)** Set branch target AIP:2 (setskip).|
+|0x838 |`blt.case <int32 (target)>`|Branch to target if **br.case** condition lower than value.|
+|0x838 |`blt.v <int32 (target)>`   |(old alias for **blt.case**)|
+|0x839 |`bgt.case <int32 (target)>`|Branch to target if **br.case** condition greater than value.|
+|0x839 |`bgt.v <int32 (target)>`   |(old alias for **bgt.case**)|
+|0x83A |`line <uint16 (num)>`    |Inform a debugger of the script source line number.<br>Used to mark *read* lines in scenarios.|
+|0x83B |`bsel.1 <int32 (target)>`|**(unk)** Set branch target AIP:1 (lclick).|
+|0x83C |`bsel.3 <int32 (target)>`|**(unk)** Set branch target AIP:3 (mclick).|
+|0x83D |`bsel.2 <int32 (target)>`|**(unk)** Set branch target AIP:2 (rclick).|
 |0x83E |`conv.i`       |Convert float to int, pushing int on stack.|
 |0x83F |`conv.r`       |Convert int to float, pushing float on stack.|
 |0x840 |`text <string>`|**(VN)** Append to text/message buffer.|
 |0x841 |`proc`         |**(unk, VN)** Process text buffer created by **text**.<br>Listed as **marker** in [mjdisasm.ml][], and as **ProcessString** in [MjoParser.py][].<br>In asm, opcode has int param. **2** passed in **bytecode**, **8** passed in **syscall $wait ($59180bbb)**.|
 |0x842 |`ctrl <string>`|**(VN)** Process escape sequences based on the defined string character.<br>"p" : **pause**, "w" : **cls**|
-|0x843 |`bsel.x <int32 (target)>`|**(unk)** Set branch targets AIP:1, AIP:2, AIP:3 (*setskip?*).|
+|0x843 |`bsel.x <int32 (target)>`|**(unk)** Set branch targets AIP:1, AIP:2, AIP:3 (lclick, rclick, mclick).|
 |0x844 |`bsel.clr`     |**(unk)** Clear branch targets set by **bsel.#** instructions. [MjoParser.py][] : **ClearJumpTbl**.|
 |0x845 |`bsel.4 <int32 (target)>`|**(unk)** Set branch target AIP:4. [MjoParser.py][] : **SetJmpAddr3**.|
 |0x846 |`bsel.jmp.4`   |**(unk)** Jump to branch target AIP:4 (set by **bsel.4**, **op.845**).|
