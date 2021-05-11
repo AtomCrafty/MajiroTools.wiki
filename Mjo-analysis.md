@@ -29,10 +29,10 @@ Lines are marked in every file, regardless of the `#use_readflg` preprocessor op
 
 Switches can take two forms:
 * The actual `switch` instruction
-* Or the `br.v` instruction set:
-    * **switch:** `br.v`
-    * **case:** `bne.v`
-    * **range:** `blt.v`, `ble.v`, `bgt.v`, `bge.v`
+* Or the `br.case` instruction set:
+    * **switch:** `br.case`
+    * **case:** `bne.case`
+    * **range:** `blt.case`, `ble.case`, `bgt.case`, `bge.case`
 
 ## Unsorted notes
 
