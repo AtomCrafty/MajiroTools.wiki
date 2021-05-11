@@ -13,15 +13,15 @@
 <a href="#and"><samp>and</samp></a> <kbd>operator &amp;</kbd> <br>
 <a href="#andl"><samp>andl</samp></a> <kbd>operator &amp;&amp;</kbd> <br>
 <a href="#argcheck"><samp>argcheck</samp></a> <br>
-<a href="#bgev"><samp>bge.v</samp></a> <br>
-<a href="#bgtv"><samp>bgt.v</samp></a> <br>
-<a href="#blev"><samp>ble.v</samp></a> <br>
-<a href="#bltv"><samp>blt.v</samp></a> <br>
-<a href="#bnev"><samp>bne.v</samp></a> <br>
+<a href="#bgecase"><samp>bge.case</samp></a> <kbd>case &lt;</kbd> <br>
+<a href="#bgtcase"><samp>bgt.case</samp></a> <kbd>case &lt;=</kbd> <br>
+<a href="#blecase"><samp>ble.case</samp></a> <kbd>case &gt;</kbd> <br>
+<a href="#bltcase"><samp>blt.case</samp></a> <kbd>case &gt;=</kbd> <br>
+<a href="#bnecase"><samp>bne.case</samp></a> <kbd>case ==</kbd> <br>
 <a href="#br"><samp>br</samp></a> <kbd>goto</kbd> <br>
 <a href="#brfalse"><samp>brfalse</samp></a> <kbd>if()</kbd> <br>
 <a href="#brtrue"><samp>brtrue</samp></a> <kbd>if(!)</kbd> <br>
-<a href="#brv"><samp>br.v</samp></a> <br>
+<a href="#brcase"><samp>br.case</samp></a> <kbd>switch()</kbd> <br>
 <a href="#bsel"><samp>bsel.1</samp></a> <br>
 <a href="#bsel"><samp>bsel.2</samp></a> <br>
 <a href="#bsel"><samp>bsel.3</samp></a> <br>
@@ -61,7 +61,7 @@
 <a href="#pop"><samp>pop</samp></a> <br>
 <a href="#proc"><samp>proc</samp></a> <br>
 <a href="#rem"><samp>rem</samp></a> <kbd>operator %</kbd> <br>
-<a href="#ret"><samp>ret</samp></a> <br>
+<a href="#ret"><samp>ret</samp></a> <kbd>return()</kbd> <br>
 <a href="#shl"><samp>shl</samp></a> <kbd>operator &lt;&lt;</kbd> <br>
 <a href="#shr"><samp>shr</samp></a> <kbd>operator &gt;&gt;</kbd> <br>
 <a href="#st"><samp>st.</samp></a> <kbd>assign =</kbd> <br>
@@ -100,7 +100,7 @@
 * [Load](#load)
 * [Branching](#branching)
   * [Standard](#standard-branching)
-  * [With Variable](#branch-with-variable)
+  * [With Case](#branch-with-case)
   * [Selectors](#branch-selectors)
 * [General](#other)
 * [VN-related](#vn-related)
@@ -283,7 +283,7 @@ Bitwise **XOR** of two values.
 
 > **shl** (a &gt;&gt; b)
 
-**Sh**ift **r**eft.
+**Sh**ift **r**ight.
 
 
 ### not[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
@@ -526,16 +526,46 @@ ldstr       "Hello world"
 
 </details><hr align=left width=80%>
 
-## Branch with Variable ##
+## Branch with Case ##
 <details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
 
 
-### br.v[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+### br.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **br.v**, **bne.v**, **bge.v**, **bgt.v*, **ble.v**, **blt.v**
+> **br.case**, **bne.case**, **bge.case**, **bgt.case**, **ble.case**, **blt.case** <br>
+> \[ **br.v**, **bne.v**, **bge.v**, **bgt.v**, **ble.v**, **blt.v** \]
 
-**Br**anch with **v**ariable register. These opcodes usually appear in-place of the [**switch**](#switch) opcode when there are non-sequential cases. **br.v** is the initial switch condition, which stores the condition in a variable register. And generally only **bne.v** is used for case statements.
+**Br**anch with **case** variable register. These opcodes usually appear in-place of the [**switch**](#switch) opcode when there are non-sequential cases. **br.case** is the initial switch condition, which stores the condition in a variable register. And generally only **bne.case** is used for case statements.
 
+<details><summary><b>br.case</b> example</summary>
+
+```
+; switch(...) {
+; case <10:
+; case 10:
+; case 11:
+; case 12:
+; case >19:
+; }
+ br.case     @case_lt10
+case_lt10:
+ ldc.i       10
+ bge.case    @case_eq10
+case_eq10:
+ ldc.i       10
+ bne.case    @case_eq11
+case_eq11:
+ ldc.i       11
+ bne.case    @case_eq12
+case_eq12:
+ ldc.i       12
+ bne.case    @case_gt19
+case_gt19:
+ ldc.i       19
+ ble.case    @switch_end
+```
+
+</details>
 
 </details><hr align=left width=80%>
 
@@ -606,7 +636,6 @@ User-defined function **call**. Also used for library functions provided by othe
 
 
 ### argcheck[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-<sup>(sigchk)</sup>
 
 > **argcheck**, \[ **sigchk** \]
 
