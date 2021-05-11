@@ -281,7 +281,7 @@ Bitwise **XOR** of two values.
 
 ### shr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **shl** (a &gt;&gt; b)
+> **shr** (a &gt;&gt; b)
 
 **Sh**ift **r**ight.
 
@@ -529,13 +529,51 @@ ldstr       "Hello world"
 ## Branch with Case ##
 <details open><summary><sup><i>click to hide/show subsection</i></sup></summary>
 
-
-### br.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
-
 > **br.case**, **bne.case**, **bge.case**, **bgt.case**, **ble.case**, **blt.case** <br>
 > \[ **br.v**, **bne.v**, **bge.v**, **bgt.v**, **ble.v**, **blt.v** \]
 
-**Br**anch with **case** variable register. These opcodes usually appear in-place of the [**switch**](#switch) opcode when there are non-sequential cases. **br.case** is the initial switch condition, which stores the condition in a variable register. And generally only **bne.case** is used for case statements.
+
+### br.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **br.case**, \[ **br.v** \] (switch(a))
+
+**Br**anch with **case** register. These opcodes usually appear in-place of the [**switch**](#switch) opcode when there are non-sequential cases. **br.case** is the initial switch condition, which stores the condition in a variable register. And generally only **bne.case** is used for case statements.
+
+
+### bne.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **bne.case**, \[ **bne.v** \]  (case b:)
+
+**B**ranch if **case** register is **n**ot **e**qual.
+
+
+### bge.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **bge.case**, \[ **bge.v** \] (case &lt; b:)
+
+**B**ranch if **case** register is **g**reater or **e**qual.
+
+
+### bgt.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **bgt.case**, \[ **bgt.v** \] (case &lt;= b:)
+
+**B**ranch if **case** register is **g**reater **t**han.
+
+
+### ble.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **ble.case**, \[ **ble.v** \] (case &gt; b:)
+
+**B**ranch if **case** register is **l**ower *(less)* or **e**qual.
+
+
+### blt.case[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
+
+> **blt.case**, \[ **blt.v** \] (case &gt;= b:)
+
+**B**ranch if **case** register is **l**ower *(less)* **t**han.
+
 
 <details><summary><b>br.case</b> example</summary>
 
