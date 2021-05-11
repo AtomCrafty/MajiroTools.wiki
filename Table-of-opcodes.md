@@ -33,8 +33,8 @@
 
 </td><td align="left" valign="top">
 
-<a href="#call"><samp>call</samp></a> <br>
-<a href="#call"><samp>callp</samp></a> <br>
+<a href="#call"><samp>call</samp></a> <kbd>func()</kbd> <br>
+<a href="#call"><samp>callp</samp></a> <kbd>func()</kbd> <br>
 <a href="#ceq"><samp>ceq.</samp></a> <kbd>operator ==</kbd> <br>
 <a href="#cge"><samp>cge.</samp></a> <kbd>operator &gt;=</kbd> <br>
 <a href="#cgt"><samp>cgt.</samp></a> <kbd>operator &gt;</kbd> <br>
@@ -42,7 +42,7 @@
 <a href="#clt"><samp>clt.</samp></a> <kbd>operator &lt;</kbd> <br>
 <a href="#cne"><samp>cne.</samp></a> <kbd>operator !=</kbd> <br>
 <a href="#conv"><samp>conv.</samp></a> <kbd>type cast</kbd> <br>
-<a href="#ctrl"><samp>ctrl</samp></a> <br>
+<a href="#ctrl"><samp>ctrl</samp></a> <kbd>\\a \\a()</kbd> <br>
 <a href="#div"><samp>div.</samp></a> <kbd>operator /</kbd> <br>
 <a href="#ld"><samp>ld</samp></a> <kbd>load var</kbd> <br>
 <a href="#ldc"><samp>ldc.</samp></a> <kbd>literal</kbd> <br>
@@ -59,6 +59,7 @@
 </td><td align="left" valign="top">
 
 <a href="#pop"><samp>pop</samp></a> <br>
+<a href="#pos"><samp><s>pos.</s></samp></a> <kbd><s>unary +</s></kbd> <br>
 <a href="#proc"><samp>proc</samp></a> <br>
 <a href="#rem"><samp>rem</samp></a> <kbd>operator %</kbd> <br>
 <a href="#ret"><samp>ret</samp></a> <kbd>return()</kbd> <br>
@@ -68,14 +69,14 @@
 <a href="#st_"><samp>st.\_.</samp></a> <kbd>compound \_=</kbd> <br>
 <a href="#st"><samp>stp.</samp></a> <kbd>assign =</kbd> <br>
 <a href="#st_"><samp>stp.\_.</samp></a> <kbd>compound \_=</kbd> <br>
-<a href="#stelem"><samp>stelem.</samp></a> <kbd>assign \[\] =</kbd> <br>
-<a href="#stelem_"><samp>stelem.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
-<a href="#stelem"><samp>stelemp.</samp></a> <kbd>assign \[\] =</kbd> <br>
-<a href="#stelem_"><samp>stelemp.\_.</samp></a> <kbd>compound \[\] \_=</kbd> <br>
+<a href="#stelem"><samp>stelem.</samp></a> <kbd>assign\[\] =</kbd> <br>
+<a href="#stelem_"><samp>stelem.\_.</samp></a> <kbd>compound\[\] \_=</kbd> <br>
+<a href="#stelem"><samp>stelemp.</samp></a> <kbd>assign\[\] =</kbd> <br>
+<a href="#stelem_"><samp>stelemp.\_.</samp></a> <kbd>compound\[\] \_=</kbd> <br>
 <a href="#sub"><samp>sub.</samp></a> <kbd>operator -</kbd> <br>
 <a href="#switch"><samp>switch</samp></a> <br>
-<a href="#syscall"><samp>syscall</samp></a> <br>
-<a href="#syscall"><samp>syscallp</samp></a> <br>
+<a href="#syscall"><samp>syscall</samp></a> <kbd>builtin()</kbd> <br>
+<a href="#syscall"><samp>syscallp</samp></a> <kbd>builtin()</kbd> <br>
 <a href="#text"><samp>text</samp></a> <br>
 <a href="#xor"><samp>xor</samp></a> <kbd>operator \^</kbd> <br>
 
@@ -225,7 +226,7 @@ div.r                       ; divide     (5.45 / 0.00001) -> 545000.0
 
 ### rem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **rem** (a % b)
+> **rem**, \[ **mod** \] (a % b)
 
 **Rem**ainder of dividing one integer value by another. Will return negative values as normal with negative operands (signed modulus).
 
@@ -240,7 +241,7 @@ Arithmetic **neg**ate a numeric value. (- unary operator)
 
 ### ~~pos.~~[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **nop.1a8**, **nop.1a9**, ~~\[pos.i, pos.r\] (+a)~~
+> **nop.1a8**, **nop.1a9**, ~~\[ pos.i, pos.r \] (+a)~~
 
 Removed opcodes that appear directly after **neg.**. It's theorized that these were the *useless* **pos**itive unary operator to compliment the **neg**ative unary operator.
 
@@ -357,7 +358,7 @@ Bitwise **NOT** of a value.
 
 ### notl[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **notl**, **nop.191**, ~~\[notl.r\]~~ (!a)
+> **notl**, **nop.191**, ~~\[ notl.r \]~~ (!a)
 
 **Logical** boolean **not** of a value.
 
@@ -401,8 +402,8 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 
 ### stelem.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **stelem.i**, **stelem.r**, **stelem.s** (var\[\] = a)<br>
-> **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[\] = a *&ensp;//and pop*)
+> **stelem.i**, **stelem.r**, **stelem.s** (var\[i\] = a)<br>
+> **stelemp.i**, **stelemp.r**, **stelemp.s** (var\[i\] = a *&ensp;//and pop*)
 
 **St**ore an **elem**ent in an array type variable.
 
@@ -418,7 +419,7 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 ### stelem.\_.[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
 > **st.\_.i**, **st.\_.r**, **st.\_.s**, **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a)<br>
-> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a)<br>
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s**, **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[i\] \_= a)<br>
 > 
 > **[add.](#add)**, **[sub.](#sub)**, **[mul.](#mul)**, **[div.](#div)**, **[rem](#rem)**, **[and](#and)**, **[or](#or)**, **[xor](#xor)**, **[shl](#shl)**, **[shr](#shr)**<br>
 > *(int-only operators that exclude **.i** should do the same with compound stores)*
@@ -426,8 +427,8 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 
 > **st.\_.i**, **st.\_.r**, **st.\_.s** (var \_= a)<br>
 > **stp.\_.i**, **stp.\_.r**, **stp.\_.s** (var \_= a *&ensp;//and pop*)<br>
-> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s** (var\[\] \_= a)<br>
-> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[\] \_= a *&ensp;//and pop*)
+> **stelem.\_.i**, **stelem.\_.r**, **stelem.\_.s** (var\[i\] \_= a)<br>
+> **stelemp.\_.i**, **stelemp.\_.r**, **stelemp.\_.s** (var\[i\] \_= a *&ensp;//and pop*)
 
 
 </details>
@@ -460,7 +461,7 @@ ldc.r       4.2
 
 ### ldstr[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **ldstr** (literal "")
+> **ldstr**, \[ **ldc.s** \] (literal "")
 
 **L**oa**d** **str**ing value (literal)
 
@@ -476,14 +477,14 @@ ldstr       "Hello world"
 
 ### ld[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **ld**
+> **ld** (var)
 
 **L**oa**d** a variable.
 
 
 ### ldelem[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **ldelem**
+> **ldelem** (var\[i\])
 
 **L**oa**d** an **elem**ent from an array type variable.
 
@@ -659,7 +660,7 @@ User-defined function **call**. Also used for library functions provided by othe
 
 ### ret[<sup><sub>&nbsp;^&nbsp;</sub></sup>][top]
 
-> **ret** (return a)
+> **ret**, \[ **return** \] (return a)
 
 **Ret**urn from function with a value (required).
 
