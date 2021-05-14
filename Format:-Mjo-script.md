@@ -11,7 +11,7 @@ Compiled Majiro scenario scripts (and other UI scripts like the console) use the
 |`uint32`  |MainOffset|Bytecode offset to **$main** function|
 |`uint32`  |LineCount<sup>1</sup>|Number of lines in the script<br>(equal to value of last **line** instruction)|
 |`uint32`  |FunctionCount|Number of functions in following table|
-|*[[Function\|Mjo script format#Function structure]]\[Count\]*|Functions|Function name hashes and their bytecode offsets|
+|*[[Function\|Format: Mjo script#Function structure]]\[Count\]*|Functions|Function name hashes and their bytecode offsets|
 |`uint32`  |BytecodeSize|Size of following bytecode data.|
 |*byte\[Size\]*|Bytecode|Bytecode instructions (encryption starts here)|
 
