@@ -19,8 +19,8 @@ Pages marked with **✓** next to them have had the known extent of their file s
 
 |Wiki Page|Description|
 |:--------|:----------|
-|[[CRC hash]]|32-bit and 64-bit name hashes used for faster lookup|
-|[[XOR cipher]]|Encryption by XOR'ing bytes with a key|
+|[[CRC hash\|Method: CRC hash]]|32-bit and 64-bit name hashes used for faster lookup|
+|[[XOR cipher\|Method: XOR cipher]]|Encryption by XOR'ing bytes with a key|
 
 
 ## Data types
