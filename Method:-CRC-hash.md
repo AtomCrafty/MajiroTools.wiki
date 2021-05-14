@@ -134,7 +134,7 @@ static uint InverseCrc32(byte[] data, uint init) {
 
 ## See also
 
-* [[Method: XOR Cipher]]
+* [[Method: XOR cipher]]
 
 ### External links
 
