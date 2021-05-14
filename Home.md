@@ -9,8 +9,13 @@ Welcome to the MajiroTools wiki!
 * [[List of known callbacks]]
 * [[List of known modules]]
 * [[List of known syscalls]]
-* [[Mjo script format]]
 * [[Mjs script syntax]]
+
+***
+
+* [[Category: File formats]]
+    * [[Format: Arc archive]]
+    * [[Format: Mjo script]]
 
 
 ## Related links
