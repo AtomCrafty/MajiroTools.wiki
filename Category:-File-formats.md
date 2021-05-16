@@ -11,7 +11,7 @@ Pages marked with **✓** next to them have had the known extent of their file s
 |:--------|:---------|:----------|
 |[[Arc archive\|Format: Arc archive]]|`.arc`|Archives for all Majiro files of a specific kind|
 |[[Rct image\|Format: Rct image]]|`.rct`|Images with 24-bit RGB color|
-|[[Rc8 image\|Format: Rct image]]|`.rc8`|Images with 8-bit indexed color<br>(often used as `.rct` alpha channel)|
+|[[Rc8 image\|Format: Rc8 image]]|`.rc8`|Images with 8-bit indexed color<br>(often used as `.rct` alpha channel)|
 |[[Mjo script\|Format: Mjo script]]|`.mjo`|Bytecode scripts for scenarios and library functions|
 
 
