@@ -45,6 +45,8 @@ See [[here|Method: XOR cipher#Rct image key]] for information on image data encr
 
 
 
+***
+
 ## See also
 
 * [[Format: Rc8 image]]
