@@ -46,3 +46,5 @@ The bytecode is a continuous set of [[instructions|List of Majiro IL instruction
 ## See also
 
 * [[Method: XOR cipher]]
+* [[List of Majiro IL instructions]]
+* [[Table of opcodes]]
