@@ -21,7 +21,7 @@
 |Type      |Value|Description|
 |---------:|:----|:----------|
 |`uint16`  |BasenameLengh|Size of Base name string|
-|*`char`\[Lengh\]*|Basename|Filename of base layer that this image is overlaid on top of|
+|*`char`\[Lengh\]*|Basename|Filename of base layer this image is overlaid on top of|
 |*`byte`\[Size\]*|DataBuffer|Image data buffer|
 
 <!--
