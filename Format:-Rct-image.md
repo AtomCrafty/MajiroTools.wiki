@@ -37,4 +37,15 @@
 ## Shift table
 
 
+## Image data buffer
+
+See [[here|Method: XOR cipher#Rct image key]] for information on image data encryption.
+
 ## Encoding
+
+
+
+## See also
+
+* [[Format: Rc8 image]]
+* [[Method: XOR cipher]]
