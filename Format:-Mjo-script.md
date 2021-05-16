@@ -40,6 +40,9 @@ The bytecode is a continuous set of [[instructions|List of Majiro IL instruction
 |`uint16`|Opcode|Opcode ID that determines how the instruction is read and behaves|
 |...     |*Operands*|All remaining data depends on the opcode. An instruction can have 0 bytes of operands|
 
+
+***
+
 ## See also
 
 * [[Method: XOR cipher]]
