@@ -34,7 +34,26 @@
 |*`byte`\[Size\]*|DataBuffer|Image data buffer|
 -->
 
-## Shift table
+
+## Image data buffer
+
+See [[here|Method: XOR cipher#Rct image key]] for information on image data encryption.
+
+## Encoding
+
+Rct and Rc8 images are stored in a form of run-length coding. The image data buffer contains both raw data and run-length commands that determine how the next span of data is decoded.
+
+### Rc8/Rct differences
+
+|Constant     |Rc8   |Rct   |
+|:------------|:-----|:-----|
+|ByteDepth    |   `1`|   `3`|
+|BaseTable    |Rc8ShiftTable|RctShiftTable|
+|CmdShiftStart|   `3`|   `2`|
+|CmdShiftMask | `0xf`|`0x1f`|
+|CmdNumMask   | `0x7`| `0x3`|
+
+### Shift table
 
 ```cs
 static sbyte[] Rc8ShiftTable = {
@@ -62,24 +81,16 @@ static int[] InitShiftTable(int width, sbyte[] baseTable) {
 }
 ```
 
-
-## Image data buffer
-
-See [[here|Method: XOR cipher#Rct image key]] for information on image data encryption.
-
-## Encoding
-
 ### Run-length command
-
 
 <table><thead>
 <tr><th></th><th colspan="3">Command (<samp>byte</samp>)</th><th>Extra (<samp>uint16</samp>)</th></tr>
 </thead><tbody>
-<tr><th>Read</th><td><code>0</code></td><td colspan="2" align="right"><code>nnnnnnn</code></td><td><code>eeeeeeee&nbsp;eeeeeeee</code></td></tr>
+<tr><th align="left">Read</th><td><code>0</code></td><td colspan="2" align="right"><code>nnnnnnn</code></td><td><code>eeeeeeee&nbsp;eeeeeeee</code></td></tr>
 
-<tr><th>Copy8</th><td><code>1</code></td><td><code>ssss</code></td><td align="right"><code>nnn</code></td><td><code>eeeeeeee&nbsp;eeeeeeee</code></td></tr>
+<tr><th align="left">Copy8</th><td><code>1</code></td><td><code>ssss</code></td><td align="right"><code>nnn</code></td><td><code>eeeeeeee&nbsp;eeeeeeee</code></td></tr>
 
-<tr><th>CopyT</th><td><code>1</code></td><td><code>sssss</code></td><td align="right"><code>nn</code></td><td><code>eeeeeeee&nbsp;eeeeeeee</code></td></tr>
+<tr><th align="left">CopyT</th><td><code>1</code></td><td><code>sssss</code></td><td align="right"><code>nn</code></td><td><code>eeeeeeee&nbsp;eeeeeeee</code></td></tr>
 
 <tr><th></th><th>Flg</th><th>Shift</th><th>Num</th><th>Extra num</th></tr>
 </tbody></table>
@@ -116,9 +127,65 @@ See [[here|Method: XOR cipher#Rct image key]] for information on image data encr
 
 |**Read**|`0`|
 |**Copy**|`1`|
+-->
 
+### Decoder
 
 ```cs
+static void CopyOverlapped(byte[] data, int src, int dst, int count) {
+    while(count > 0) {
+        int preceding = Math.Min(dst - src, count);
+        System.Buffer.BlockCopy(data, src, data, dst, preceding);
+        dst += preceding;
+        count -= preceding;
+    }
+}
+
+byte[] Unpack(BinaryReader reader) {
+    int[] shiftTable = InitShiftTable(Width, BaseTable);
+    byte[] pixels = new byte[Width * Height * ByteDepth];
+
+    // Start by reading 1 pixel
+    reader.Read(pixels, 0, ByteDepth);
+    int pixelsLeft = pixels.Length - ByteDepth;  // Number of bytes left in pixels buffer
+    int pos = ByteDepth;  // Byte position in pixels buffer
+
+    while(pixelsLeft > 0) {
+        byte cmd = reader.ReadByte();
+        int count;
+        if((cmd & 0x80) == 0) { // READ RUN MODE:
+            count = cmd;
+            if(count == 0x7f)  // Max value: Add extra count
+                count += reader.ReadUInt16();
+            count = (count + 1) * ByteDepth;  // Min: 1 pixel
+
+            Debug.Assert(count <= pixelsLeft);  // Bounds check: end of pixels[]
+            reader.Read(pixels, pos, count);
+        }
+        else {  // COPY RUN MODE:
+            count = (cmd & CmdNumMask);
+            if(count == CmdNumMask)  // Max value: Add extra count
+                count += reader.ReadUInt16();
+            count = (count * ByteDepth) + 3;  // Min: 3 bytes
+
+            // Shift determines where data is copied from,
+            // relative to the current buffer position. (always negative)
+            int shiftIdx = (cmd & 0x7f) >> CmdShiftStart;
+            int shift = shiftTable[shiftIdx] * ByteDepth;
+
+            Debug.Assert(count <= pixelsLeft);  // Bounds check: end of pixels[]
+            Debug.Assert(shift < 0 && pos+shift >= 0);  // Bounds check: initialized data,
+                                                        //               start of pixels[]
+            CopyOverlapped(pixels, pos + shift, pos, count);
+        }
+        pixelsLeft -= count;
+        pos += count;
+    }
+    return pixels;
+}
+```
+
+<!--
 ## READ: <0  nnnnnnn> [eeeeeeeeeeeeeeee]
                 #         |  \_____|   |
                 #  read flg        |---extra (if num == 0x7f)
