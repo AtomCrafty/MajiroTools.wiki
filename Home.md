@@ -16,6 +16,8 @@ Welcome to the MajiroTools wiki!
 * [[Category: File formats]]
     * [[Format: Arc archive]]
     * [[Format: Mjo script]]
+    * [[Format: Rct image]]
+    * [[Format: Rc8 image]]
 
 
 ## Related links
