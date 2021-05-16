@@ -66,3 +66,10 @@ A null-terminated list of entry names. With each name starting immediately after
 ## Data buffer
 
 Data is store uncompressed and decrypted<sup>\[citation needed\]</sup>, each file can be read by seeking to `entry.Offset` and reading `entry.Length` bytes.
+
+
+***
+
+## See also
+
+* [[Method: CRC hash]]
