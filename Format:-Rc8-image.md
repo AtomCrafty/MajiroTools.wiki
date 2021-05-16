@@ -22,3 +22,11 @@
 ## Encoding
 
 `98 5a 92 9a` (六丁)
+
+
+
+***
+
+## See also
+
+* [[Format: Rct image]]
