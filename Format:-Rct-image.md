@@ -20,9 +20,18 @@
 
 |Type      |Value|Description|
 |---------:|:----|:----------|
-|`uint16`  |BasenameLengh|Size of Base name string|
-|*`char`\[Lengh\]*|Basename|Filename of base layer this image is overlaid on top of|
+|`uint16`  |BaseNameLengh|Size of Base name string + null terminator|
+|*`char`\[Lengh\]*|BaseName|Filename of base layer this image is overlaid on top of|
 |*`byte`\[Size\]*|DataBuffer|Image data buffer|
+
+### BaseName overlay
+
+When using RCT version V01, and the BaseNameLength field is non-zero, this image will be treated as a **layer** to place on top of the specified image file name.
+
+Because RCT has no alpha channel, one color is reserved as the **transparent** color. In this case, `#FF0000`. Whenever pure Red is used, that pixel is replaced with the base image's pixel.
+
+Base image layering can be used recursively, and supports using other base image types besides RCT. The only limitation is the base image cannot be an RC8 (or 8-bit indexed pixel format) image
+
 
 <!--
 ## Basename (V01)
