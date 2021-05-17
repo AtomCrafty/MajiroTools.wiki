@@ -41,7 +41,7 @@ See [[here|Method: XOR cipher#Rct image key]] for information on image data encr
 
 ## Encoding
 
-Rct and Rc8 images are stored in a form of run-length coding. The image data buffer contains both raw data and run-length commands that determine how the next span of data is decoded.
+Rct and Rc8 images are stored in a form of [LZ77 coding](https://en.wikipedia.org/wiki/LZ77_and_LZ78#LZ77). The image data buffer contains both raw data and length-position pair commands that determine how the next span of data is decoded.
 
 **TODO:** Add note in [[Format: Rc8 image]] that palette is stored in RGB24 order (rather than BGR24).
 
@@ -236,3 +236,7 @@ byte[] Unpack(BinaryReader reader) {
 
 * [[Format: Rc8 image]]
 * [[Method: XOR cipher]]
+
+### External links
+
+* [**Wikipedia:** LZ77](https://en.wikipedia.org/wiki/LZ77_and_LZ78#LZ77)
