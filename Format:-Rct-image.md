@@ -43,15 +43,22 @@ See [[here|Method: XOR cipher#Rct image key]] for information on image data encr
 
 Rct and Rc8 images are stored in a form of run-length coding. The image data buffer contains both raw data and run-length commands that determine how the next span of data is decoded.
 
+**TODO:** Add note in [[Format: Rc8 image]] that palette is stored in RGB24 order (rather than BGR24).
+
 ### Rc8/Rct differences
 
-|Constant     |Rc8   |Rct   |
-|:------------|:-----|:-----|
-|ByteDepth    |   `1`|   `3`|
-|BaseTable    |Rc8ShiftTable|RctShiftTable|
-|CmdShiftStart|   `3`|   `2`|
-|CmdShiftMask | `0xf`|`0x1f`|
-|CmdNumMask   | `0x7`| `0x3`|
+|Constant     |Rc8   |Rct   |Description|
+|:------------|:-----|:-----|:----------|
+|ByteDepth    |   `1`|   `3`|Bytes per pixel|
+|BaseTable    |Rc8\[16\]|Rct\[32\]|Shift table|
+|CmdShiftStart|   `3`|   `2`|Bit offset of ShiftIndex|
+|CmdShiftMask | `0xf`|`0x1f`|Bitmask of ShiftIndex|
+|CmdCountMask | `0x7`| `0x3`|Bitmask (max) of Count|
+|CmdCountBase |   `3`|   `1`|Base number of pixels added to Count|
+
+Note that all values besides **ByteDepth** and **CmdCountBase** are derived from the length of **BaseTable**.
+
+**CmdCountBase** is the minimum number of pixels copied, and is added to the Count value after unpacking it from the command and adding the optimal extra count.
 
 ### Shift table
 
@@ -141,6 +148,9 @@ static void CopyOverlapped(byte[] data, int src, int dst, int count) {
     }
 }
 
+// Unpack and return pixel array:
+//   * 8-bit indexed | BGR24 pixel format
+//   * No stride padding (4-byte alignment)
 byte[] Unpack(BinaryReader reader) {
     int[] shiftTable = InitShiftTable(Width, BaseTable);
     byte[] pixels = new byte[Width * Height * ByteDepth];
@@ -163,13 +173,15 @@ byte[] Unpack(BinaryReader reader) {
             reader.Read(pixels, pos, count);
         }
         else {  // COPY RUN MODE:
-            count = (cmd & CmdNumMask);
-            if(count == CmdNumMask)  // Max value: Add extra count
+            count = (cmd & CmdCountMask);
+            if(count == CmdCountMask)  // Max value: Add extra count
                 count += reader.ReadUInt16();
-            count = (count * ByteDepth) + 3;  // Min: 3 bytes
+            //count = (count * ByteDepth) + 3;  // Min: 3 bytes
+            count = (count + CmdCountBase) * ByteDepth;  // Min: 3 bytes
 
             // Shift determines where data is copied from,
             // relative to the current buffer position. (always negative)
+            //  ( & 0x7f to mask shift index, regardless of format)
             int shiftIdx = (cmd & 0x7f) >> CmdShiftStart;
             int shift = shiftTable[shiftIdx] * ByteDepth;
 
