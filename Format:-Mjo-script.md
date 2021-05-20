@@ -40,6 +40,32 @@ The bytecode is a continuous set of [[instructions|List of Majiro IL instruction
 |`uint16`|Opcode|Opcode ID that determines how the instruction is read and behaves|
 |...     |*Operands*|All remaining data depends on the opcode. An instruction can have 0 bytes of operands|
 
+### Instruction operands
+
+**WIP**
+
+|Operand|Data|Description
+|:-|:-|:-|
+|Integer|`int32`|
+|JumpOffset|`int32`|
+|Hash|`uint32`|
+|Float|`float32`|
+|VarOffset|`int16`|
+|VarFlags|`uint16`|(bitmask)
+|ArgCount|`uint16`|Number of values on stack consumed by function call (first in, last out)|
+|LineNumber|`uint16`|Line number from source script (1-indexed)|
+|String|`uint16 (N)`, `char[N]`|N includes the string null terminator.<br>Majiro often treats `N==0' as `null` for this reason.<br>But there's no evidence of this being supported in scripts.|
+|TypeList|`uint16 (N)`, `byte[N]`|
+|CaseList|`uint16 (N)`, `int32[N]`|List of switch case offsets, each absolute offset is calculated relative to the end of the respective offset element.<br>i.e. `case\[n\] += OperandOffset + 2 + (n+1) * 4`|
+
+<!--
+#### Operand: Variable offset
+
+|Type    |Value |Description|
+|-------:|:-----|:----------|
+|`int16` |Opcode|
+-->
+
 
 ***
 
