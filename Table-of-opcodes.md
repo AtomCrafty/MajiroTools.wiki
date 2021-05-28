@@ -726,6 +726,8 @@ Push **text** to the message buffer. This is used to display character names and
 
 **C**on**tr**o**l** sequence. Special escapes for the message buffer. These can change font, color, produce newlines, etc. Their syntax in-script looks like `\o(10, 20)` for escapes with arguments, and `\x` for escapes without.
 
+**Note:** The engine only checks the first character to determine the subcode type, meaning sequences such as `\nFooBarBaz` would still be treated as `\n`.
+
 The internal representation of each issued control sequence is appended to the global text buffer, presumably so their effect can be reproduced in history mode.
 
 - `\c(color, flags)`  
@@ -762,7 +764,7 @@ The internal representation of each issued control sequence is appended to the g
   Invokes callback `04ae36bd` (`CRLF`).
 
 - `\o(x, y)`  
-  Internal: `\l0x{x:x8}0x{y:x8}`  
+  Internal: `\o0x{x:x8}0x{y:x8}`  
   Enters "offset text" mode. This saves the current text parameters and moves the cursor to the specified location. Offset text mode can be reset with `\r`.
 
 - `\p`  
@@ -778,11 +780,11 @@ The internal representation of each issued control sequence is appended to the g
   Resets "offset text" mode. This restores the previous text settings saved by the last `\o` sequence.
 
 - `\s(speed)`  
-  Internal: `\s{speed:x8}`  
+  Internal: `\s0x{speed:x8}`  
   Sets the current moji speed (whatever that is).
 
 - `\t(time)`  
-  Internal: `\t{time:x8}`  
+  Internal: `\t0x{time:x8}`  
   Sets the wait timer to `time` ms in the future, effectively a delay command.
 
 - `\vFclipname`  
