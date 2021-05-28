@@ -744,7 +744,7 @@ The internal representation of each issued control sequence is appended to the g
 
 - `\g(a1, a2, a3, a4, a5, a6)`  
   Internal: `\g0x{a1:x8}0x{a2:x8}0x{a3:x8}0x{a4:x8}0x{a5:x8}0x{a6:x8}`  
-  Takes 6 integer arguments and passes them to callback `d3ca70e5`, removing all with the value -99.
+  Takes 6 integer arguments and passes them to callback `d3ca70e5` (`GAIZI_OUT`), removing all with the value -99.
 
 - `\l(x, y)`  
   Internal: `\l0x{x:x8}0x{y:x8}`  
@@ -771,7 +771,7 @@ The internal representation of each issued control sequence is appended to the g
 
 - `\P`  
   Internal: `\P`  
-  Clears `\z` and sets `\s(-1)`, then invokes callback `7ee67053`.
+  Clears `\z` and sets `\s(-1)`, then invokes callback `7ee67053` (`PAUSE_IN_HISTORY`).
 
 - `\r`  
   Internal: `\r`  
@@ -802,6 +802,6 @@ The internal representation of each issued control sequence is appended to the g
 - `\z`  
   Internal: `\z`  
   Probably switches to "immediate" text display mode.  
-  Functionally equivalent to syscall `30fa2a29` (`console_setzerotime`).
+  Functionally equivalent to syscall `30fa2a29` (`$console_setzerotime()`).
 
 </details>
