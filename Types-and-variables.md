@@ -23,7 +23,9 @@ Although it's encouraged to use the correct type flag for **st** and **stelem** 
 
 ### Type kinds
 
-**Native types:** int, float<br>
+**Native/Numeric types:** int, float<br>
+**Primitive types:** int, float, string<br>
+**Array types:** intarray, floatarray, stringarray<br>
 **Reference types:** string, intarray, floatarray, stringarray
 
 ## About arrays
