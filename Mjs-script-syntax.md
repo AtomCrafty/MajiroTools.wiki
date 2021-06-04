@@ -399,3 +399,46 @@ myarray# = $dim_create#(3, 2); // allocate int[3, 2] with implied dimensions [[1
 tmparray# = $dim_copy#(myarray#); // clone `myarray#` and return the new instance
 ```
 -->
+
+## Switch selector
+
+Majiro provides one interesting syntax that acts like an **N-nary** operator. Instead of evaluating a condition to choose a *true* or *false* result... this method takes an index and evaluates one of **N** expressions evaluated at runtime.
+
+```cpp
+// Standard ternary operator:
+//             if true:false
+_a = (_condition)?(13):(0);
+
+// Switch selector:
+_a = (_index)?("page0", "page1", "page2", "page3", "page4");
+
+// Arguments do not need to be constants:
+_s$ = (_index)?(_sel0$, _sel1$, _sel2$, _sel3$, _sel4$);
+```
+
+Interestingly, this is the *only* operation to use the **switch** instruction, meanwhile *real* switch statements use the **br.case** instruction set.
+
+```cil
+line    #201
+switch  @case_0, @case_1, @case_2, @case_3, @case_4
+
+ case_0:
+  ld  loc string $_sel0$ 0
+  br  @switch_end
+ case_1:
+  ld  loc string $_sel1$ 1
+  br  @switch_end
+ case_2:
+  ld  loc string $_sel2$ 2
+  br  @switch_end
+ case_3:
+  ld  loc string $_sel3$ 3
+  br  @switch_end
+ case_4:
+  ld  loc string $_sel4$ 4
+  br  @switch_end
+
+switch_end:
+st.s    loc string $_s$ 5
+line    #202  ; all of this happened on one line
+```
