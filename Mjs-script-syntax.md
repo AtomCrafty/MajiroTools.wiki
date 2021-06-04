@@ -106,16 +106,16 @@ x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y; x<<=y; x>>=y;
 ```cpp
 #include "flags.txt"
 #include "includes\stdio.mjh"
-#group "MYNAMESPACE"
-#group push|pop             // Push or pop current group from stack, allowing to temporarily overwrite the current group (used in headers)
-#forcecr on|off             // If you put this in, line breaks will be normal (force carriage return?)
-#forcegr "$foo();", "$bar$baz$"  // Possibly defines a list of functions that will automatically trigger the "$foo()" statements. "gr" may be shorthand for "graphics"
-#forcewipeonblank on|off    // The last line is \p \w automatically
-#subst "s/pattern/repl/"    // Regex replace macro, uses "\#"-style replacement and not "$#" (quotes do not end string until the '/' character)
-#use_readflg on|off         // This source is judged as read (likely affects second field in .mjo script format)
-#define MY_MACRO  0         // Comments can appear with defines
-#if
-//#elif   // usage unknown
+#group "MYGROUP"            // All declarations without an explicit group will use this group (func $foo(void); -> func $foo@MYGROUP(void);).
+#group push|pop             // Push or pop current group from stack, allowing to temporarily overwrite the current group (used in headers).
+#forcecr on|off             // If you put this in, line breaks will be normal (force carriage return?).
+#forcegr "$foo();", "$bar$baz$"  // Possibly defines a list of functions that will automatically trigger the "$foo()" statements. "gr" may be shorthand for "graphics".
+#forcewipeonblank on|off    // The last line is \p \w automatically.
+#subst "s/pattern/repl/"    // Regex replace macro, uses "\#"-style replacement and not "$#" (quotes do not end string until the '/' character).
+#use_readflg on|off         // This script will track if lines have been read before.
+#define MY_MACRO  0         // Comments can appear with defines.
+#if MY_MACRO
+//#elif   // existence unknown
 #else
 #endif
 ```
@@ -128,6 +128,7 @@ x+=y; x-=y; x*=y; x/=y; x%=y; x&=y; x|=y; x^=y; x<<=y; x>>=y;
 if, else if, else
 for, while, do while
 switch, case, default, break, unbreak
+//continue   // existence unknown
 return, goto
 void, func, var
 setskip, constructor, destructor
@@ -157,7 +158,9 @@ if(a)      x;
 // Looping:
 while(a) { }
 do { } while(a);
-for(i=0; i<10; i++) {}
+for(i=0; i<10; i++) {
+  break;  // all loops allow break to exit
+}
 
 // Inline Looping:
 while(a) x;
@@ -180,7 +183,7 @@ default:
   // default cases supported
 }
 
-switch(s$) { // switches allow string and potentially float arguments too
+switch(s$) { // switches allow string and float arguments too
 case "#1":
   switch (b) { // switch statements can be nested
   case 77:
@@ -252,7 +255,7 @@ func $function_with_optionals2(_page, [_xin, _yin]) {
 ```
 
 #### Function forward declaration
-
+Note how optional arguments can be included in forward declarations.
 ```cpp
 // forward-declared function contained within same script
 func $check_font_change_only(void);
