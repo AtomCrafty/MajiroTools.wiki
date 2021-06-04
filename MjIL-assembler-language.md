@@ -1,6 +1,6 @@
 # MjIL assembler language
 
-This page documents the homegrown language created for disassembling and assembling [[Mjo scripts|Mjo script format]].
+This page documents the homegrown language created for disassembling and assembling [[Mjo scripts|Format: Mjo script]].
 
 **Recommended References:**
 * See [majiro-py/docs/mjil-proposals.md](https://github.com/trigger-segfault/majiro-py/blob/master/docs/mjil-proposals.md) for all change decisions that have yet to make it to this wiki page.
@@ -25,7 +25,7 @@ This page documents the homegrown language created for disassembling and assembl
 
 Line comments **do not** support the EOL `\` escape to continue to the next line.
 
-```
+```cil
 ; information line comment
 // line comment
 /* block comment */
@@ -37,7 +37,7 @@ Line comments **do not** support the EOL `\` escape to continue to the next line
 
 ### Branch labels
 
-```
+```cil
 block_000ae6:
   //...
   br       @block_000ae6
@@ -47,7 +47,7 @@ block_000ae6:
 
 Address labels are standard numeric hex that state the original bytecode address of an instruction.
 
-```
+```cil
 001b74: ldc.i    0
 ```
 
@@ -56,8 +56,8 @@ Address labels are standard numeric hex that state the original bytecode address
 
 ## Functions ##
 
-```
-func $1D128F30(Int, Float) {
+```cil
+func $1D128F30(int, float) {
   //...
 }
 ```
@@ -73,7 +73,7 @@ Declare the main entrypoint function of the script.
 
 Entrypoint functions are expected to be void return with no parameters. All **ret** instructions should be passed `0` from the stack.
 
-```
+```cil
 func $1D128F30() entrypoint {
   //...
 }
@@ -82,7 +82,7 @@ func $1D128F30() entrypoint {
 ### Readmark
 Enable/disable the *read* flag mark, which is used to mark story messages as read or not.
 
-```
+```cil
 readmark enable|disable
 ```
 
@@ -91,7 +91,7 @@ readmark enable|disable
 
 Specify the default group appended to named declarations without a group defined. (by default this is `GLOBAL`)
 
-```
+```cil
 group "GROUPNAME"
 ```
 
