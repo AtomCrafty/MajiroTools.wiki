@@ -298,7 +298,7 @@ setskip {
 
 # Unknown syntaxes
 
-This section describes syntaxes that are known to exist through opcode instructions, but have never been observed in scripts.
+This section describes syntaxes that are known to exist through bytecode instructions, but have never been observed in scripts.
 
 ## Array syntax
 
@@ -306,6 +306,56 @@ Arrays can have 1, 2, or 3 dimensions. When an array has less than 3 dimensions,
 
 Out-of-bounds access acts based on wrapping, including both positive and negative indices. So accessing index `[-1]` will access element `[N-1]`, and accessing index `[N+4]` would access element `[4]` *(assuming `N > 4`)*.
 
+### Array index order
+
+Arrays are theorized to use index access in a similar fashion to C jagged arrays. Generally jagged arrays will store the most significant rank first, and least significant rank last (i.e. `pixels[y][x]`, or `grid3d[z][y][x]`).
+
+#### Array allocation
+
+Reasoning for this assumption is based on how the `$dim_create#()` system calls order their parameters:
+
+```cpp
+func $dim_create#([[_dim3=1,] _dim2=1,] _dim1);
+
+// these statements create identical arrays:
+_myarray# = $dim_create#(3, 14);  // create int[3][14]
+_myarray# = $dim_create#(1, 3, 14);  // create int[1][3][14]
+```
+
+Which looks like this in MjIL:
+
+```cil
+ldc.i     14 ; _dim1
+ldc.i     3  ; _dim2
+;ldc.i    1  ; (implied) _dim3
+syscall   $dim_create# (2)  ; int[3][14]
+```
+
+#### Array access
+
+—meanwhile, the **ldelem** and **stelem** instructions consume their indices in the opposite order (which is normal for non-call instructions).
+
+```cil
+ldc.i     42 ; store value
+;ldc.i    0  ; (implied) index 3
+ldc.i     1  ; index 2  _myarray#[2]
+ldc.i     5  ; index 1  _myarray#[2][5]
+stelem.i  dim2 loc int $_myarray# 0
+```
+
+So it's assumed the element access syntax looks something like this:
+
+```cpp
+// these statements create identical behavior:
+_myarray#[1][5] = 42;
+_myarray#[0][1][5] = 42;
+
+// or if multidimensional array access uses commas...
+_myarray#[1, 5] = 42;
+_myarray#[0, 1, 5] = 42;
+```
+
+<!--
 **Note:** How each dimension is accessed in relation to script syntax is completely unknown. The main confusion is how the `$dim_create#` syscalls take optional arguments in reverse: `func $dim_create#([[_dim3,] dim2,] dim1);`. In addition the `ldelem` and `stelem` instructions take in index operands in the same order as syscalls.
 
 So there's 3 likely possible scenarios:
@@ -322,6 +372,7 @@ So there's 3 likely possible scenarios:
     * **Array:** \[x=2, y=3, (z=1)\]
     * **Alloc:** ((z), y, x) **:** `$dim_create#(3, 2)` **-&gt;** `ldc.i 2;  ldc.i 3;  syscall $dim_create# (2);`
     * **Access:** \[x, y, (z)\] **:** `array[1, 2]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
+-->
 
 <!--
 * **array\[,,\]** access assembles arguments in the same reversed order as calls, and has the most-significant index first *(array\[z, y, x\])*:
@@ -338,8 +389,10 @@ So there's 3 likely possible scenarios:
     * **Access:** \[x, y, (z)\] **:** `array[1, 2]` **-&gt;** `ldc.i 1;  ldc.i 2;  ldelem dim2 ...;`
 -->
 
+<!--
 ```cpp
 myarray# = $dim_create#(3, 2); // allocate int[3, 2] with implied dimensions [[1], 3, 2]
 
 tmparray# = $dim_copy#(myarray#); // clone `myarray#` and return the new instance
 ```
+-->
