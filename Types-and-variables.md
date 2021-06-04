@@ -15,7 +15,9 @@ Modifier and Invert flags are ignored by all store operations.
 
 Int is the default type used for all pointers (handles). Including when passing functions as arguments (which is just the hash).
 
-Type flags should *always* match the type of variable being interacted with by **ld**, **ldelem**, **st**, and **stelem** instructions. This means loading an int from an intarray must use the intarray type flag with **ldelem**.
+Type flags should represent the type of the target variable or element being stored or loaded. This means **ld** and **st** may use any of the six type flags, while **ldelem** and **stelem** should only use the three primitive type flags that represent an array's element type.
+
+<!--Type flags should *always* match the type of variable being interacted with by **ld**, **ldelem**, **st**, and **stelem** instructions. This means loading an int from an intarray must use the intarray type flag with **ldelem**.-->
 
 Although it's encouraged to use the correct type flag for **st** and **stelem** instructions, it's not required since they are ignored internally. Type flags only identify the target type of the variable, not of any value being passed in, making the type flags redundant with the **.i**, **.r**, **.s**, **.iarr**, **.rarr**, and **.sarr** opcode variants already specifying this information.
 
@@ -28,9 +30,11 @@ Although it's encouraged to use the correct type flag for **st** and **stelem** 
 
 Arrays are 0-indexed.
 
-Array type flags must *always* be used when interacting with an array variable, this includes when loading and storing an element with **ldelem** and **stelem**.
+*Array* type flags must be used when interacting with *array variables* as a whole (**ld**, **st**), while *primitive* type flags must be used when interacting with *array elements* (**ldelem**, **stelem**).
 
-Internally, all arrays are three-dimensional. The extra *unused* dimensions are always implied to be one. Using a lower dim flag than the actual array dimensions will just use the 0th of any missing dimensions. Aka. It doesn't matter.
+<!--Array type flags must *always* be used when interacting with an array variable, this includes when loading and storing an element with **ldelem** and **stelem**.-->
+
+Internally, all arrays are three-dimensional. The extra *unused* dimensions are always implied to be one. Using a lower dim flag than the actual array dimensions will just use index 0 for those missing dimensions. Aka. It doesn't matter.
 
 Array indices are wrapped around their own dimension. This means -1 notation is legal for accessing the tail end of an array. See an example of this behavior below:
 
@@ -114,16 +118,16 @@ Many flags are situational, and only used by certain instructions. Other instruc
 ### Array dimensions example
 
 ```
-ldc.i       2               ; size in dimension 1
+ldc.i       2               ; size in dimension 1 (least significant)
 ldc.i       100             ; size in dimension 2
-; ldc.i     1               ; size in dimension 3 (implied)
+; ldc.i     1               ; size in dimension 3 (implied, most significant)
 syscall     $dim_create# (2) ; ($96b07aee) create a zero-initialized integer array with (2) dimensions
 st.iarr     local intarray $00000000 0       ; save it as local 0
 ldc.i       42              ; the value to store
-ldc.i       1               ; index 1
-ldc.i       2               ; index 2
 ; ldc.i     0               ; index 3 (implied)
-stelem.i    dim2 local intarray $00000000 0  ; array[1,2,0] = 42
+ldc.i       2               ; index 2
+ldc.i       1               ; index 1
+stelem.i    dim2 local int $00000000 0  ; array[0,2,1] = 42
 ```
 
 ### Loading base types
@@ -146,9 +150,8 @@ These syscalls are used to create and work with Majiro variable reftypes. Arrays
 |\$5BBAE511|`func $dim_copy$#(_array$#)`|
 |\$A6AC6CCC|`func $dim_create%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
 |\$96B07AEE|`func $dim_create#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
-|\$1F57B724|`func $dim_create$#([_dim3=1], [_dim2=1], _dim1)`|*all null or ""?*|
+|\$1F57B724|`func $dim_create$#([_dim3=1], [_dim2=1], _dim1)`|all empt strings (`""`)|
 |\$AAB68E6D|`func $dim_release%#()`|creates a \[1,1,1\]|
 |\$3A49E325|`func $dim_release#()`|creates a \[1,1,1\]|
 |\$134D5585|`func $dim_release$#()`|creates a \[1,1,1\]|
-|\$????????|*func DimLength(\_dim#)*|*I hope this exists*|
 |\$B0C8F550|`func $strlen(_str$)`|
