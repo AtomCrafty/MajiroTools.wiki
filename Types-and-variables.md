@@ -79,7 +79,25 @@ Although it depends on the context, all store instructions will be referred to a
 
 ## Variable flags
 
-Duplicate rows contain legal aliases. All names have been finalized. (**Note:** `dim0` is also valid, but not recommended)
+Rows multiple lines legal aliases. All names have been finalized, with exception to Invert flag aliases `_.x`. (**Note:** `dim0` is valid, but not recommended)
+
+|      |0 |1 |2 |3 |4 |5 |6 |7 |
+|:-----|:-|:-|:-|:-|:-|:-|:-|:-|
+|Modify|*(none)*<br>&nbsp;|preinc (++x)<br>inc.x (++x)|predec (--x)<br>dec.x (--x)|postinc (x++)<br>x.inc (x++)|postdec (x--)<br>x.dec (x--)|-|-|-|
+|Invert|*(none)*<br>&nbsp;|neg (-x)<br>neg.x (-x)|notl (!x)<br>notl.x (!x)|not (~x)<br>not.x (~x)| | | | |
+|Scope |persistent<br>persist|savefile<br>save|thread<br>&nbsp;|local<br>loc|-|-|-|-|
+|Type  |int<br>i|float<br>r|string<br>s|intarray<br>iarr|floatarray<br>rarr|stringarray<br>sarr|-|-|
+|Dim   |*(none)*<br>dim0|dim1<br>&nbsp;|dim2<br>&nbsp;|dim3<br>&nbsp;| | | | |
+
+<!--
+|      |0 |1 |2 |3 |4 |5 |6 |7 |
+|:-----|:-|:-|:-|:-|:-|:-|:-|:-|
+|Modify|*(none)*<br>&nbsp;|preinc (++x)<br>inc.x (++x)|predec (--x)<br>dec.x (--x)|postinc (x++)<br>x.inc (x++)|postdec (x--)<br>x.dec (x--)|-<br>&nbsp;|-<br>&nbsp;|-<br>&nbsp;|
+|Invert|*(none)*|neg (-x)|notl (!x)|not (~x)|
+|Scope |persistent<br>persist|savefile<br>save|thread<br>&nbsp;|local<br>loc|-<br>&nbsp;|-<br>&nbsp;|-<br>&nbsp;|-<br>&nbsp;|
+|Type  |int<br>i|float<br>r|string<br>s|intarray<br>iarr|floatarray<br>rarr|stringarray<br>sarr|-<br>&nbsp;|-<br>&nbsp;|
+|Dim   |*(none)*<br>dim0|dim1<br>&nbsp;|dim2<br>&nbsp;|dim3<br>&nbsp;|
+
 
 |      |0 |1 |2 |3 |4 |5 |6 |
 |:-----|:-|:-|:-|:-|:-|:-|:-|
@@ -90,6 +108,7 @@ Duplicate rows contain legal aliases. All names have been finalized. (**Note:** 
 |Type  |int|float|string|intarray|floatarray|stringarray|-|
 |Type  |i|r|s|iarr|rarr|sarr|-|
 |Dim   |*(none)*|dim1|dim2|dim3|
+-->
 
 ### Flags usage
 
