@@ -402,11 +402,11 @@ tmparray# = $dim_copy#(myarray#); // clone `myarray#` and return the new instanc
 
 ## Switch selector
 
-Majiro provides one interesting syntax that acts like an **N-nary** operator. Instead of evaluating a condition to choose a *true* or *false* result... this method takes an index and evaluates one of **N** expressions evaluated at runtime.
+Majiro provides one interesting unknown syntax that acts like an **N-nary** operator. Instead of evaluating a condition to choose a *true* or *false* result... this method takes an index and evaluates one of **N** expressions evaluated at runtime.
 
 ```cpp
 // Standard ternary operator:
-//             if true:false
+//             if?true:false
 _a = (_condition)?(13):(0);
 
 // Switch selector:
@@ -420,6 +420,7 @@ Interestingly, this is the *only* operation to use the **switch** instruction, m
 
 ```cil
 line    #201
+ld      loc int $_index -2
 switch  @case_0, @case_1, @case_2, @case_3, @case_4
 
  case_0:
