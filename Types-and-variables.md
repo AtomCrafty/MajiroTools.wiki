@@ -154,15 +154,15 @@ These syscalls are used to create and work with Majiro variable reftypes. Arrays
 
 |Hash|Signature|Notes|
 |:---|:--------|:----|
-|\$7FCF3C82|`$dim_copy#(_arr#)`|returns a copy|
-|\$E2413EF9|`$dim_copy%#(_arr%#)`|returns a copy|
-|\$5BBAE511|`$dim_copy$#(_arr$#)`|returns a copy|
-|\$96B07AEE|`$dim_create#([_dim3=1], [_dim2=1], _dim1)`|all zeroes (`0`)|
-|\$A6AC6CCC|`$dim_create%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes (`0.0`)|
-| |`$dim_create!#([_dim3=1], [_dim2=1], _dim1)`|*legacy*<br>*replaced by `%#`*|
-|\$1F57B724|`$dim_create$#([_dim3=1], [_dim2=1], _dim1)`|all empty strings (`""`)|
-|\$3A49E325|`$dim_release#()`|returns a \[1,1,1\]|
-|\$AAB68E6D|`$dim_release%#()`|returns a \[1,1,1\]|
-| |`$dim_release!#()`|*legacy*<br>*replaced by `%#`*|
-|\$134D5585|`$dim_release$#()`|returns a \[1,1,1\]|
-|\$B0C8F550|`$strlen(_str$)`|
+|\$7fcf3c82|`$dim_copy#(_arr#)`|returns a copy|
+|\$e2413ef9|`$dim_copy%#(_arr%#)`|returns a copy|
+|\$5bbae511|`$dim_copy$#(_arr$#)`|returns a copy|
+|\$96b07aee|`$dim_create#([_dim3=1], [_dim2=1], _dim1)`|all zeroes (`0`)|
+|\$a6ac6ccc|`$dim_create%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes (`0.0`)|
+|\$2cd009af|`$dim_create!#([_dim3=1], [_dim2=1], _dim1)`|*legacy*<br>*replaced by `%#`*|
+|\$1f57b724|`$dim_create$#([_dim3=1], [_dim2=1], _dim1)`|all empty strings (`""`)|
+|\$3a49e325|`$dim_release#()`|returns a \[1,1,1\]|
+|\$aab68e6d|`$dim_release%#()`|returns a \[1,1,1\]|
+|\$20caeb0e|`$dim_release!#()`|*legacy*<br>*replaced by `%#`*|
+|\$134d5585|`$dim_release$#()`|returns a \[1,1,1\]|
+|\$b0c8f550|`$strlen(_str$)`|
