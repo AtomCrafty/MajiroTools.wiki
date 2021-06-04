@@ -146,14 +146,14 @@ All string comparisons <kbd>== != &lt; &lt;= &gt; &gt;=</kbd> are **case-insensi
 
 <details><summary><b>mul.</b> examples</summary>
 
-```
+```cil
 ; (2 * 30) -> 60
 ldc.i       2               ; left operand   (2)
 ldc.i       30              ; right operand  (30)
 mul.i                       ; multiply   (2 * 30) -> 60
 ```
 
-```
+```cil
 ; (3.5 * 2) -> 7.0
 ldc.r       3.5             ; left operand   (3.5)
 ldc.i       2               ; right operand  (2)
@@ -171,14 +171,14 @@ mul.r                       ; multiply   (3.5 * 2) -> 7.0
 
 <details><summary><b>div.</b> examples</summary>
 
-```
+```cil
 ; (47 / 3) -> 15
 ldc.i       47              ; left operand   (47)
 ldc.i       3               ; right operand  (3)
 div.i                       ; divide     (47 / 3) -> 15 (truncated)
 ```
 
-```
+```cil
 ; (10.5 / 2) -> 5.25
 ldc.r       10.5            ; left operand   (10.5)
 ldc.i       2               ; right operand  (2)
@@ -198,14 +198,14 @@ Dividing by zero will not crash, but *will* produce extremely unexpected results
 
 ##### Divide by zero with int divisor
 
-```
+```cil
 ; (23 / 0) -> 230000
 ldc.r       23              ; left operand   (23)
 ldc.i       0               ; right operand  (0)
 div.r                       ; divide     (23 * 10000) -> 230000
 ```
 
-```
+```cil
 ; (5.45 / 0) -> 54500.0
 ldc.r       5.45            ; left operand   (5.45)
 ldc.i       0               ; right operand  (0)
@@ -214,7 +214,7 @@ div.r                       ; divide     (5.45 * 10000) -> 54500.0
 
 ##### Divide by zero with float divisor
 
-```
+```cil
 ; (5.45 / 0.0) -> 545000.0
 ldc.r       5.45            ; left operand   (5.45)
 ldc.r       0.0             ; right operand  (0.0)
@@ -446,12 +446,12 @@ Unlike other operators, **conv** **must** be passed a value of the opposite nume
 
 <details><summary><b>ldc.</b> examples</summary>
 
-```
+```cil
 ; push int value: 33
 ldc.i       33
 ```
 
-```
+```cil
 ; push float value: 4.2
 ldc.r       4.2
 ```
@@ -467,7 +467,7 @@ ldc.r       4.2
 
 <details><summary><b>ldstr</b> examples</summary>
 
-```
+```cil
 ; push string value: Hello world
 ldstr       "Hello world"
 ```
@@ -578,7 +578,7 @@ ldstr       "Hello world"
 
 <details><summary><b>br.case</b> example</summary>
 
-```
+```cil
 ; switch(...) {
 ; case <10:
 ; case 10:
