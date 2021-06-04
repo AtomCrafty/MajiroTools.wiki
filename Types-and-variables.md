@@ -56,14 +56,14 @@ All store opcodes contain definitions for each supported type, and then even mor
 |:-----|:----------|
 |`ld <flags> <hash> <offs>`|load variable|
 |`ldelem <flags> <hash> <offs>`|load element|
-|`st <flags> <hash> <offs>`|store variable|
-|`st.* <flags> <hash> <offs>`|compound store variable|
-|`stp <flags> <hash> <offs>`|store variable (pop)|
-|`stp.* <flags> <hash> <offs>`|compound store variable (pop)|
-|`stelem <flags> <hash> <offs>`|store element|
-|`stelem.* <flags> <hash> <offs>`|compound store element|
-|`stelemp <flags> <hash> <offs>`|store element (pop)|
-|`stelemp.* <flags> <hash> <offs>`|compound store element (pop)|
+|`st. <flags> <hash> <offs>`|store variable|
+|`st._. <flags> <hash> <offs>`|compound store variable|
+|`stp. <flags> <hash> <offs>`|store variable (pop)|
+|`stp._. <flags> <hash> <offs>`|compound store variable (pop)|
+|`stelem. <flags> <hash> <offs>`|store element|
+|`stelem._. <flags> <hash> <offs>`|compound store element|
+|`stelemp. <flags> <hash> <offs>`|store element (pop)|
+|`stelemp._. <flags> <hash> <offs>`|compound store element (pop)|
 
 Although it depends on the context, all store instructions will be referred to as a whole, as st/stelem, or as st/stelem/st.\*/stelem.\*. Most of the time functionality overlaps, and it's easier to just list the base name.
 
@@ -102,7 +102,7 @@ Many flags are situational, and only used by certain instructions. Other instruc
 
 #### Usage by instruction
 
-|      |ld |ldelem|st |stelem|st.\*|stelem.\*|
+|      |ld |ldelem|st |stelem|st.\_.|stelem.\_.|
 |:-----|:-:|:----:|:-:|:----:|:---:|:-------:|
 |Modify|&check;|&check;|&cross;|&cross;|&cross;|&cross;|
 |Invert|&check;|&check;|&cross;|&cross;|&cross;|&cross;|
