@@ -171,8 +171,8 @@ ldstr       "foobar baz"    ; push string literal type 's'
 
 These syscalls are used to create and work with Majiro variable reftypes. Arrays must be created with a syscall, while strings only need syscalls to measure length or perform other common C-like [\<string.h\>](http://www.cplusplus.com/reference/cstring/) functions.
 
-|Hash|Signature|Notes|
-|:---|:--------|:----|
+|Hash      |Signature|Notes|
+|:---------|:--------|:----|
 |\$7fcf3c82|`$dim_copy#(_arr#)`|returns a copy|
 |\$e2413ef9|`$dim_copy%#(_arr%#)`|returns a copy|
 |\$5bbae511|`$dim_copy$#(_arr$#)`|returns a copy|
@@ -184,4 +184,14 @@ These syscalls are used to create and work with Majiro variable reftypes. Arrays
 |\$aab68e6d|`$dim_release%#()`|returns a \[1,1,1\]|
 |\$20caeb0e|`$dim_release!#()`|*legacy*<br>*replaced by `%#`*|
 |\$134d5585|`$dim_release$#()`|returns a \[1,1,1\]|
-|\$b0c8f550|`$strlen(_str$)`|
+|\$b0c8f550|`$strlen(_str$)`| |
+
+### Variable name syscalls
+
+|Hash      |Signature|Notes|
+|:---------|:--------|:----|
+|\$6e83677a|`$get_variable(_name$)`| |
+|\$f9a3b675|`$get_variable_nowarn(_name$)`| |
+|\$160176be|`$get_variable$(_name$)`| |
+|\$86294bfe|`$get_variable_nowarn$(_name$)`| |
+|\$cd290aef|`$set_variable(_name$, _val*)`| |
