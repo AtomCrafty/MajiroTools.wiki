@@ -41,9 +41,9 @@ Internally, all arrays are three-dimensional. The extra *unused* dimensions are 
 Array indices are wrapped around their own dimension. This means -1 notation is legal for accessing the tail end of an array. See an example of this behavior below:
 
 ```cs
-var myarray#; // [10,20,30]
-myarray# = $dim_create#(10, 20, 30); // ($96b07aee) create array (inits to all 0s)
-myarray#[9,20,-1] = 42; // assigns to myarray#[9,0,29] aka [9%10, 20%20, (-1+30)%30]
+var _myarray#; // [10,20,30]
+_myarray# = $dim_create#(10, 20, 30); // ($96b07aee) create array (inits to all 0s)
+_myarray#[9,20,-1] = 42; // assigns to _myarray#[9,0,29] aka [9%10, 20%20, (-1+30)%30]
 ```
 
 ## Variable opcodes
@@ -95,6 +95,11 @@ Duplicate rows contain legal aliases. All names have been finalized. (**Note:** 
 
 Many flags are situational, and only used by certain instructions. Other instructions will ignore any unneeded flags. Most notably, all __st\*__ instructions have no use for the Type flag, as there's already a unique __st\*__ opcode for each type.
 
+> **Legend:**<br>
+> &check; - used<br>
+> &cir; - used but ignored<br>
+> &cross; - not used
+
 #### Usage by instruction
 
 |      |ld |ldelem|st |stelem|st.\*|stelem.\*|
@@ -102,19 +107,21 @@ Many flags are situational, and only used by certain instructions. Other instruc
 |Modify|&check;|&check;|&cross;|&cross;|&cross;|&cross;|
 |Invert|&check;|&check;|&cross;|&cross;|&cross;|&cross;|
 |Scope |&check;|&check;|&check;|&check;|&check;|&check;|
-|Type  |&check;|&check;|&cross;|&cross;|&cross;|&cross;|
+|Type  |&check;|&check;&sup1;|&cir;|&cir;&sup1;|&cir;|&cir;&sup1;|
 |Dim   |&cross;|&check;|&cross;|&check;|&cross;|&check;|
+
+\[1\] : only primitive (**int**, **float**, **string**) Type flags are supported by element instructions.
 
 #### Usage by type
 
 |      |i  |r  |s  |iarr|rarr|sarr|
 |:-----|:-:|:-:|:-:|:----:|:---:|:-------:|
 |Modify|&check;|&cross;|&cross;|&check;|&cross;|&cross;|
-|Invert|&check;|&check;&sup1;|&cross;|&check;|&check;&sup1;|&cross;|
+|Invert|&check;|&check;&sup2;|&cross;|&check;|&check;&sup2;|&cross;|
 |Scope |&check;|&check;|&check;|&check;|&check;|&check;|
 |Dim   |&cross;|&cross;|&cross;|&check;|&check;|&check;|
 
-\[1\] : only the **neg** Invert flag is supported by float and floatarray.
+\[2\] : only the **neg** Invert flag is supported by float and floatarray.
 
 
 ### Array dimensions example
@@ -147,13 +154,15 @@ These syscalls are used to create and work with Majiro variable reftypes. Arrays
 
 |Hash|Signature|Notes|
 |:---|:--------|:----|
-|\$E2413EF9|`func $dim_copy%#(_array%#)`|
-|\$7FCF3C82|`func $dim_copy#(_array#)`|
-|\$5BBAE511|`func $dim_copy$#(_array$#)`|
-|\$A6AC6CCC|`func $dim_create%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
-|\$96B07AEE|`func $dim_create#([_dim3=1], [_dim2=1], _dim1)`|all zeroes|
-|\$1F57B724|`func $dim_create$#([_dim3=1], [_dim2=1], _dim1)`|all empt strings (`""`)|
-|\$AAB68E6D|`func $dim_release%#()`|creates a \[1,1,1\]|
-|\$3A49E325|`func $dim_release#()`|creates a \[1,1,1\]|
-|\$134D5585|`func $dim_release$#()`|creates a \[1,1,1\]|
-|\$B0C8F550|`func $strlen(_str$)`|
+|\$7FCF3C82|`$dim_copy#(_arr#)`|returns a copy|
+|\$E2413EF9|`$dim_copy%#(_arr%#)`|returns a copy|
+|\$5BBAE511|`$dim_copy$#(_arr$#)`|returns a copy|
+|\$96B07AEE|`$dim_create#([_dim3=1], [_dim2=1], _dim1)`|all zeroes (`0`)|
+|\$A6AC6CCC|`$dim_create%#([_dim3=1], [_dim2=1], _dim1)`|all zeroes (`0.0`)|
+| |`$dim_create!#([_dim3=1], [_dim2=1], _dim1)`|*legacy*<br>*replaced by `%#`*|
+|\$1F57B724|`$dim_create$#([_dim3=1], [_dim2=1], _dim1)`|all empty strings (`""`)|
+|\$3A49E325|`$dim_release#()`|returns a \[1,1,1\]|
+|\$AAB68E6D|`$dim_release%#()`|returns a \[1,1,1\]|
+| |`$dim_release!#()`|*legacy*<br>*replaced by `%#`*|
+|\$134D5585|`$dim_release$#()`|returns a \[1,1,1\]|
+|\$B0C8F550|`$strlen(_str$)`|
