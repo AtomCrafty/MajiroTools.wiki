@@ -25,19 +25,26 @@ Prefixes and postfixes are essential (and mandatory) for identifiers.
 |` ` |*invalid* | -        |
 </td><td>
 
-|    |Type       |
-|:--:|:----------|
-|` ` |Int        |
-|`%` |Float      |
-|`$` |String     |
-|`#` |IntArray   |
-|`%#`|FloatArray |
-|`$#`|StringArray|
+|         |Type       |
+|:-------:|:----------|
+|` `      |Int        |
+|`%` `!`  |Float      |
+|`$`      |String     |
+|`#`      |IntArray   |
+|`%#` `!#`|FloatArray |
+|`$#`     |StringArray|
 </td></tr></table>
 
-**Note:** There is one other postfix observed for the Float type: `!`, as seen in the `$rand!()` system call (this is the only observed occurrence).
+**Note 1:** The Float type postfixes `!`,`!#` are legacy postfixes that were already being phased out by the release of Mahjong (Majiro engine's first game).
 
-**Note 2:** Another postfix is theorized to exist, but may not be usable in the mjs syntax: `~` as seen in the `%Op_internalCase~` internal variable, used to store the switch operand. Assuming this name isn't a collision, `~` may be intended to prevent access to the variable.
+`$rand!()` is the only remaining system call with this postfix. And `$dim_create!#()`, `$dim_release!#()` have been removed in all releases after Mahjong.
+
+<!--**Note:** There is one other postfix observed for the Float type: `!`, as seen in the `$rand!()` system call (this is the only observed occurrence).-->
+
+**Note 2:** Another postfix is theorized to exist, but may not be usable in the mjs syntax: `~` as seen in the `%Op_internalCase~` internal variable (used to store the switch operand).
+
+Assuming this name isn't a collision, `~` may be intended to prevent access to the variable, or it may be an explicit declaration that a variable may contain any (*primitive?*) type.
+
 
 ### Groups
 
@@ -59,9 +66,9 @@ The theory behind this is that identifier names are stored with two hashes durin
 
 ### Identifier structure
 
-| S |Identifier| T |Group|
-|:-:|:--------:|:-:|:----|
-|`$`|`handle_float`|`%`|`@GLOBAL`|
+| S |Identifier    | T |   |Group   |
+|:-:|:------------:|:-:|:-:|:-------|
+|`$`|`handle_float`|`%`|`@`|`GLOBAL`|
 
 ## Comments
 
