@@ -145,7 +145,7 @@ Many flags are situational, and only used by certain instructions. Other instruc
 
 ### Array dimensions example
 
-```
+```cil
 ldc.i       2               ; size in dimension 1 (least significant)
 ldc.i       100             ; size in dimension 2
 ; ldc.i     1               ; size in dimension 3 (implied, most significant)
@@ -160,7 +160,7 @@ stelem.i    dim2 local int $00000000 0  ; array[0,2,1] = 42
 
 ### Loading base types
 
-```
+```cil
 ldc.i       9001            ; push integer literal type 'i'
 ldc.r       0.8             ; (0x3f4ccccd) push floating point (real) literal type 'r'
 ldstr       "foobar baz"    ; push string literal type 's'
