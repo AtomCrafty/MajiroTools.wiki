@@ -35,7 +35,7 @@ Prefixes and postfixes are essential (and mandatory) for identifiers.
 |`$#`     |stringarray|
 </td></tr></table>
 
-**\[1\]:** The Thread scope prefix `&` has been observed in-place of `%`. Compared to the type postfixes, this existence is much more troubling as it directly conflicts with the prefixes required by `$get_variable` and `$set_variable` system calls.
+**\[1\]:** The Thread scope prefix `&` has been observed in-place of `%`. Compared to the type postfixes, this existence is much more troubling as it directly conflicts with the prefixes required by `$get_variable` and `$set_variable` system calls. It's possible this could be considered a private modifier.
 
 **\[2\]:** The Float type postfixes `!`,`!#` are legacy postfixes that were already being phased out by the release of Mahjong (Majiro engine's first game).
 
@@ -54,7 +54,7 @@ At this point, with all the random postfixes and prefixes popping up, it may be 
 
 Groups act as namespaces for identifiers. A group is defined in-script with the following line:
 ```cpp
-#group "<NAME>"
+#group "MYNAME"
 ```
 
 |Group          |Usage           |
@@ -62,7 +62,7 @@ Groups act as namespaces for identifiers. A group is defined in-script with the 
 |`@`            |locals/args     |
 |`@GLOBAL`      |default         |
 |`@MAJIRO_INTER`|system calls    |
-|*`@<NAME>`*    |*user-defined*  |
+|*`@MyNAME`*    |*user-defined*  |
 
 Unlike in C++, groups can always be used implicitly. Basically it's as if every group is automatically included with a `using groupname;` statement in C++.
 
