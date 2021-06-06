@@ -6,26 +6,26 @@ All identifier names (variables and functions) follow strict rules to maintain a
 
 Prefixes determine the scope (location) of variables, and also identify functions.
 
-|Char|Scope     |Code|Usage   |
-|:---|:---------|:---|:-------|
-|`$` |*global*  |*none*|function|
-|`#` |persistent|`0` |var     |
-|`@` |savefile  |`1` |var     |
-|`%` |thread    |`2` |var     |
-|`_` |local     |`3` |var<br>argument|
+|Char   |Usage  |Scope     |Code|
+|:------|:------|:---------|:---|
+|`#`    |var    |persistent|`0` |
+|`@`    |var    |savefile  |`1` |
+|`%` `&`|var    |thread    |`2` |
+|`_`    |var<br>param|local|`3` |
+|`$`    |func   |-         |-   |
 
 ## Postfixes and type
 
 Postfixes identify the type of a variable, and the type of a function's return. Although arrays can be accessed with 1~3 dimensions, **all arrays are 3D**, so the `#` postfix does not change with dimensions.
 
-|Char|Type        |Code|Internal Name|
-|:---|:-----------|:---|:------------|
-|*none*|int       |`0` |             |
-|`%` |float       |`1` |             |
-|`$` |string      |`2` |             |
-|`#` |int array   |`3` |INT\_ARRAY   |
-|`%#`|float array |`4` |FIXED\_ARRAY |
-|`$#`|string array|`5` |STRING\_ARRAY|
+|Char     |Type       |Code|Internal Name|
+|:--------|:----------|:---|:------------|
+|` `      |int        |`0` |             |
+|`%` `!`  |float      |`1` |             |
+|`$`      |string     |`2` |             |
+|`#`      |intarray   |`3` |INT\_ARRAY   |
+|`%#` `!#`|floatarray |`4` |FIXED\_ARRAY |
+|`$#`     |stringarray|`5` |STRING\_ARRAY|
 
 ## Namespaces
 
