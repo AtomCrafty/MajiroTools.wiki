@@ -12,38 +12,42 @@ The uncompiled `.mjs` script syntax looks like a fusion between C and JavaScript
 Prefixes and postfixes are essential (and mandatory) for identifiers.
 
 <table>
-<tr><th>Prefix Identifiers</th><th>Postfix Types</th></tr>
+<tr><th>Prefix Identifiers&sup1;</th><th>Postfix Types&sup2; &sup3;</th></tr>
 <tr><td>
 
-|    |Identifies|Storage   |
-|:--:|:---------|:---------|
-|`$` |function  | -        |
-|`#` |variable  |persistent|
-|`@` |variable  |savefile  |
-|`%` |variable  |thread    |
-|`_` |variable  |local     |
-|` ` |*invalid* | -        |
+|       |Identifies|Storage   |
+|:-----:|:---------|:---------|
+|`#`    |var       |persistent|
+|`@`    |var       |savefile  |
+|`%` `&`|var       |thread    |
+|`_`    |var       |local     |
+|`$`    |func      | -        |
+|` `    |*invalid* | -        |
 </td><td>
 
 |         |Type       |
 |:-------:|:----------|
-|` `      |Int        |
-|`%` `!`  |Float      |
-|`$`      |String     |
-|`#`      |IntArray   |
-|`%#` `!#`|FloatArray |
-|`$#`     |StringArray|
+|` `      |int        |
+|`%` `!`  |float      |
+|`$`      |string     |
+|`#`      |intarray   |
+|`%#` `!#`|floatarray |
+|`$#`     |stringarray|
 </td></tr></table>
 
-**Note 1:** The Float type postfixes `!`,`!#` are legacy postfixes that were already being phased out by the release of Mahjong (Majiro engine's first game).
+**\[1\]:** The Thread scope prefix `&` has been observed in-place of `%`. Compared to the type postfixes, this existence is much more troubling as it directly conflicts with the prefixes required by `$get_variable` and `$set_variable` system calls.
+
+**\[2\]:** The Float type postfixes `!`,`!#` are legacy postfixes that were already being phased out by the release of Mahjong (Majiro engine's first game).
 
 `$rand!()` is the only remaining system call with this postfix. And `$dim_create!#()`, `$dim_release!#()` have been removed in all releases after Mahjong.
 
 <!--**Note:** There is one other postfix observed for the Float type: `!`, as seen in the `$rand!()` system call (this is the only observed occurrence).-->
 
-**Note 2:** Another postfix is theorized to exist, but may not be usable in the mjs syntax: `~` as seen in the `%Op_internalCase~` internal variable (used to store the switch operand).
+**\[3\]:** Another postfix is theorized to exist, but may not be usable in the mjs syntax: `~` as seen in the `%Op_internalCase~` internal variable (used to store the switch operand).
 
 Assuming this name isn't a collision, `~` may be intended to prevent access to the variable, or it may be an explicit declaration that a variable may contain any (*primitive?*) type.
+
+At this point, with all the random postfixes and prefixes popping up, it may be safer to consider all symbols as being potential candidates for postfixes and prefixes (at least within reason).
 
 
 ### Groups
